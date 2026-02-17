@@ -1,6 +1,7 @@
 import { Exo_2, Outfit, DM_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/shared/navbar/Navbar";
+import Footer from "@/components/shared/footer/Footer";
 import ToastProvider from "@/components/ui/ToastProvider";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 
@@ -33,6 +34,7 @@ export default function RootLayout({ children }) {
         <ThemeProvider>
           <Navbar />
           {children}
+          <Footer />
           <ToastProvider />
         </ThemeProvider>
       </body>

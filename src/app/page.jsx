@@ -1,7 +1,34 @@
+import HeroSection from "@/components/modules/home/HeroSection";
+import StatsSection from "@/components/modules/home/StatsSection";
+import AboutSection from "@/components/modules/home/AboutSection";
+import FeaturesSection from "@/components/modules/home/FeaturesSection";
+import WorkoutPrograms from "@/components/modules/home/WorkoutPrograms";
+import PricingSection from "@/components/modules/home/PricingSection";
+import CTASection from "@/components/modules/home/CTASection";
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-24">
-      <h1 className="text-4xl font-bold">FitFlow Pro</h1>
+    <main className="flex flex-col min-h-screen">
+      {/* 1. Hero Section */}
+      <HeroSection />
+
+      {/* 2. Brand Stats */}
+      <StatsSection />
+
+      {/* 3. About Us */}
+      <AboutSection />
+
+      {/* 4. Core Features */}
+      <FeaturesSection />
+
+      {/* 5. Featured Programs */}
+      <WorkoutPrograms />
+
+      {/* 6. Membership/Pricing */}
+      <PricingSection />
+
+      {/* 7. Call To Action */}
+      <CTASection />
     </main>
   );
 }
