@@ -1,0 +1,137 @@
+"use client";
+
+import React from "react";
+import { Loader2 } from "lucide-react";
+import { cva } from "class-variance-authority";
+import { cn } from "@/lib/utils";
+import { motion } from "motion/react";
+
+// 1. Variants Configuration
+const buttonVariants = cva(
+  "relative inline-flex items-center justify-center font-bold tracking-wide rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:pointer-events-none overflow-hidden cursor-pointer",
+  {
+    variants: {
+      variant: {
+        primary:
+          "bg-primary text-primary-foreground shadow-lg border border-transparent",
+        outline:
+          "bg-transparent border-2 border-primary text-primary hover:text-white",
+        ghost:
+          "bg-transparent text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800",
+        danger: "bg-red-600 text-white shadow-md",
+        white:
+          "bg-white text-slate-900 border border-slate-200 hover:bg-slate-50 shadow-sm",
+      },
+      size: {
+        sm: "h-9 px-4 text-xs",
+        md: "h-11 px-6 text-sm",
+        lg: "h-14 px-8 text-base",
+      },
+    },
+    defaultVariants: {
+      variant: "primary",
+      size: "md",
+    },
+  },
+);
+
+// 2. Button Component
+const Button = React.forwardRef(
+  (
+    {
+      children,
+      className,
+      variant,
+      size,
+      icon: Icon,
+      iconPlacement = "right",
+      isLoading = false,
+      disabled,
+      ...props
+    },
+    ref,
+  ) => {
+    const isPrimary = variant === "primary" || !variant;
+
+    return (
+      <motion.button
+        ref={ref}
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.95 }}
+        transition={{ type: "spring", stiffness: 400, damping: 17 }}
+        className={cn(buttonVariants({ variant, size, className }))}
+        disabled={disabled || isLoading}
+        {...props}
+      >
+        {/* Loading Spinner */}
+        {isLoading && (
+          <motion.div
+            initial={{ opacity: 0, rotate: 0 }}
+            animate={{ opacity: 1, rotate: 360 }}
+            transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+            className="mr-2"
+          >
+            <Loader2 className="w-4 h-4" />
+          </motion.div>
+        )}
+
+        {/* Left Icon */}
+        {!isLoading && Icon && iconPlacement === "left" && (
+          <Icon className="w-5 h-5 mr-2" />
+        )}
+
+        {/* Text Content */}
+        <span className="relative z-10 flex items-center gap-2">
+          {children}
+        </span>
+
+        {/* Right Icon (Slide Effect) */}
+        {!isLoading && Icon && iconPlacement === "right" && (
+          <motion.div
+            variants={{
+              hover: { x: 4 },
+              initial: { x: 0 },
+            }}
+            transition={{ type: "spring", stiffness: 300 }}
+          >
+            <Icon className="w-5 h-5 ml-2" />
+          </motion.div>
+        )}
+
+        {/* Shine Effect */}
+        {isPrimary && !isLoading && !disabled && (
+          <motion.div
+            initial={{ x: "-100%" }}
+            variants={{
+              hover: { x: "100%" },
+            }}
+            transition={{
+              repeat: Infinity,
+              repeatType: "loop",
+              duration: 1.5,
+              ease: "linear",
+              repeatDelay: 0.5,
+            }}
+            className="absolute inset-0 z-0 bg-linear-to-r from-transparent via-white/20 to-transparent skew-x-[-20deg]"
+          />
+        )}
+
+        {/* Outline Fill Effect */}
+        {variant === "outline" && (
+          <motion.div
+            className="absolute inset-0 bg-primary -z-10"
+            initial={{ scaleX: 0 }}
+            variants={{ hover: { scaleX: 1 } }}
+            transition={{ type: "tween", ease: "easeInOut", duration: 0.3 }}
+            style={{ originX: 0 }}
+          />
+        )}
+      </motion.button>
+    );
+  },
+);
+
+// Debugging name set
+Button.displayName = "Button";
+
+export { Button, buttonVariants };
