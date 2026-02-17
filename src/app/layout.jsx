@@ -1,5 +1,6 @@
 import { Exo_2, Outfit, DM_Sans } from "next/font/google";
 import "./globals.css";
+import ToastProvider from "@/components/ui/ToastProvider";
 
 const exo2 = Exo_2({
   variable: "--font-exo-2",
@@ -28,6 +29,7 @@ export default function RootLayout({ children }) {
         className={`${exo2.variable} ${outfit.variable} ${dmSans.variable} antialiased`}
       >
         {children}
+        <ToastProvider />
       </body>
     </html>
   );
