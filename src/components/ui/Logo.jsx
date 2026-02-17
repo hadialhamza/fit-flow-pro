@@ -28,7 +28,7 @@ const Logo = ({
           alt="FitFlow Pro Brand Icon"
           width={iconSize}
           height={iconSize}
-          quality={100}
+          quality={75}
           priority
           className="h-auto w-auto object-contain transition-transform group-hover:rotate-[-5deg]"
         />

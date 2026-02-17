@@ -1,5 +1,6 @@
 import { Exo_2, Outfit, DM_Sans } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/shared/navbar/Navbar";
 import ToastProvider from "@/components/ui/ToastProvider";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 
@@ -29,12 +30,8 @@ export default function RootLayout({ children }) {
       <body
         className={`${exo2.variable} ${outfit.variable} ${dmSans.variable} antialiased font-body`}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+        <ThemeProvider>
+          <Navbar />
           {children}
           <ToastProvider />
         </ThemeProvider>

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Theme */
+@variant dark (&:where([class~="dark"], [class~="dark"] *));
+
 /* --- Theme Configuration --- */
 @theme {
   /* Fonts Mapping */
