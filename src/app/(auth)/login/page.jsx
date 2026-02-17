@@ -15,7 +15,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-secondary/30 py-12 px-4 sm:px-6 lg:px-8">
       <Container className="max-w-md w-full">
-        {/* Brand Logo Above Card */}
+        {/* Brand Logo */}
         <div className="flex justify-center mb-8">
           <Logo variant="full" className="scale-110" />
         </div>
