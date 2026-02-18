@@ -20,19 +20,19 @@ export default function Home() {
     <main className="flex flex-col min-h-screen">
       {/* 1. Hero Section */}
       <Hero />
-      <HeroSection />
+      {/* <HeroSection /> */}
 
       {/* 2. Brand Stats */}
       <StatsSection />
 
       {/* 3. About Us */}
-      <AboutSection />
+      {/* <AboutSection /> */}
 
       {/* 4. Smart System Framework */}
       <SmartSystemFramework />
 
       {/* 5. Core Features */}
-      <FeaturesSection />
+      {/* <FeaturesSection /> */}
 
       {/* 6. Goal Intelligence Section */}
       <GoalIntelligence />
@@ -41,7 +41,7 @@ export default function Home() {
       <HealthEcosystem />
 
       {/* 8. Featured Programs */}
-      <WorkoutPrograms />
+      {/* <WorkoutPrograms /> */}
 
       {/* 9. Gamification */}
       <Gamify />
@@ -53,7 +53,7 @@ export default function Home() {
       <ComparisonSection />
 
       {/* 12. Membership/Pricing */}
-      <PricingSection />
+      {/* <PricingSection /> */}
 
       {/* 13. Call To Action */}
       <CTA />
