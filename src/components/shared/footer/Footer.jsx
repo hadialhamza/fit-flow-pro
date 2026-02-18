@@ -44,7 +44,22 @@ const Footer = () => {
             </div>
           </div>
 
-         
+          {/* 2️⃣ Platform */}
+          <FooterColumn title="Platform">
+            <FooterLink href="/features">
+              <Dumbbell className="w-4 h-4" />
+              Workout Tracker
+            </FooterLink>
+            <FooterLink href="/nutrition">Nutrition Planner</FooterLink>
+
+            <FooterLink href="/dashboard">
+              <LineChart className="w-4 h-4" />
+              Progress Analytics
+            </FooterLink>
+            <FooterLink href="/goals">Goals & Streaks</FooterLink>
+          </FooterColumn>
+
+        
         </div>
 
         {/* ===== Bottom Bar ===== */}
