@@ -86,7 +86,34 @@ const Footer = () => {
             </div>
 
             {/* Newsletter */}
-           
+            <div>
+              <h4 className="font-heading font-semibold text-foreground mb-4">
+                Stay Connected
+              </h4>
+              <p className="text-sm text-muted-foreground mb-4 max-w-xs mx-auto md:mx-0">
+                Get fitness tips, feature updates, and motivation straight to
+                your inbox.
+              </p>
+
+              <form className="space-y-3 max-w-xs mx-auto md:mx-0">
+                <div className="relative">
+                  <input
+                    type="email"
+                    placeholder="you@example.com"
+                    className={cn(
+                      "w-full rounded-xl px-4 py-2.5 text-sm",
+                      "bg-secondary/30 border border-border",
+                      "focus:outline-none focus:ring-2 focus:ring-primary/50",
+                      "placeholder:text-muted-foreground/50",
+                    )}
+                  />
+                  <Mail className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                </div>
+                <Button size="sm" className="w-full">
+                  Subscribe
+                </Button>
+              </form>
+            </div>
           </div>
         </div>
 
