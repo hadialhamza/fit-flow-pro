@@ -5,6 +5,8 @@ import FeaturesSection from "@/components/modules/home/FeaturesSection";
 import WorkoutPrograms from "@/components/modules/home/WorkoutPrograms";
 import PricingSection from "@/components/modules/home/PricingSection";
 import CTASection from "@/components/modules/home/CTASection";
+import HealthEcosystem from "@/components/modules/home/HealthEcosystem";
+import GoalIntelligence from "@/components/modules/home/GoalIntelligence";
 
 export default function Home() {
   return (
@@ -21,6 +23,13 @@ export default function Home() {
       {/* 4. Core Features */}
       <FeaturesSection />
 
+      {/* Goal Intelligence Section */}
+
+      <GoalIntelligence />
+
+      {/* Health Eco System Section */}
+
+      <HealthEcosystem />
       {/* 5. Featured Programs */}
       <WorkoutPrograms />
 
