@@ -70,7 +70,24 @@ const Footer = () => {
             <FooterLink href="/badges">Badges & Rewards</FooterLink>
           </FooterColumn>
 
-         
+          {/* 4️⃣ Resources + Newsletter */}
+          <div className="space-y-10 text-center md:text-left">
+            {/* Resources */}
+            <div>
+              <h4 className="font-heading font-semibold text-foreground mb-5">
+                Resources
+              </h4>
+              <ul className="space-y-3 text-sm text-muted-foreground">
+                <FooterLink href="/about">About FitFlow Pro</FooterLink>
+                <FooterLink href="/blog">Blog & Tips</FooterLink>
+                <FooterLink href="/faq">FAQs</FooterLink>
+                <FooterLink href="/support">Support</FooterLink>
+              </ul>
+            </div>
+
+            {/* Newsletter */}
+           
+          </div>
         </div>
 
         {/* ===== Bottom Bar ===== */}
