@@ -1,6 +1,7 @@
 import HeroSection from "@/components/modules/home/HeroSection";
 import StatsSection from "@/components/modules/home/StatsSection";
 import AboutSection from "@/components/modules/home/AboutSection";
+import SmartSystemFramework from "@/components/modules/home/SmartSystemFramework";
 import FeaturesSection from "@/components/modules/home/FeaturesSection";
 import WorkoutPrograms from "@/components/modules/home/WorkoutPrograms";
 import PricingSection from "@/components/modules/home/PricingSection";
@@ -18,16 +19,19 @@ export default function Home() {
       {/* 3. About Us */}
       <AboutSection />
 
-      {/* 4. Core Features */}
+      {/* 4. Smart System Framework */}
+      <SmartSystemFramework />
+
+      {/* 5. Core Features */}
       <FeaturesSection />
 
-      {/* 5. Featured Programs */}
+      {/* 6. Featured Programs */}
       <WorkoutPrograms />
 
-      {/* 6. Membership/Pricing */}
+      {/* 7. Membership/Pricing */}
       <PricingSection />
 
-      {/* 7. Call To Action */}
+      {/* 8. Call To Action */}
       <CTASection />
     </main>
   );
