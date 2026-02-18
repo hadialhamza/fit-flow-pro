@@ -1,6 +1,7 @@
 import HeroSection from "@/components/modules/home/HeroSection";
 import StatsSection from "@/components/modules/home/StatsSection";
 import AboutSection from "@/components/modules/home/AboutSection";
+import SmartSystemFramework from "@/components/modules/home/SmartSystemFramework";
 import FeaturesSection from "@/components/modules/home/FeaturesSection";
 import WorkoutPrograms from "@/components/modules/home/WorkoutPrograms";
 import PricingSection from "@/components/modules/home/PricingSection";
@@ -11,6 +12,8 @@ import Hero from "@/components/modules/home/Hero";
 import CTA from "@/components/modules/home/CTA";
 import Testimonial from "@/components/modules/home/Testimonial";
 import Gamify from "@/components/modules/home/Gamify";
+import GoalIntelligence from "@/components/modules/home/GoalIntelligence";
+import HealthEcosystem from "@/components/modules/home/HealthEcosystem";
 
 export default function Home() {
   return (
@@ -25,31 +28,34 @@ export default function Home() {
       {/* 3. About Us */}
       <AboutSection />
 
-      {/* 4. Core Features */}
+      {/* 4. Smart System Framework */}
+      <SmartSystemFramework />
+
+      {/* 5. Core Features */}
       <FeaturesSection />
 
-      {/* Goal Intelligence Section */}
-
+      {/* 6. Goal Intelligence Section */}
       <GoalIntelligence />
 
-      {/* Health Eco System Section */}
-
+      {/* 7. Health Eco System Section */}
       <HealthEcosystem />
-      {/* 5. Featured Programs */}
+
+      {/* 8. Featured Programs */}
       <WorkoutPrograms />
 
-      {/* Gamification */}
+      {/* 9. Gamification */}
       <Gamify />
 
-      {/* Testimonials */}
+      {/* 10. Testimonials */}
       <Testimonial />
-      {/* Compraison section  */}
-      <ComparisonSection></ComparisonSection>
 
-      {/* 6. Membership/Pricing */}
+      {/* 11. Comparison Section */}
+      <ComparisonSection />
+
+      {/* 12. Membership/Pricing */}
       <PricingSection />
 
-      {/* 7. Call To Action */}
+      {/* 13. Call To Action */}
       <CTA />
       {/* <CTASection /> */}
     </main>
