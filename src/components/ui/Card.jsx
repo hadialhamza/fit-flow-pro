@@ -37,7 +37,9 @@ const Card = React.forwardRef(
     { children, variant, padding, className, hoverEffect = true, ...props },
     ref,
   ) => {
+
     return (
+      
       <motion.div
         ref={ref}
         initial={{ opacity: 0, y: 10 }}
