@@ -31,7 +31,7 @@ const COMPARISON_DATA = [
 
 const ComparisonSection = () => {
   return (
-    <section className="py-24 bg-background">
+    <section className="py-24 bg-background min-h-[70vh]">
       <Container>
         {/* Section Heading */}
         <SectionTitle
