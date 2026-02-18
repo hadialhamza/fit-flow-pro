@@ -96,3 +96,24 @@ h5,
 h6 {
   font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 }
+
+/* একটা নতুন custom animation যার নাম .animate-pulse-slow
+এটা যে কোনো element-এ লাগালে সেটা খুব আস্তে আস্তে হালকা হয়ে আবার উজ্জ্বল হয় — যেন সাবলিমিনালি "জীবন্ত" লাগে। */
+
+@layer utilities {
+  .animate-pulse-slow {
+    animation: pulse 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 0.92; /* শুরুতে ও শেষে খুব বেশি হালকা না */
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1; /* মাঝে পুরো উজ্জ্বল */
+      transform: scale(1.03); /* খুব সামান্য বড় হয় → জীবন্ত লাগে */
+    }
+  }
+}

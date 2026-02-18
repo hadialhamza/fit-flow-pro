@@ -28,6 +28,13 @@ export default function Home() {
       {/* 4. Core Features */}
       <FeaturesSection />
 
+      {/* Goal Intelligence Section */}
+
+      <GoalIntelligence />
+
+      {/* Health Eco System Section */}
+
+      <HealthEcosystem />
       {/* 5. Featured Programs */}
       <WorkoutPrograms />
 
