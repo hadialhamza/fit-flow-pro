@@ -20,7 +20,7 @@ export default function CTA() {
             <Link href="/register">
                 <Button
                     size="lg"
-                    className="bg-accent text-white text-lg px-10 py-5 flex items-center gap-2"
+                    className="bg-accent/85 text-white text-lg px-10 py-5 flex items-center gap-2"
                 >
                     Create Free Account
                     <ArrowDownNarrowWide className="w-7 h-7 rotate-270" />
