@@ -7,6 +7,7 @@ import PricingSection from "@/components/modules/home/PricingSection";
 import CTASection from "@/components/modules/home/CTASection";
 
 import Hero from "@/components/modules/home/Hero";
+import CTA from "@/components/modules/home/CTA";
 
 export default function Home() {
   return (
@@ -31,7 +32,8 @@ export default function Home() {
       <PricingSection />
 
       {/* 7. Call To Action */}
-      <CTASection />
+      <CTA />
+      {/* <CTASection /> */}
     </main>
   );
 }
