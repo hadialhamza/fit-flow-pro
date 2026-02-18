@@ -5,6 +5,7 @@ import FeaturesSection from "@/components/modules/home/FeaturesSection";
 import WorkoutPrograms from "@/components/modules/home/WorkoutPrograms";
 import PricingSection from "@/components/modules/home/PricingSection";
 import CTASection from "@/components/modules/home/CTASection";
+import ComparisonSection from "@/components/modules/home/ComparisonSection";
 
 export default function Home() {
   return (
@@ -23,6 +24,9 @@ export default function Home() {
 
       {/* 5. Featured Programs */}
       <WorkoutPrograms />
+
+      {/* Compraison section  */}
+      <ComparisonSection></ComparisonSection>
 
       {/* 6. Membership/Pricing */}
       <PricingSection />
