@@ -51,7 +51,7 @@ const Footer = () => {
               Workout Tracker
             </FooterLink>
             <FooterLink href="/nutrition">Nutrition Planner</FooterLink>
-
+            
             <FooterLink href="/dashboard">
               <LineChart className="w-4 h-4" />
               Progress Analytics
@@ -59,7 +59,18 @@ const Footer = () => {
             <FooterLink href="/goals">Goals & Streaks</FooterLink>
           </FooterColumn>
 
-        
+          {/* 3️⃣ Management */}
+          <FooterColumn title="Management">
+            <FooterLink href="/trainer">Trainer Dashboard</FooterLink>
+            <FooterLink href="/admin">
+              <Shield className="w-4 h-4" />
+              Admin Panel
+            </FooterLink>
+            <FooterLink href="/reports">Weekly Reports</FooterLink>
+            <FooterLink href="/badges">Badges & Rewards</FooterLink>
+          </FooterColumn>
+
+         
         </div>
 
         {/* ===== Bottom Bar ===== */}
