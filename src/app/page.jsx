@@ -9,6 +9,7 @@ import CTASection from "@/components/modules/home/CTASection";
 import Hero from "@/components/modules/home/Hero";
 import CTA from "@/components/modules/home/CTA";
 import Testimonial from "@/components/modules/home/Testimonial";
+import Gamify from "@/components/modules/home/Gamify";
 
 export default function Home() {
   return (
@@ -29,6 +30,10 @@ export default function Home() {
       {/* 5. Featured Programs */}
       <WorkoutPrograms />
 
+      {/* Gamification */}
+      <Gamify />
+
+      {/* Testimonials */}
       <Testimonial />
 
       {/* 6. Membership/Pricing */}
