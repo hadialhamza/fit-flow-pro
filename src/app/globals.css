@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@plugin "daisyui";
 
 /* Theme */
 @variant dark (&:where([class~="dark"], [class~="dark"] *));

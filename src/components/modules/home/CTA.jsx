@@ -12,7 +12,7 @@ export default function CTA() {
                 Ready to Take Control of Your Fitness?
             </h2>
 
-            <p className="md:text-lg text-gray-300 mb-10 max-w-2xl mx-auto">
+            <p className="md:text-lg text-gray-200 mb-10 max-w-2xl mx-auto">
                 Join thousands of users who are training smarter, tracking better,
                 and transforming faster with FitFlow Pro.
             </p>
@@ -23,7 +23,7 @@ export default function CTA() {
                     className="bg-accent text-white text-lg px-10 py-5 flex items-center gap-2"
                 >
                     Create Free Account
-                    <ArrowDownNarrowWide className="w-5 h-5 rotate-270" />
+                    <ArrowDownNarrowWide className="w-7 h-7 rotate-270" />
                 </Button>
             </Link>
         </div>
