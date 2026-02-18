@@ -6,10 +6,13 @@ import WorkoutPrograms from "@/components/modules/home/WorkoutPrograms";
 import PricingSection from "@/components/modules/home/PricingSection";
 import CTASection from "@/components/modules/home/CTASection";
 
+import Hero from "@/components/modules/home/Hero";
+
 export default function Home() {
   return (
     <main className="flex flex-col min-h-screen">
       {/* 1. Hero Section */}
+      <Hero />
       <HeroSection />
 
       {/* 2. Brand Stats */}
