@@ -116,4 +116,79 @@ h6 {
       transform: scale(1.03); /* খুব সামান্য বড় হয় → জীবন্ত লাগে */
     }
   }
+
+  /* Scroll Animation Utilities */
+  .animate-scroll-in {
+    animation: scrollFadeIn 0.8s ease-out forwards;
+  }
+
+  .animate-scroll-in-up {
+    animation: scrollSlideUp 0.8s ease-out forwards;
+  }
+
+  .animate-scroll-in-left {
+    animation: scrollSlideLeft 0.8s ease-out forwards;
+  }
+
+  .animate-scroll-in-right {
+    animation: scrollSlideRight 0.8s ease-out forwards;
+  }
+
+  .animate-scroll-in-scale {
+    animation: scrollScaleIn 0.8s ease-out forwards;
+  }
+
+  /* Scroll Animation Keyframes */
+  @keyframes scrollFadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes scrollSlideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scrollSlideLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scrollSlideRight {
+    from {
+      opacity: 0;
+      transform: translateX(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scrollScaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
 }
