@@ -56,8 +56,13 @@ const Button = React.forwardRef(
     return (
       <motion.button
         ref={ref}
-        whileHover={{ scale: 1.02 }}
+        initial="initial"
+        whileHover="hover"
         whileTap={{ scale: 0.95 }}
+        variants={{
+          initial: { scale: 1 },
+          hover: { scale: 1.02 },
+        }}
         transition={{ type: "spring", stiffness: 400, damping: 17 }}
         className={cn(buttonVariants({ variant, size, className }))}
         disabled={disabled || isLoading}
@@ -101,18 +106,19 @@ const Button = React.forwardRef(
         {/* Shine Effect */}
         {isPrimary && !isLoading && !disabled && (
           <motion.div
-            initial={{ x: "-100%" }}
             variants={{
-              hover: { x: "100%" },
+              initial: {
+                x: "-100%",
+                opacity: 0,
+                transition: { duration: 0 },
+              },
+              hover: {
+                x: "100%",
+                opacity: 1,
+                transition: { duration: 0.5, ease: "easeInOut" },
+              },
             }}
-            transition={{
-              repeat: Infinity,
-              repeatType: "loop",
-              duration: 1.5,
-              ease: "linear",
-              repeatDelay: 0.5,
-            }}
-            className="absolute inset-0 z-0 bg-linear-to-r from-transparent via-white/20 to-transparent skew-x-[-20deg]"
+            className="absolute inset-0 z-0 bg-linear-to-r from-transparent via-white/30 to-transparent skew-x-[-20deg]"
           />
         )}
 
@@ -120,8 +126,10 @@ const Button = React.forwardRef(
         {variant === "outline" && (
           <motion.div
             className="absolute inset-0 bg-primary -z-10"
-            initial={{ scaleX: 0 }}
-            variants={{ hover: { scaleX: 1 } }}
+            variants={{
+              initial: { scaleX: 0 },
+              hover: { scaleX: 1 },
+            }}
             transition={{ type: "tween", ease: "easeInOut", duration: 0.3 }}
             style={{ originX: 0 }}
           />

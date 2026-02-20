@@ -3,31 +3,6 @@
 /* Theme */
 @variant dark (&:where([class~="dark"], [class~="dark"] *));
 
-/* --- Theme Configuration --- */
-@theme {
-  /* Fonts Mapping */
-  --font-logo: var(--font-exo-2);
-  --font-heading: var(--font-outfit);
-  --font-body: var(--font-dm-sans);
-
-  /* Colors Mapping */
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  /* Border Radius */
-  --radius: 0.6rem;
-}
-
 /* --- CSS Variables --- */
 :root {
   /* Base Colors */
@@ -56,23 +31,54 @@
 
 /* --- Dark Mode Variables --- */
 .dark {
+  /* Base Colors */
   --background: #020617;
   --foreground: #f8fafc;
 
+  /* Primary: Emerald-500 */
   --primary: #10b981;
   --primary-foreground: #ffffff;
 
+  /* Secondary: Slate-800/900 */
   --secondary: #1e293b;
   --secondary-foreground: #f8fafc;
 
+  /* Accent: Orange-500 */
   --accent: #f97316;
   --accent-foreground: #ffffff;
 
+  /* Muted & UI Elements */
   --muted: #1e293b;
   --muted-foreground: #94a3b8;
   --border: #1e293b;
   --input: #1e293b;
   --ring: #10b981;
+}
+
+/* --- Theme Configuration --- */
+@theme {
+  /* Fonts Mapping */
+  --font-logo: var(--font-exo-2);
+  --font-heading: var(--font-outfit);
+  --font-body: var(--font-dm-sans);
+
+  /* Colors Mapping */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Shared Border Radius */
+  --radius: 0.6rem;
 }
 
 /* --- Global Reset --- */
@@ -98,6 +104,19 @@ h6 {
 }
 
 @layer utilities {
+  .transition-header {
+    transition-property:
+      color,
+      background-color,
+      border-color,
+      padding,
+      box-shadow,
+      filter,
+      backdrop-filter,
+      -webkit-backdrop-filter;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
 
   /* Scroll Animation Utilities */
   .animate-scroll-in {
