@@ -8,14 +8,9 @@ import { motion, AnimatePresence } from "motion/react";
 import Container from "@/components/ui/Container";
 import Logo from "@/components/ui/Logo";
 import NavLink from "@/components/ui/NavLink";
-import dynamic from "next/dynamic";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-
-const ThemeToggle = dynamic(() => import("@/components/ui/ThemeToggle"), {
-  ssr: false,
-  loading: () => <div className="w-9 h-9 rounded-md bg-muted" />,
-});
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
