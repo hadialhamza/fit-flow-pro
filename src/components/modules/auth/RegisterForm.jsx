@@ -46,12 +46,14 @@ const RegisterForm = () => {
             newErrors.confirmPassword = "Passwords do not match";
         }
 
+        // Set field errors first, then check terms
+        setErrors(newErrors);
+
         if (!formData.agreeTerms) {
             toast.error("You must agree to the Terms of Service");
             return false;
         }
 
-        setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
     };
 

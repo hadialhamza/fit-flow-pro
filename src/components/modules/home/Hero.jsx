@@ -92,7 +92,7 @@ export default function Hero() {
                 </Button>
               </Link>
 
-              <Link href="features">
+              <Link href="/features">
                 <Button
                   size="md"
                   variant="outline"
