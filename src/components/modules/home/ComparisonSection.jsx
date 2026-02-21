@@ -1,10 +1,9 @@
-"use client";
-
+import React from "react";
 import { Check, X, Smartphone } from "lucide-react";
-import { motion } from "motion/react";
 import Container from "@/components/ui/Container";
 import SectionTitle from "@/components/ui/SectionTitle";
 import Logo from "@/components/ui/Logo";
+import FadeInScroll from "@/components/ui/FadeInScroll";
 import { cn } from "@/lib/utils";
 
 const COMPARISON_DATA = [
@@ -30,103 +29,81 @@ const COMPARISON_DATA = [
   },
 ];
 
-const ComparisonSection = () => {
+export default function ComparisonSection() {
   return (
     <section className="py-24 bg-background min-h-[70vh]">
       <Container>
         {/* Section Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true, amount: 0.3 }}
-        >
+        <FadeInScroll delay={0}>
           <SectionTitle
-            title="Why FitFlowPro is Different"
+            tag="Comparison"
+            title={
+              <>
+                Why <span className="text-primary">FitFlow Pro</span> is
+                Different
+              </>
+            }
             subtitle="A smarter way to plan, track, and transform your fitness journey."
             align="center"
           />
-        </motion.div>
+        </FadeInScroll>
 
         {/* Comparison Card */}
-        <motion.div
-          className="mt-14 max-w-5xl mx-auto"
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          viewport={{ once: true, amount: 0.3 }}
-        >
-          <div className="overflow-hidden rounded-2xl border border-border shadow-sm">
+        <FadeInScroll delay={200} className="mt-14 max-w-5xl mx-auto">
+          <div className="overflow-hidden rounded-2xl border border-border shadow-xl shadow-black/5 dark:shadow-black/20 bg-card">
             {/* Header */}
             <div className="grid grid-cols-2">
               {/* Traditional */}
-              <motion.div
-                className="flex items-center gap-3 px-6 py-5 bg-secondary/40"
-                whileHover={{ backgroundColor: "rgba(148, 163, 184, 0.3)" }}
-              >
-                <Smartphone className="w-5 h-5 text-muted-foreground" />
-                <h4 className="font-heading font-semibold text-foreground">
-                  Traditional Fitness Apps
+              <div className="flex flex-col md:flex-row items-center justify-center md:justify-start gap-3 px-6 py-6 bg-secondary/60 transition-colors duration-300 hover:bg-secondary/80 border-b border-border text-center md:text-left">
+                <Smartphone className="w-6 h-6 text-muted-foreground" />
+                <h4 className="font-heading font-semibold text-foreground md:text-lg">
+                  Traditional Apps
                 </h4>
-              </motion.div>
+              </div>
 
               {/* FitFlowPro */}
-              <motion.div
-                className="flex items-center gap-3 px-6 py-5 bg-primary/10"
-                whileHover={{ backgroundColor: "rgba(16, 185, 129, 0.15)" }}
-              >
+              <div className="flex flex-col md:flex-row items-center justify-center md:justify-start gap-3 px-6 py-6 bg-primary/10 transition-colors duration-300 hover:bg-primary/20 border-b border-primary/20 text-center md:text-left">
                 <Logo variant="icon" />
-                <h4 className="font-heading font-semibold text-foreground">
+                <h4 className="font-heading font-bold text-foreground md:text-lg">
                   FitFlow<span className="text-accent">Pro</span>
                 </h4>
-              </motion.div>
+              </div>
             </div>
 
             {/* Rows */}
-            <div>
+            <div className="flex flex-col">
               {COMPARISON_DATA.map((item, index) => (
-                <motion.div
+                <div
                   key={index}
                   className={cn(
-                    "grid grid-cols-2 items-center",
-                    "border-t border-border",
+                    "grid grid-cols-2 items-stretch border-b border-border/50 last:border-0",
                   )}
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  transition={{ duration: 0.4, delay: index * 0.05 }}
-                  viewport={{ once: true, amount: 0.5 }}
                 >
-                  {/* Left Column */}
-                  <motion.div
-                    className="flex items-center gap-3 px-6 py-5 bg-red-50/40 dark:bg-red-950/20"
-                    whileHover={{ backgroundColor: "rgba(248, 113, 113, 0.1)" }}
-                  >
-                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-red-500 text-white">
+                  {/* Left Column (Traditional - Red/Negative) */}
+                  <div className="group flex items-center gap-3 px-4 md:px-6 py-5 bg-red-500/5 dark:bg-red-950/20 transition-all duration-300 hover:bg-red-500/10 dark:hover:bg-red-900/40 relative z-0 hover:z-10 hover:shadow-md hover:-translate-y-0.5">
+                    <span className="flex shrink-0 items-center justify-center w-6 h-6 rounded-full bg-red-500/20 text-red-600 dark:text-red-400 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
                       <X className="w-4 h-4" />
                     </span>
-                    <span className="text-sm text-foreground">{item.left}</span>
-                  </motion.div>
+                    <span className="text-sm md:text-base text-foreground/80 leading-tight">
+                      {item.left}
+                    </span>
+                  </div>
 
-                  {/* Right Column */}
-                  <motion.div
-                    className="flex items-center gap-3 px-6 py-5 bg-primary/5"
-                    whileHover={{ backgroundColor: "rgba(16, 185, 129, 0.1)" }}
-                  >
-                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-primary-foreground">
+                  {/* Right Column (FitFlowPro - Emerald/Positive) */}
+                  <div className="group flex items-center gap-3 px-4 md:px-6 py-5 bg-primary/5 transition-all duration-300 hover:bg-primary/15 border-l border-primary/20 relative z-0 hover:z-10 hover:shadow-md hover:-translate-y-0.5">
+                    <span className="flex shrink-0 items-center justify-center w-6 h-6 rounded-full bg-primary text-primary-foreground shadow-sm shadow-primary/30 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
                       <Check className="w-4 h-4" />
                     </span>
-                    <span className="text-sm font-medium text-foreground">
+                    <span className="text-sm md:text-base font-medium text-foreground leading-tight">
                       {item.right}
                     </span>
-                  </motion.div>
-                </motion.div>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
-        </motion.div>
+        </FadeInScroll>
       </Container>
     </section>
   );
-};
-
-export default ComparisonSection;
+}

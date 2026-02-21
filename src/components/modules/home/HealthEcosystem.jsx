@@ -120,24 +120,19 @@ export default function HealthEcosystem() {
           </h4>
 
           <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8 flex-wrap px-4">
-            {/* Left box - Data Input */}
-            <div className="bg-secondary/80 backdrop-blur-sm border border-border/50 px-6 py-4 rounded-2xl text-base font-semibold text-muted-foreground shadow-sm transition-transform hover:-translate-y-1 hover:shadow-md duration-300">
-              Training + Nutrition
+            <div className="bg-secondary/50 backdrop-blur-md border border-border/50 px-7 py-5 rounded-2xl text-base font-semibold text-foreground/90 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/50 hover:text-blue-500">
+              Training + Nutrition + Recovery
             </div>
 
-            <ArrowRight className="hidden md:block w-6 h-6 text-primary/50 animate-pulse" />
-            <ArrowRight className="block md:hidden w-6 h-6 text-primary/50 rotate-90 animate-pulse" />
+            <ArrowRight className="w-6 h-6 text-muted-foreground/30 animate-pulse rotate-90 md:rotate-0" />
 
-            {/* Middle box - Intelligent Analytics */}
-            <div className="bg-primary/10 border border-primary/20 px-6 py-4 rounded-2xl text-base font-bold text-primary shadow-md shadow-primary/5 transition-transform hover:-translate-y-1 hover:shadow-primary/10 duration-300">
+            <div className="bg-primary/5 backdrop-blur-md border border-primary/20 px-7 py-5 rounded-2xl text-base font-bold text-primary transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:bg-primary/10">
               Intelligent Analytics
             </div>
 
-            <ArrowRight className="hidden md:block w-6 h-6 text-primary/50 animate-pulse" />
-            <ArrowRight className="block md:hidden w-6 h-6 text-primary/50 rotate-90 animate-pulse" />
+            <ArrowRight className="w-6 h-6 text-muted-foreground/30 animate-pulse rotate-90 md:rotate-0" />
 
-            {/* Right Box - Results */}
-            <div className="bg-linear-to-r from-primary to-accent border border-primary/20 px-8 py-5 rounded-2xl text-lg font-black tracking-wide text-primary-foreground shadow-lg shadow-primary/30 transition-transform hover:-translate-y-1 hover:scale-105 duration-300">
+            <div className="bg-accent/5 backdrop-blur-md border border-accent/20 px-7 py-5 rounded-2xl text-base font-bold text-accent transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:bg-accent/10">
               Real Results
             </div>
           </div>

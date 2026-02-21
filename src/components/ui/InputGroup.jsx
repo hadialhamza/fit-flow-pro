@@ -10,7 +10,8 @@ const InputGroup = React.forwardRef(
     {
       label,
       error, // Validation Error Message
-      icon: Icon, // Left Icon
+      icon, // Icon
+      iconPlacement = "left", // "left" | "right"
       type = "text",
       className,
       containerClassName,
@@ -46,10 +47,18 @@ const InputGroup = React.forwardRef(
         )}
 
         <div className="relative group">
-          {/* Left Icon */}
-          {Icon && (
-            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors duration-200 group-focus-within:text-primary">
-              <Icon className="h-4 w-4" />
+          {/* Icon */}
+          {icon && (
+            <div
+              className={cn(
+                "absolute top-1/2 -translate-y-1/2 text-muted-foreground transition-colors duration-200 group-focus-within:text-primary z-10 pointer-events-none",
+                iconPlacement === "right" ? "right-3" : "left-3"
+              )}
+            >
+              {React.isValidElement(icon)
+                ? React.cloneElement(icon, { className: cn("h-4 w-4", icon.props.className) })
+                : React.createElement(icon, { className: "h-4 w-4" })
+              }
             </div>
           )}
 
@@ -62,7 +71,8 @@ const InputGroup = React.forwardRef(
               "placeholder:text-muted-foreground/50",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:border-primary",
               "disabled:cursor-not-allowed disabled:opacity-50",
-              Icon ? "pl-10" : "",
+              icon && iconPlacement === "left" ? "pl-10" : "",
+              icon && iconPlacement === "right" ? "pr-10" : "",
               error ? "border-red-500 focus-visible:ring-red-500/50" : "", // Error state
               className,
             )}
