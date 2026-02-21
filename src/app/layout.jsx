@@ -2,6 +2,7 @@ import { Outfit, DM_Sans } from "next/font/google";
 import "./globals.css";
 import ToastProvider from "@/components/ui/ToastProvider";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
+import QueryProvider from "@/providers/QueryProvider";
 
 
 const outfit = Outfit({
@@ -38,10 +39,12 @@ export default function RootLayout({ children }) {
       <body
         className={`${outfit.variable} ${dmSans.variable} antialiased font-body min-h-screen bg-background text-foreground flex flex-col`}
       >
-        <ThemeProvider>
-          {children}
-          <ToastProvider />
-        </ThemeProvider>
+        <QueryProvider>
+          <ThemeProvider>
+            {children}
+            <ToastProvider />
+          </ThemeProvider>
+        </QueryProvider>
       </body>
     </html>
   );

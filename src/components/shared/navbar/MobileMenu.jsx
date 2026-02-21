@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, LogOut, LayoutDashboard, User, Settings } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,10 +10,30 @@ import Container from "@/components/ui/Container";
 import NavLink from "@/components/ui/NavLink";
 import { Button } from "@/components/ui/Button";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import { useUser, useLogout } from "@/hooks/useAuth";
+import { toast } from "sonner";
 
 const MobileMenu = ({ navLinks }) => {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+  const { data: user, isLoading } = useUser();
+  const { mutateAsync: logoutMutation } = useLogout();
+
+  const getDashboardRoute = () => {
+    if (user?.role === "admin") return "/admin-dashboard";
+    if (user?.role === "trainer") return "/trainer-dashboard";
+    return "/dashboard";
+  };
+
+  const handleLogout = async () => {
+    try {
+      setIsOpen(false);
+      await logoutMutation();
+      toast.success("Logged out successfully");
+    } catch (error) {
+      toast.error("Logout failed. Please try again.");
+    }
+  };
 
   // Lock body scroll when menu is open
   useEffect(() => {
@@ -92,18 +112,49 @@ const MobileMenu = ({ navLinks }) => {
               </motion.nav>
 
               <motion.div
-                className="pt-6 flex flex-col gap-4 pb-10"
+                className="pt-6 flex flex-col gap-4 mt-2 border-t border-border/30 pb-10"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.4 }}
               >
-                <Link
-                  href="/login"
-                  className="w-full"
-                  onClick={() => setIsOpen(false)}
-                >
-                  <Button className="w-full">Log in</Button>
-                </Link>
+                {isLoading ? (
+                  <div className="w-full h-11 rounded-lg bg-secondary/80 animate-pulse border border-border/60"></div>
+                ) : user ? (
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-3 px-2 mb-2">
+                      <div className="w-10 h-10 bg-primary/20 text-primary flex items-center justify-center rounded-full font-bold text-lg shadow-sm border border-primary/30">
+                        {user.name?.charAt(0).toUpperCase() || "U"}
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-foreground leading-tight">{user.name}</p>
+                        <p className="text-xs text-muted-foreground">{user.email}</p>
+                      </div>
+                    </div>
+
+                    <Link href={getDashboardRoute()} onClick={() => setIsOpen(false)}>
+                      <Button variant="outline" className="w-full justify-start py-5 px-4 bg-secondary/30">
+                        <LayoutDashboard className="w-4 h-4 mr-3 text-primary" />
+                        Dashboard
+                      </Button>
+                    </Link>
+                    <Button
+                      variant="outline"
+                      className="w-full justify-start py-5 px-4 text-red-500 hover:text-red-500 hover:bg-red-500/10 border-red-500/20"
+                      onClick={handleLogout}
+                    >
+                      <LogOut className="w-4 h-4 mr-3" />
+                      Log out
+                    </Button>
+                  </div>
+                ) : (
+                  <Link
+                    href="/login"
+                    className="w-full"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    <Button className="w-full">Log in</Button>
+                  </Link>
+                )}
               </motion.div>
             </Container>
           </motion.div>
