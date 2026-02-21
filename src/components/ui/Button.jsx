@@ -43,7 +43,7 @@ const Button = React.forwardRef(
       className,
       variant,
       size,
-      icon: Icon,
+      icon,
       iconPlacement = "right",
       isLoading = false,
       disabled,
@@ -81,8 +81,10 @@ const Button = React.forwardRef(
         )}
 
         {/* Left Icon */}
-        {!isLoading && Icon && iconPlacement === "left" && (
-          <Icon className="w-5 h-5 mr-2" />
+        {!isLoading && icon && iconPlacement === "left" && (
+          React.isValidElement(icon)
+            ? React.cloneElement(icon, { className: cn("w-5 h-5 mr-2", icon.props.className) })
+            : React.createElement(icon, { className: "w-5 h-5 mr-2" })
         )}
 
         {/* Text Content */}
@@ -91,15 +93,18 @@ const Button = React.forwardRef(
         </span>
 
         {/* Right Icon (Slide Effect) */}
-        {!isLoading && Icon && iconPlacement === "right" && (
+        {!isLoading && icon && iconPlacement === "right" && (
           <motion.div
             variants={{
-              hover: { x: 4 },
               initial: { x: 0 },
+              hover: { x: 4 },
             }}
             transition={{ type: "spring", stiffness: 300 }}
           >
-            <Icon className="w-5 h-5 ml-2" />
+            {React.isValidElement(icon)
+              ? React.cloneElement(icon, { className: cn("w-5 h-5 ml-2", icon.props.className) })
+              : React.createElement(icon, { className: "w-5 h-5 ml-2" })
+            }
           </motion.div>
         )}
 

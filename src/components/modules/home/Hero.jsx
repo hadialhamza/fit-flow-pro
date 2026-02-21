@@ -4,11 +4,15 @@ import HeroMockup from "./hero/HeroMockup";
 
 export default function Hero() {
   return (
-    <section className="bg-background">
+    <section className="bg-background min-h-[80vh] flex items-center py-10 pt-30 md:pt-20">
       <Container>
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center py-24 lg:py-32">
-          <HeroAnimations />
-          <HeroMockup />
+        <div className="flex flex-col lg:flex-row gap-12 items-center">
+          <div className="w-full lg:w-[60%]">
+            <HeroAnimations />
+          </div>
+          <div className="w-full lg:w-[40%]">
+            <HeroMockup />
+          </div>
         </div>
       </Container>
     </section>
