@@ -8,6 +8,25 @@ import { cn } from "@/lib/utils";
 
 const ThemeToggle = ({ className }) => {
   const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return (
+      <button
+        className={cn(
+          "relative flex items-center justify-center w-10 h-10 rounded-xl bg-secondary/50 border border-border/50",
+          className,
+        )}
+        aria-label="Toggle Theme placeholder"
+      >
+        <div className="w-5 h-5" />
+      </button>
+    );
+  }
 
   const isDark = resolvedTheme === "dark";
 
@@ -24,9 +43,9 @@ const ThemeToggle = ({ className }) => {
         {isDark ? (
           <motion.div
             key="moon"
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -20, opacity: 0 }}
+            initial={{ x: -20, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: 20, opacity: 0 }}
             transition={{ duration: 0.2, ease: "easeInOut" }}
           >
             <Moon className="w-5 h-5 text-primary" />
@@ -34,9 +53,9 @@ const ThemeToggle = ({ className }) => {
         ) : (
           <motion.div
             key="sun"
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -20, opacity: 0 }}
+            initial={{ x: -20, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: 20, opacity: 0 }}
             transition={{ duration: 0.2, ease: "easeInOut" }}
           >
             <Sun className="w-5 h-5 text-accent" />
