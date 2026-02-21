@@ -59,7 +59,6 @@
 /* --- Theme Configuration --- */
 @theme {
   /* Fonts Mapping */
-  --font-logo: var(--font-exo-2);
   --font-heading: var(--font-outfit);
   --font-body: var(--font-dm-sans);
 

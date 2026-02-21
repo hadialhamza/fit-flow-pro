@@ -1,5 +1,4 @@
-import { motion } from "motion/react";
-import { CheckCircle2, Circle, Flame, Droplets, Clock } from "lucide-react";
+import { CheckCircle2, Circle } from "lucide-react";
 
 export const StatItem = ({ icon: Icon, iconClass, value, label }) => (
   <div className="flex flex-col items-center gap-0.5 flex-1 py-2.5">

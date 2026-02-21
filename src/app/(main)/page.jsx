@@ -7,7 +7,6 @@ import Testimonial from "@/components/modules/home/Testimonial";
 import Gamify from "@/components/modules/home/Gamify";
 import GoalIntelligence from "@/components/modules/home/GoalIntelligence";
 import HealthEcosystem from "@/components/modules/home/HealthEcosystem";
-import Logo from "@/components/ui/Logo";
 
 export const metadata = {
   title: "FitFlow Pro — Train Smarter, Track Better, Transform Faster",
@@ -17,10 +16,9 @@ export const metadata = {
 
 export default function Home() {
   return (
-    <main className="flex flex-col min-h-screen">
+    <main className="flex flex-col flex-1 w-full">
       {/* 1. Hero Section */}
       <Hero />
-      {/* <HeroSection /> */}
 
       {/* 2. Brand Stats */}
       <StatsSection />
