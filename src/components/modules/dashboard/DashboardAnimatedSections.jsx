@@ -5,23 +5,26 @@ import StatsCard from "@/components/modules/dashboard/StatsCard";
 import RecentActivity from "@/components/modules/dashboard/RecentActivity";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
 import { Activity, Flame, Timer, TrendingUp, BarChart3 } from "lucide-react";
-
-// Animated stats grid — isolated client component (Leaf Pattern)
 export function DashboardStatsGrid() {
+    const statsData = [
+        { title: "Total Workouts", value: "12", change: "+2.5%", icon: Activity, trend: "up" },
+        { title: "Calories Burned", value: "2,340", change: "+12%", icon: Flame, trend: "up" },
+        { title: "Active Minutes", value: "340", change: "-5.4%", icon: Timer, trend: "down" },
+        { title: "Progress", value: "85%", change: "+4%", icon: TrendingUp, trend: "up" },
+    ];
+
     return (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-                <StatsCard title="Total Workouts" value="12" change="+2.5%" icon={Activity} />
-            </motion.div>
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-                <StatsCard title="Calories Burned" value="2,340" change="+12%" icon={Flame} trend="up" />
-            </motion.div>
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-                <StatsCard title="Active Minutes" value="340" change="-5.4%" icon={Timer} trend="down" />
-            </motion.div>
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
-                <StatsCard title="Progress" value="85%" change="+4%" icon={TrendingUp} />
-            </motion.div>
+            {statsData.map((stat, i) => (
+                <motion.div
+                    key={i}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.1 * (i + 1) }}
+                >
+                    <StatsCard {...stat} index={i} />
+                </motion.div>
+            ))}
         </div>
     );
 }
