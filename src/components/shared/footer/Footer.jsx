@@ -98,35 +98,10 @@ const Footer = () => {
             </FooterColumn>
           </FadeInScroll>
 
-          {/* 4️⃣ Resources + Newsletter */}
-          <FadeInScroll
-            delay={300}
-            className="space-y-10 text-center md:text-left"
-          >
-            {/* Resources */}
+          {/* 4️⃣ Newsletter */}
+          <FadeInScroll delay={300} className="text-center md:text-left">
             <div>
               <h4 className="flex items-center justify-center md:justify-start font-heading font-bold text-foreground mb-5 tracking-wide uppercase text-sm">
-                Resources
-              </h4>
-              <ul className="space-y-3 text-sm text-muted-foreground">
-                <FooterLink href="/about" icon={Info}>
-                  About FitFlow Pro
-                </FooterLink>
-                <FooterLink href="/blog" icon={BookOpen}>
-                  Blog & Tips
-                </FooterLink>
-                <FooterLink href="/faq" icon={HelpCircle}>
-                  FAQs
-                </FooterLink>
-                <FooterLink href="/support" icon={LifeBuoy}>
-                  Support
-                </FooterLink>
-              </ul>
-            </div>
-
-            {/* Newsletter */}
-            <div>
-              <h4 className="font-heading font-bold text-foreground mb-4 tracking-wide uppercase text-sm">
                 Stay Connected
               </h4>
               <p className="text-sm text-muted-foreground mb-4 max-w-xs mx-auto md:mx-0">
