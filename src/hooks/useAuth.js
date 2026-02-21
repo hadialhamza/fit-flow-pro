@@ -1,5 +1,12 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import axiosInstance from "../lib/axios";
+import {
+  fetchUser,
+  loginUser,
+  registerUser,
+  logoutUser,
+  forgotPassword,
+  resetPassword,
+} from "@/api/auth.api.js";
 
 // 1. Fetch current user (Session query)
 export const useUser = () => {
@@ -7,8 +14,7 @@ export const useUser = () => {
     queryKey: ["authUser"],
     queryFn: async () => {
       try {
-        const { data } = await axiosInstance.get("/auth/me");
-        return data.data; // The actual user object from backend response
+        return await fetchUser();
       } catch (error) {
         return null;
       }
@@ -24,8 +30,7 @@ export const useLogin = () => {
 
   return useMutation({
     mutationFn: async (credentials) => {
-      const { data } = await axiosInstance.post("/auth/login", credentials);
-      return data.data;
+      return await loginUser(credentials);
     },
     onSuccess: (user) => {
       queryClient.setQueryData(["authUser"], user);
@@ -37,8 +42,7 @@ export const useLogin = () => {
 export const useRegister = () => {
   return useMutation({
     mutationFn: async (userData) => {
-      const { data } = await axiosInstance.post("/auth/register", userData);
-      return data;
+      return await registerUser(userData);
     },
   });
 };
@@ -49,11 +53,29 @@ export const useLogout = () => {
 
   return useMutation({
     mutationFn: async () => {
-      await axiosInstance.post("/auth/logout");
+      await logoutUser();
     },
     onSuccess: () => {
       queryClient.setQueryData(["authUser"], null);
       queryClient.clear();
+    },
+  });
+};
+
+// 5. Forgot Password Mutation
+export const useForgotPassword = () => {
+  return useMutation({
+    mutationFn: async (email) => {
+      return await forgotPassword(email);
+    },
+  });
+};
+
+// 6. Reset Password Mutation
+export const useResetPassword = () => {
+  return useMutation({
+    mutationFn: async ({ token, newPassword }) => {
+      return await resetPassword(token, newPassword);
     },
   });
 };

@@ -104,7 +104,7 @@ const LoginForm = () => {
         />
         <div className="flex justify-end">
           <Link
-            href="/forgot-password"
+            href={`/forgot-password${formData.email ? `?email=${encodeURIComponent(formData.email)}` : ""}`}
             className="text-xs text-muted-foreground hover:text-primary transition-colors"
           >
             Forgot password?
@@ -117,7 +117,6 @@ const LoginForm = () => {
         type="submit"
         variant="primary"
         className="w-full mt-2"
-        size="lg"
         isLoading={isLoading}
         icon={!isLoading ? ArrowRight : undefined}
         iconPlacement="right"
