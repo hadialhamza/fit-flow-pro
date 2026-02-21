@@ -4,7 +4,7 @@ import ComparisonSection from "@/components/modules/home/ComparisonSection";
 import Hero from "@/components/modules/home/Hero";
 import CTA from "@/components/modules/home/CTA";
 import Testimonial from "@/components/modules/home/Testimonial";
-import Gamify from "@/components/modules/home/Gamify";
+import Gamification from "@/components/modules/home/Gamification";
 import GoalIntelligence from "@/components/modules/home/GoalIntelligence";
 import HealthEcosystem from "@/components/modules/home/HealthEcosystem";
 
@@ -33,7 +33,7 @@ export default function Home() {
       <HealthEcosystem />
 
       {/* 6. Gamification */}
-      <Gamify />
+      <Gamification />
 
       {/* 7. Testimonials */}
       <Testimonial />

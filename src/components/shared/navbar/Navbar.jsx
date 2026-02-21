@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 
 import HeaderWrapper from "./HeaderWrapper";
 import MobileMenu from "./MobileMenu";
+import UserDropdown from "./UserDropdown";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -42,12 +43,8 @@ const Navbar = () => {
         {/* Right: Actions */}
         <div className="hidden lg:flex items-center gap-4 relative z-50">
           <ThemeToggle className="w-9 h-9 border border-border/60 bg-secondary/60" />
-          <div className="h-6 w-0.5 bg-border mx-1" />
-          <Link href="/login">
-            <Button size="sm" className="rounded-full">
-              Log in
-            </Button>
-          </Link>
+          <div className="h-6 w-0.5 bg-border" />
+          <UserDropdown />
         </div>
 
         {/* Mobile & Tablet Menus */}
