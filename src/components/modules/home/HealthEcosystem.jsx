@@ -1,41 +1,55 @@
-"use client";
-
-import { Activity, Target, Apple, Brain } from "lucide-react";
-import { motion } from "motion/react";
+import React from "react";
+import { Activity, Target, Apple, Brain, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import Container from "@/components/ui/Container";
 import SectionTitle from "@/components/ui/SectionTitle";
+import FadeInScroll from "@/components/ui/FadeInScroll";
+import { Card, CardContent } from "@/components/ui/Card";
 
 export default function HealthEcosystem() {
   const features = [
     {
-      icon: <Activity className="w-10 h-10" />,
+      icon: Activity,
       title: "Workout Engine",
       desc: "Track lifts, reps, intensity — watch your strength climb week after week.",
+      gradient: "from-blue-500 to-cyan-500",
+      shadow: "shadow-blue-500/20",
     },
     {
-      icon: <Target className="w-10 h-10" />,
+      icon: Target,
       title: "Goal Intelligence",
       desc: "Smart milestones, progress predictions and motivational checkpoints.",
+      gradient: "from-primary to-primary/80",
+      shadow: "shadow-primary/20",
     },
     {
-      icon: <Apple className="w-10 h-10" />,
+      icon: Apple,
       title: "Nutrition Control",
       desc: "Calories, macros, hydration — all balanced and visualized daily.",
+      gradient: "from-amber-500 to-orange-500",
+      shadow: "shadow-orange-500/20",
     },
     {
-      icon: <Brain className="w-10 h-10" />,
+      icon: Brain,
       title: "Lifestyle & Habits",
       desc: "Sleep quality, streak chains, habit insights — real discipline data.",
+      gradient: "from-emerald-500 to-teal-500",
+      shadow: "shadow-emerald-500/20",
     },
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-gradient-to-b from-background via-background to-secondary/30">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+    <section className="py-24 bg-linear-to-b from-background via-background to-secondary/30 relative overflow-hidden">
+      <Container className="relative z-10">
         {/* Header */}
-        <div className="text-center mb-16 md:mb-20">
+        <div className="mb-16 md:mb-20">
           <SectionTitle
-            title="Your Complete Health OS"
+            tag="Ecosystem"
+            title={
+              <>
+                Your Complete <span className="text-primary">Health OS</span>
+              </>
+            }
             subtitle="One intelligent system that connects training, nutrition, recovery and mindset — so you finally get results that last."
             align="center"
           />
@@ -44,164 +58,91 @@ export default function HealthEcosystem() {
         {/* Feature Cards */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {features.map((item, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              viewport={{ once: true, amount: 0.3 }}
-              whileHover={{ y: -10 }}
-              className={cn(
-                "group relative",
-                // Core glassmorphism + theme blend
-                "bg-gradient-to-br from-secondary/80 via-secondary/60 to-primary/5",
-                "backdrop-blur-xl border border-border/40 rounded-2xl p-7 md:p-8",
-                "shadow-xl shadow-black/5 dark:shadow-black/30",
-                "overflow-hidden transition-all duration-500 ease-out",
-                // Hover magic
-                "hover:shadow-2xl hover:shadow-primary/20 hover:border-primary/30",
-              )}
-            >
-              {/* Icon container with enhanced gradient & glow */}
-              <div className="mb-6 relative">
-                <motion.div
-                  className="
-            rounded-2xl p-5 inline-block
-            bg-gradient-to-br from-primary/15 via-accent/10 to-transparent
-            backdrop-blur-md border border-primary/20
-            transition-all duration-400 group-hover:shadow-lg group-hover:shadow-primary/30
-          "
-                  whileHover={{ scale: 1.1, rotate: 6 }}
-                >
-                  <div className="text-primary text-opacity-90 transition-colors duration-300 group-hover:text-accent">
-                    {item.icon}
+            <FadeInScroll key={i} delay={i * 150} className="h-full group">
+              <Card
+                variant="glass"
+                padding="lg"
+                hoverEffect={false}
+                className="h-full relative overflow-hidden bg-secondary/40 border-border/40 shadow-xl shadow-black/5 dark:shadow-black/30 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/10 hover:bg-secondary/60 hover:border-primary/20 hover:-translate-y-2"
+              >
+                {/* Very subtle inner highlight */}
+                <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/30 to-transparent opacity-60" />
+
+                {/* Subtle Hover Gradient Overlay */}
+                <div
+                  className={cn(
+                    "absolute inset-0 bg-linear-to-br opacity-[0] group-hover:opacity-[0.05] transition-opacity duration-300 pointer-events-none",
+                    item.gradient,
+                  )}
+                />
+
+                <CardContent className="p-0 relative z-10">
+                  {/* Icon container with enhanced gradient & glow */}
+                  <div className="mb-6 relative inline-block">
+                    {/* Glow ring on hover */}
+                    <div
+                      className={cn(
+                        "absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-40 transition-opacity duration-300 bg-linear-to-br blur-xl pointer-events-none",
+                        item.gradient,
+                      )}
+                    />
+                    <div
+                      className={cn(
+                        "relative rounded-2xl p-4 inline-flex items-center justify-center bg-linear-to-br border border-white/10 text-white shadow-sm transition-transform duration-300 group-hover:scale-110",
+                        item.gradient,
+                        item.shadow,
+                      )}
+                    >
+                      <item.icon
+                        className="w-8 h-8 drop-shadow-md"
+                        strokeWidth={2.5}
+                      />
+                    </div>
                   </div>
-                </motion.div>
-                {/* subtle glow ring on hover */}
-                <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-60 transition-opacity duration-500 bg-gradient-to-br from-primary/20 to-accent/10 blur-xl pointer-events-none" />
-              </div>
 
-              <h3 className="text-2xl font-heading font-bold mb-3 text-foreground/95 group-hover:text-primary transition-colors">
-                {item.title}
-              </h3>
+                  <h3 className="text-xl md:text-2xl font-heading font-bold mb-3 text-foreground tracking-tight group-hover:text-primary transition-colors duration-300">
+                    {item.title}
+                  </h3>
 
-              <p className="text-muted-foreground/90 leading-relaxed text-base group-hover:text-muted-foreground transition-colors">
-                {item.desc}
-              </p>
-
-              {/* Shine / gradient overlay on hover for premium feel */}
-              <div
-                className="
-        absolute inset-0 rounded-2xl pointer-events-none 
-        opacity-0 group-hover:opacity-100 transition-opacity duration-700 
-        bg-gradient-to-br from-transparent via-white/8 to-transparent
-      "
-              />
-
-              {/* Very subtle inner highlight */}
-              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent opacity-60" />
-            </motion.div>
+                  <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
+                    {item.desc}
+                  </p>
+                </CardContent>
+              </Card>
+            </FadeInScroll>
           ))}
         </div>
 
         {/* How It Works Flow */}
-        <motion.div
-          className="mt-20 md:mt-28 text-center"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true, amount: 0.3 }}
-        >
-          <h4 className="text-3xl md:text-4xl font-heading font-semibold mb-10 bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent inline-block">
+        <FadeInScroll delay={500} className="mt-20 md:mt-28 text-center">
+          <h4 className="text-2xl md:text-3xl font-heading font-bold mb-10 text-foreground tracking-tight">
             How Everything Connects
           </h4>
 
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10 flex-wrap px-4">
-            {/* Left box - Training + Nutrition + Recovery */}
-            <motion.div
-              className="
-        bg-gradient-to-br from-secondary via-secondary to-emerald-950/30 
-        border border-emerald-800/30 
-        px-7 py-5 rounded-xl 
-        text-lg font-medium text-foreground/95 
-        shadow-md shadow-emerald-950/10 animate-pulse-slow
-      "
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              whileHover={{ scale: 1.05 }}
-            >
+          <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8 flex-wrap px-4">
+            <div className="bg-secondary/50 backdrop-blur-md border border-border/50 px-7 py-5 rounded-2xl text-base font-semibold text-foreground/90 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/50 hover:text-blue-500">
               Training + Nutrition + Recovery
-            </motion.div>
+            </div>
 
-            <motion.span
-              className="hidden md:inline text-4xl font-black text-primary/70"
-              animate={{ x: [0, 8, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-            >
-              →
-            </motion.span>
+            <ArrowRight className="w-6 h-6 text-muted-foreground/30 animate-pulse rotate-90 md:rotate-0" />
 
-            {/* Middle box - Intelligent Analytics */}
-            <motion.div
-              className="
-        bg-gradient-to-br from-emerald-900/20 via-emerald-800/10 to-accent/10 
-        border border-emerald-700/40 
-        px-7 py-5 rounded-xl 
-        text-lg font-medium text-primary/95 
-        shadow-lg shadow-primary/20 animate-pulse-slow
-      "
-              initial={{ opacity: 0, y: -30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              viewport={{ once: true, amount: 0.3 }}
-              whileHover={{ scale: 1.05 }}
-            >
+            <div className="bg-primary/5 backdrop-blur-md border border-primary/20 px-7 py-5 rounded-2xl text-base font-bold text-primary transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:bg-primary/10">
               Intelligent Analytics
-            </motion.div>
+            </div>
 
-            <motion.span
-              className="hidden md:inline text-4xl font-black text-primary/70"
-              animate={{ x: [0, 8, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity, delay: 0.2 }}
-            >
-              →
-            </motion.span>
+            <ArrowRight className="w-6 h-6 text-muted-foreground/30 animate-pulse rotate-90 md:rotate-0" />
 
-            <motion.div
-              className="
-        bg-gradient-to-r from-primary via-emerald-600 to-accent 
-        px-8 py-6 rounded-2xl 
-        text-xl font-bold text-primary-foreground 
-        shadow-xl shadow-primary/30 
-        border border-accent/30 animate-pulse-slow
-      "
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              viewport={{ once: true, amount: 0.3 }}
-              whileHover={{
-                scale: 1.1,
-                boxShadow: "0 0 40px rgba(16, 185, 129, 0.6)",
-              }}
-            >
+            <div className="bg-accent/5 backdrop-blur-md border border-accent/20 px-7 py-5 rounded-2xl text-base font-bold text-accent transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:bg-accent/10">
               Real Results
-            </motion.div>
+            </div>
           </div>
 
-          <motion.p
-            className="mt-10 text-muted-foreground/90 text-base md:text-lg max-w-2xl mx-auto font-medium"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            viewport={{ once: true, amount: 0.3 }}
-          >
+          <p className="mt-10 text-muted-foreground text-sm md:text-base max-w-2xl mx-auto font-medium opacity-80">
             Data flows in → gets analyzed in real-time → delivers personalized
             next steps
-          </motion.p>
-        </motion.div>
-      </div>
+          </p>
+        </FadeInScroll>
+      </Container>
     </section>
   );
 }

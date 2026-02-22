@@ -15,7 +15,7 @@ const cardVariants = cva(
         outline:
           "bg-transparent border-2 border-border hover:border-primary/50",
         glass:
-          "bg-white/10 dark:bg-black/10 backdrop-blur-md border border-white/20 shadow-xl",
+          "bg-white/10 dark:bg-black/10 backdrop-blur-md border border-white/20 shadow-sm",
         flat: "bg-secondary/50 border-none shadow-none",
       },
       padding: {
@@ -37,17 +37,18 @@ const Card = React.forwardRef(
     { children, variant, padding, className, hoverEffect = true, ...props },
     ref,
   ) => {
-
     return (
-      
       <motion.div
         ref={ref}
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        whileHover={hoverEffect ? { y: -5 } : {}}
-        transition={{ duration: 0.4, ease: "easeOut" }}
-        className={cn(cardVariants({ variant, padding, className }))}
+        transition={{ duration: 0.3, ease: "easeOut" }}
+        className={cn(
+          cardVariants({ variant, padding }),
+          hoverEffect && "hover:-translate-y-1 hover:shadow-md",
+          className,
+        )}
         {...props}
       >
         {children}

@@ -1,9 +1,8 @@
-"use client";
-
 import React from "react";
-import { motion } from "motion/react";
-import { Users, Dumbbell, Trophy, Activity } from "lucide-react";
+import { Users, Dumbbell, Trophy, Activity, ArrowUpRight } from "lucide-react";
 import Container from "@/components/ui/Container";
+import SectionTitle from "@/components/ui/SectionTitle";
+import FadeInScroll from "@/components/ui/FadeInScroll";
 import { cn } from "@/lib/utils";
 
 const statsData = [
@@ -12,74 +11,105 @@ const statsData = [
     value: "15k+",
     label: "Active Members",
     icon: Users,
-    color: "text-blue-500",
+    color: "from-blue-500 to-cyan-500",
+    shadow: "shadow-blue-500/20",
+    trend: "+12% this month",
   },
   {
     id: 2,
     value: "500+",
     label: "Workout Plans",
     icon: Dumbbell,
-    color: "text-primary",
+    color: "from-primary to-primary/80",
+    shadow: "shadow-primary/20",
+    trend: "Updated weekly",
   },
   {
     id: 3,
     value: "50+",
     label: "Expert Trainers",
     icon: Activity,
-    color: "text-green-500",
+    color: "from-emerald-500 to-teal-500",
+    shadow: "shadow-emerald-500/20",
+    trend: "Certified pros",
   },
   {
     id: 4,
     value: "98%",
     label: "Success Rate",
     icon: Trophy,
-    color: "text-yellow-500",
+    color: "from-orange-500 to-amber-500",
+    shadow: "shadow-orange-500/20",
+    trend: "Based on reviews",
   },
 ];
 
 const StatsSection = () => {
   return (
-    <section className="py-12 bg-card border-y border-border relative overflow-hidden">
-      {/* Subtle Background Pattern */}
-      <div className="absolute inset-0 bg-grid-black/[0.02] dark:bg-grid-white/[0.02] bg-[size:2rem_2rem] pointer-events-none" />
-
+    <section className="py-24 bg-background relative overflow-hidden border-y border-border/50">
       <Container className="relative z-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <SectionTitle
+          tag="Our Impact"
+          title={
+            <>
+              <span className="text-primary">Numbers that</span>{" "}
+              <span className="text-accent">Speak</span>
+            </>
+          }
+          subtitle="Join thousands of users transforming their lives with our intelligent fitness ecosystem."
+          align="center"
+          className="mx-auto mb-16"
+        />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {statsData.map((stat, index) => (
-            <motion.div
+            <FadeInScroll
               key={stat.id}
-              initial={{ opacity: 0, scale: 0.5 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.1,
-                type: "spring",
-                stiffness: 100,
-              }}
-              className="flex flex-col items-center justify-center text-center p-4 group"
+              delay={index * 150}
+              className="group h-full"
             >
-              {/* Icon with Ring Effect */}
-              <div className="relative mb-4">
-                <div className={cn(
-                  "absolute inset-0 rounded-full opacity-20 blur-md transition-all duration-300 group-hover:opacity-40",
-                  stat.color.replace("text-", "bg-")
-                )} />
-                <div className="relative w-12 h-12 rounded-full bg-background border flex items-center justify-center shadow-sm">
-                  <stat.icon className={cn("w-6 h-6", stat.color)} />
+              <div className="h-full border border-border/50 rounded-3xl bg-card overflow-hidden transition-transform duration-300 relative shadow-sm hover:shadow-md hover:-translate-y-1">
+                {/* Dynamic Gradient Background Overlay */}
+                <div
+                  className={cn(
+                    "absolute inset-0 bg-linear-to-br opacity-[0.03] group-hover:opacity-[0.08] transition-opacity duration-300 pointer-events-none",
+                    stat.color,
+                  )}
+                />
+
+                <div className="flex flex-col items-center text-center p-6 h-full relative z-10">
+                  {/* Modern Icon Badge */}
+                  <div className="relative mb-6">
+                    <div
+                      className={cn(
+                        "relative w-14 h-14 rounded-2xl flex items-center justify-center bg-linear-to-br border border-white/10 shadow-sm text-white transition-transform duration-300 group-hover:scale-105",
+                        stat.color,
+                        stat.shadow,
+                      )}
+                    >
+                      <stat.icon
+                        className="w-7 h-7 drop-shadow-md"
+                        strokeWidth={2.5}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Values */}
+                  <h3 className="text-4xl md:text-5xl font-heading font-extrabold tracking-tight text-foreground mb-1">
+                    {stat.value}
+                  </h3>
+                  <p className="text-sm md:text-base text-muted-foreground font-semibold mb-6">
+                    {stat.label}
+                  </p>
+
+                  {/* Trend pill */}
+                  <div className="mt-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/80 text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary transition-[color,background-color,border-color] duration-300 text-xs font-bold border border-border/50 group-hover:border-primary/20">
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    {stat.trend}
+                  </div>
                 </div>
               </div>
-
-              {/* Value */}
-              <h3 className="text-3xl md:text-4xl font-heading font-bold tracking-tight text-foreground mb-1">
-                {stat.value}
-              </h3>
-
-              {/* Label */}
-              <p className="text-sm md:text-base text-muted-foreground font-medium">
-                {stat.label}
-              </p>
-            </motion.div>
+            </FadeInScroll>
           ))}
         </div>
       </Container>
