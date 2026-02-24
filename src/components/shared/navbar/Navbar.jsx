@@ -11,12 +11,14 @@ import HeaderWrapper from "./HeaderWrapper";
 import MobileMenu from "./MobileMenu";
 import UserDropdown from "./UserDropdown";
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/features", label: "Features" },
-  { href: "/pricing", label: "Pricing" },
-];
+  // Navigation Links Data
+  const navLinks = [
+    { href: "/", label: "Home" },
+    { href: "/dashboard", label: "Dashboard" },
+    { href: "/features/daily-workout", label: "Features" },
+    { href: "/pricing", label: "Pricing" }, // Placeholder
+    { href: "/components-showcase", label: "Components" }, // Added for easy access
+  ];
 
 const Navbar = () => {
   return (
