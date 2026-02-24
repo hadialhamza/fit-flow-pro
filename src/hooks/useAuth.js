@@ -1,0 +1,81 @@
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  fetchUser,
+  loginUser,
+  registerUser,
+  logoutUser,
+  forgotPassword,
+  resetPassword,
+} from "@/api/auth.api.js";
+
+// 1. Fetch current user (Session query)
+export const useUser = () => {
+  return useQuery({
+    queryKey: ["authUser"],
+    queryFn: async () => {
+      try {
+        return await fetchUser();
+      } catch (error) {
+        return null;
+      }
+    },
+    staleTime: 5 * 60 * 1000,
+    retry: false,
+  });
+};
+
+// 2. Login Mutation
+export const useLogin = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (credentials) => {
+      return await loginUser(credentials);
+    },
+    onSuccess: (user) => {
+      queryClient.setQueryData(["authUser"], user);
+    },
+  });
+};
+
+// 3. Register Mutation
+export const useRegister = () => {
+  return useMutation({
+    mutationFn: async (userData) => {
+      return await registerUser(userData);
+    },
+  });
+};
+
+// 4. Logout Mutation
+export const useLogout = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async () => {
+      await logoutUser();
+    },
+    onSuccess: () => {
+      queryClient.setQueryData(["authUser"], null);
+      queryClient.clear();
+    },
+  });
+};
+
+// 5. Forgot Password Mutation
+export const useForgotPassword = () => {
+  return useMutation({
+    mutationFn: async (email) => {
+      return await forgotPassword(email);
+    },
+  });
+};
+
+// 6. Reset Password Mutation
+export const useResetPassword = () => {
+  return useMutation({
+    mutationFn: async ({ token, newPassword }) => {
+      return await resetPassword(token, newPassword);
+    },
+  });
+};

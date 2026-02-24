@@ -1,34 +1,15 @@
-"use client";
-
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Link from "next/link";
-import { Menu, X, User } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
 
 import Container from "@/components/ui/Container";
 import Logo from "@/components/ui/Logo";
 import NavLink from "@/components/ui/NavLink";
-import dynamic from "next/dynamic";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 import { Button } from "@/components/ui/Button";
-import { cn } from "@/lib/utils";
 
-const ThemeToggle = dynamic(() => import("@/components/ui/ThemeToggle"), {
-  ssr: false,
-  loading: () => <div className="w-9 h-9 rounded-md bg-muted" />,
-});
-
-const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  // Handle scroll effect
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+import HeaderWrapper from "./HeaderWrapper";
+import MobileMenu from "./MobileMenu";
+import UserDropdown from "./UserDropdown";
 
   // Navigation Links Data
   const navLinks = [
@@ -39,100 +20,39 @@ const Navbar = () => {
     { href: "/components-showcase", label: "Components" }, // Added for easy access
   ];
 
+const Navbar = () => {
   return (
-    <header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        isScrolled
-          ? "bg-background/80 backdrop-blur-md border-b border-border/40 shadow-sm py-3"
-          : "bg-transparent py-5",
-      )}
-    >
-      <Container className="flex items-center justify-between">
+    <HeaderWrapper>
+      <Container className="flex items-center justify-between relative">
         {/* Left: Logo */}
-        <Logo variant="standard" />
+        <div className="shrink-0 relative z-50">
+          <Logo variant="standard" />
+        </div>
 
         {/* Center: Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/50 border border-border/70 backdrop-blur-md absolute left-1/2 -translate-x-1/2">
           {navLinks.map((link) => (
-            <NavLink key={link.href} href={link.href}>
+            <NavLink
+              key={link.href}
+              href={link.href}
+              className="py-2 px-5 font-semibold text-sm transition-colors hover:bg-background/80 rounded-full"
+            >
               {link.label}
             </NavLink>
           ))}
         </nav>
 
         {/* Right: Actions */}
-        <div className="hidden md:flex items-center gap-3">
-          <ThemeToggle />
-          <div className="h-6 w-px bg-border/60 mx-1" />
-          <Link href="/login">
-            <Button variant="ghost" size="sm">
-              Log in
-            </Button>
-          </Link>
-          <Link href="/register">
-            <Button size="sm">Get Started</Button>
-          </Link>
+        <div className="hidden lg:flex items-center gap-4 relative z-50">
+          <ThemeToggle className="w-9 h-9 border border-border/60 bg-secondary/60" />
+          <div className="h-6 w-0.5 bg-border" />
+          <UserDropdown />
         </div>
 
-        {/* Mobile Menu Toggle */}
-        <div className="flex items-center gap-4 md:hidden">
-          <ThemeToggle />
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2 text-foreground hover:bg-secondary/50 rounded-lg transition-colors"
-            aria-label="Toggle Menu"
-          >
-            {isMobileMenuOpen ? (
-              <X className="w-6 h-6" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
-          </button>
-        </div>
+        {/* Mobile & Tablet Menus */}
+        <MobileMenu navLinks={navLinks} />
       </Container>
-
-      {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden overflow-hidden bg-background border-b border-border/40"
-          >
-            <Container className="py-6 space-y-4">
-              <nav className="flex flex-col gap-2">
-                {navLinks.map((link) => (
-                  <NavLink
-                    key={link.href}
-                    href={link.href}
-                    className="w-full justify-start text-base py-3"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    {link.label}
-                  </NavLink>
-                ))}
-              </nav>
-              <div className="pt-4 border-t border-border/40 flex flex-col gap-3">
-                <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>
-                  <Button variant="ghost" className="w-full justify-start">
-                    Log in
-                  </Button>
-                </Link>
-                <Link
-                  href="/register"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  <Button className="w-full">Get Started</Button>
-                </Link>
-              </div>
-            </Container>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+    </HeaderWrapper>
   );
 };
 
