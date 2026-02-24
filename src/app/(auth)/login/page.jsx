@@ -16,10 +16,10 @@ export const metadata = {
 
 export default function LoginPage() {
   return (
-    <Card className="w-full shadow-2xl border-border/50 bg-background/80 backdrop-blur-xl">
+    <Card hoverEffect={false}>
       <CardHeader className="space-y-1 text-center">
-        <CardTitle className="text-3xl font-heading font-bold">
-          Welcome back
+        <CardTitle className="text-3xl text-primary font-heading font-bold">
+          Sign In
         </CardTitle>
         <CardDescription className="text-sm">
           Enter your email to sign in to your account

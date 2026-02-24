@@ -78,13 +78,13 @@ const RegisterForm = () => {
     } catch (error) {
       toast.error(
         error?.response?.data?.message ||
-        "Registration failed. Please try again.",
+          "Registration failed. Please try again.",
       );
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-2">
       {/* Full Name */}
       <InputGroup
         label="Full Name"
@@ -166,18 +166,15 @@ const RegisterForm = () => {
       {/* Submit Button */}
       <Button
         type="submit"
-        variant="primary"
         className="w-full"
-        size="lg"
         isLoading={isLoading}
         icon={!isLoading ? ArrowRight : undefined}
-        iconPlacement="right"
       >
         Create Account
       </Button>
 
       {/* Social Divider */}
-      <div className="relative my-6">
+      <div className="relative my-2">
         <div className="absolute inset-0 flex items-center">
           <span className="w-full border-t border-border" />
         </div>

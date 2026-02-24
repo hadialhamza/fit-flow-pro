@@ -1,4 +1,3 @@
-// Component for rendering the Forgot Password form
 "use client";
 
 import React, { useState } from "react";
@@ -42,10 +41,9 @@ const ForgotPasswordForm = () => {
       await forgotPasswordMutation(email);
       setIsSuccess(true);
       toast.success("Password reset link sent to your email!");
-      // Automatically redirect back to login after showing success state
       setTimeout(() => {
         router.push("/login");
-      }, 6000);
+      }, 8000);
     } catch (error) {
       toast.error(
         error?.response?.data?.message ||

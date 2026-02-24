@@ -13,7 +13,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-primary text-primary-foreground shadow-lg border border-transparent",
+          "bg-primary text-primary-foreground shadow-md border border-transparent",
         outline:
           "bg-transparent border-2 border-primary text-primary hover:text-white",
         ghost:
@@ -58,7 +58,7 @@ const Button = React.forwardRef(
         ref={ref}
         initial="initial"
         whileHover="hover"
-        whileTap={{ scale: 0.95 }}
+        whileTap={{ scale: 1 }}
         variants={{
           initial: { scale: 1 },
           hover: { scale: 1.02 },
@@ -81,11 +81,14 @@ const Button = React.forwardRef(
         )}
 
         {/* Left Icon */}
-        {!isLoading && icon && iconPlacement === "left" && (
-          React.isValidElement(icon)
-            ? React.cloneElement(icon, { className: cn("w-5 h-5 mr-2", icon.props.className) })
-            : React.createElement(icon, { className: "w-5 h-5 mr-2" })
-        )}
+        {!isLoading &&
+          icon &&
+          iconPlacement === "left" &&
+          (React.isValidElement(icon)
+            ? React.cloneElement(icon, {
+                className: cn("w-5 h-5 mr-2", icon.props.className),
+              })
+            : React.createElement(icon, { className: "w-5 h-5 mr-2" }))}
 
         {/* Text Content */}
         <span className="relative z-10 flex items-center gap-2">
@@ -102,9 +105,10 @@ const Button = React.forwardRef(
             transition={{ type: "spring", stiffness: 300 }}
           >
             {React.isValidElement(icon)
-              ? React.cloneElement(icon, { className: cn("w-5 h-5 ml-2", icon.props.className) })
-              : React.createElement(icon, { className: "w-5 h-5 ml-2" })
-            }
+              ? React.cloneElement(icon, {
+                  className: cn("w-5 h-5 ml-2", icon.props.className),
+                })
+              : React.createElement(icon, { className: "w-5 h-5 ml-2" })}
           </motion.div>
         )}
 
@@ -123,7 +127,7 @@ const Button = React.forwardRef(
                 transition: { duration: 0.5, ease: "easeInOut" },
               },
             }}
-            className="absolute inset-0 z-0 bg-linear-to-r from-transparent via-white/30 to-transparent skew-x-[-20deg]"
+            className="absolute inset-0 z-0 bg-linear-to-r from-transparent via-white/40 to-transparent skew-x-[-20deg]"
           />
         )}
 

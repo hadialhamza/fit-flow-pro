@@ -16,9 +16,9 @@ export const metadata = {
 
 export default function RegisterPage() {
   return (
-    <Card className="w-full shadow-2xl border-border/50 bg-background/80 backdrop-blur-xl">
+    <Card hoverEffect={false}>
       <CardHeader className="space-y-1 text-center">
-        <CardTitle className="text-3xl font-heading font-bold">
+        <CardTitle className="text-3xl text-primary">
           Create an account
         </CardTitle>
         <CardDescription className="text-sm">
@@ -30,7 +30,7 @@ export default function RegisterPage() {
         <RegisterForm />
       </CardContent>
 
-      <CardFooter className="flex justify-center border-t border-border/50 pt-6">
+      <CardFooter className="flex justify-center border-t border-border pt-2">
         <p className="text-sm text-muted-foreground">
           Already have an account?{" "}
           <Link

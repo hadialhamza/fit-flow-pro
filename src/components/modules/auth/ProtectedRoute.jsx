@@ -15,8 +15,12 @@ const ProtectedRoute = ({ children }) => {
   }, []);
 
   useEffect(() => {
-    if (!isMounting && !isLoading && !user) {
-      router.push("/login");
+    if (!isMounting && !isLoading) {
+      if (!user) {
+        router.push("/login");
+      } else if (!user.isProfileComplete) {
+        router.push("/onboarding");
+      }
     }
   }, [user, isLoading, isMounting, router]);
 
@@ -24,7 +28,8 @@ const ProtectedRoute = ({ children }) => {
     return <Loader fullScreen={true} />;
   }
 
-  if (!user) {
+  // Wait for redirect to happen if profile is incomplete or user not found
+  if (!user || !user.isProfileComplete) {
     return null;
   }
 
