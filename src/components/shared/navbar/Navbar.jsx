@@ -34,7 +34,7 @@ const Navbar = () => {
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/dashboard", label: "Dashboard" },
-    { href: "/features", label: "Features" },
+    { href: "/features/daily-workout", label: "Features" },
     { href: "/pricing", label: "Pricing" }, // Placeholder
     { href: "/components-showcase", label: "Components" }, // Added for easy access
   ];
