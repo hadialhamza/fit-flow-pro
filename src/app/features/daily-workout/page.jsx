@@ -5,6 +5,7 @@ import Container from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { Check, X, Flame, BarChart3, Calendar } from "lucide-react";
+import Link from "next/link";
 
 /* =========================================================
    LOGIN REQUIRED MODAL
@@ -24,7 +25,9 @@ const LoginRequiredModal = ({ open, onClose }) => {
         </p>
 
         <div className="flex gap-3">
+          <Link href="/register">
           <Button className="flex-1">Create Free Account</Button>
+          </Link>
           <Button variant="outline" onClick={onClose}>
             Cancel
           </Button>
@@ -219,6 +222,7 @@ export default function DailyWorkoutPage() {
       <AnalyticsPreview onLocked={() => setOpen(true)} />
       <StreakPreview onLocked={() => setOpen(true)} />
       <FinalCTA />
+      
 
       <LoginRequiredModal open={open} onClose={() => setOpen(false)} />
     </>
