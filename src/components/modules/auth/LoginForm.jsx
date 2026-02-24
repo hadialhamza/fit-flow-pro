@@ -57,7 +57,13 @@ const LoginForm = () => {
 
       toast.success("Login successful!");
 
-      // Redirect based on role
+      // If user profile is not complete, redirect to onboarding
+      if (!user?.isProfileComplete) {
+        router.push("/onboarding");
+        return;
+      }
+
+      // Redirect based on role if profile is complete
       if (user?.role === "admin") {
         router.push("/admin-dashboard");
       } else if (user?.role === "trainer") {

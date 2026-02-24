@@ -17,11 +17,12 @@ export const metadata = {
 
 export default function ForgotPasswordPage() {
   return (
-    <Card className="w-full shadow-2xl border-border/50 bg-background/80 backdrop-blur-xl">
-      <CardHeader className="space-y-1 text-center">
-        <CardTitle className="text-3xl font-heading font-bold">
-          Reset Password
-        </CardTitle>
+    <Card
+      className="w-full max-w-md mx-auto border-border bg-background"
+      hoverEffect={false}
+    >
+      <CardHeader className="space-y-4 text-center">
+        <CardTitle className="text-3xl text-primary">Reset Password</CardTitle>
         <CardDescription className="text-sm">
           Don't worry, it happens to the best of us.
         </CardDescription>

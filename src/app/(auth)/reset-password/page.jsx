@@ -17,9 +17,12 @@ export const metadata = {
 
 export default function ResetPasswordPage() {
   return (
-    <Card className="w-full shadow-2xl border-border/50 bg-background/80 backdrop-blur-xl">
-      <CardHeader className="space-y-1 text-center">
-        <CardTitle className="text-3xl font-heading font-bold">
+    <Card
+      className="w-full max-w-md mx-auto border-border bg-background"
+      hoverEffect={false}
+    >
+      <CardHeader className="space-y-3 text-center">
+        <CardTitle className="text-3xl text-primary">
           Set New Password
         </CardTitle>
         <CardDescription className="text-sm">
