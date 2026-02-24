@@ -48,6 +48,9 @@ export default function PerformanceTrend() {
     <section className="bg-background text-foreground">
       <SectionTitle
         tag="Performance Insights"
+        tagIcon={
+          <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+        }
         title="Performance Trend Visualization"
         subtitle="Track your strength progression over time with precision analytics and predictive insights."
         align="center"

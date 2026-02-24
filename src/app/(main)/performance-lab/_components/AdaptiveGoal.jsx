@@ -7,6 +7,9 @@ export default function AdaptiveGoal() {
     <section className="py-16 px-6 lg:px-8 bg-background text-foreground">
       <SectionTitle
         tag="Goal"
+        tagIcon={
+          <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+        }
         title="Adaptive Goal Engine"
         subtitle="Goals that evolve with you. Our intelligent system adjusts targets based on your consistency, progress, and performance trends."
         align="center"
