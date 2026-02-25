@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { User, Mail, Lock, ArrowRight } from "lucide-react";
-import { toast } from "sonner";
+import { customToast } from "@/components/ui/customToast";
 
 import { Button } from "@/components/ui/Button";
 import InputGroup from "@/components/ui/InputGroup";
@@ -54,7 +54,10 @@ const RegisterForm = () => {
     setErrors(newErrors);
 
     if (!formData.agreeTerms) {
-      toast.error("You must agree to the Terms of Service");
+      customToast.error(
+        "Terms Required",
+        "You must agree to the Terms of Service.",
+      );
       return false;
     }
 
@@ -70,13 +73,14 @@ const RegisterForm = () => {
         name: formData.fullName,
         email: formData.email,
         password: formData.password,
-        role: "user", // Default to normal user. You can add a select field later for trainer testing.
+        role: "user", // Default to normal user.
       });
 
-      toast.success("Account created successfully! Please login to continue.");
+      customToast.success("Account Created!", "Please login to continue.");
       router.push("/login"); // After registration, redirect to login
     } catch (error) {
-      toast.error(
+      customToast.error(
+        "Registration Failed",
         error?.response?.data?.message ||
           "Registration failed. Please try again.",
       );
@@ -90,7 +94,7 @@ const RegisterForm = () => {
         label="Full Name"
         name="fullName"
         type="text"
-        placeholder="John Doe"
+        placeholder="Your Full Name"
         icon={User}
         value={formData.fullName}
         onChange={handleChange}
@@ -103,7 +107,7 @@ const RegisterForm = () => {
         label="Email"
         name="email"
         type="email"
-        placeholder="name@example.com"
+        placeholder="Your email address"
         icon={Mail}
         value={formData.email}
         onChange={handleChange}
@@ -191,7 +195,9 @@ const RegisterForm = () => {
           type="button"
           variant="outline"
           className="w-full"
-          onClick={() => toast.info("Google registration coming soon!")}
+          onClick={() =>
+            customToast.info("Coming Soon", "Google registration coming soon!")
+          }
           disabled={isLoading}
         >
           Google
@@ -200,7 +206,9 @@ const RegisterForm = () => {
           type="button"
           variant="outline"
           className="w-full"
-          onClick={() => toast.info("GitHub registration coming soon!")}
+          onClick={() =>
+            customToast.info("Coming Soon", "GitHub registration coming soon!")
+          }
           disabled={isLoading}
         >
           GitHub

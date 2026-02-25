@@ -4,7 +4,6 @@ import ToastProvider from "@/components/ui/ToastProvider";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import QueryProvider from "@/providers/QueryProvider";
 
-
 const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],

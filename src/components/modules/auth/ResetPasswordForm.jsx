@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Lock, ArrowRight, CheckCircle2 } from "lucide-react";
-import { toast } from "sonner";
+import { customToast } from "@/components/ui/customToast";
 import { motion } from "motion/react";
 
 import { Button } from "@/components/ui/Button";
@@ -38,7 +38,7 @@ const ResetPasswordForm = () => {
     const newErrors = {};
 
     if (!token) {
-      toast.error("Invalid or missing reset token.");
+      customToast.error("Invalid Token", "Invalid or missing reset token.");
       return false;
     }
 
@@ -63,13 +63,14 @@ const ResetPasswordForm = () => {
     try {
       await resetPasswordMutation({ token, newPassword: formData.password });
       setIsSuccess(true);
-      toast.success("Password reset successful!");
+      customToast.success("Password Reset!", "Your password has been updated.");
 
       setTimeout(() => {
         router.push("/login");
       }, 3000);
     } catch (error) {
-      toast.error(
+      customToast.error(
+        "Reset Failed",
         error?.response?.data?.message ||
           "Failed to reset password. Please try again.",
       );
@@ -126,7 +127,7 @@ const ResetPasswordForm = () => {
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-1 mb-4 text-center">
         <p className="text-sm text-muted-foreground">
-          Enter your new password below. Make sure it's at least 6 characters
+          Enter your new password below. Make sure it have at least 6 characters
           long.
         </p>
       </div>

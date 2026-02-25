@@ -8,7 +8,7 @@ import { motion } from "motion/react";
 
 // 1. Variants Configuration
 const buttonVariants = cva(
-  "relative inline-flex items-center justify-center font-bold tracking-wide rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:pointer-events-none overflow-hidden cursor-pointer",
+  "relative inline-flex items-center justify-center font-bold tracking-wide rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:pointer-events-none cursor-pointer",
   {
     variants: {
       variant: {
@@ -114,34 +114,38 @@ const Button = React.forwardRef(
 
         {/* Shine Effect */}
         {isPrimary && !isLoading && !disabled && (
-          <motion.div
-            variants={{
-              initial: {
-                x: "-100%",
-                opacity: 0,
-                transition: { duration: 0 },
-              },
-              hover: {
-                x: "100%",
-                opacity: 1,
-                transition: { duration: 0.5, ease: "easeInOut" },
-              },
-            }}
-            className="absolute inset-0 z-0 bg-linear-to-r from-transparent via-white/40 to-transparent skew-x-[-20deg]"
-          />
+          <span className="absolute inset-0 overflow-hidden rounded-xl pointer-events-none -z-10">
+            <motion.div
+              variants={{
+                initial: {
+                  x: "-100%",
+                  opacity: 0,
+                  transition: { duration: 0 },
+                },
+                hover: {
+                  x: "100%",
+                  opacity: 1,
+                  transition: { duration: 0.4, ease: "easeInOut" },
+                },
+              }}
+              className="absolute inset-0 z-0 bg-linear-to-r from-transparent via-white/60 to-transparent skew-x-[-20deg]"
+            />
+          </span>
         )}
 
         {/* Outline Fill Effect */}
         {variant === "outline" && (
-          <motion.div
-            className="absolute inset-0 bg-primary -z-10"
-            variants={{
-              initial: { scaleX: 0 },
-              hover: { scaleX: 1 },
-            }}
-            transition={{ type: "tween", ease: "easeInOut", duration: 0.3 }}
-            style={{ originX: 0 }}
-          />
+          <span className="absolute -inset-0.5 overflow-hidden rounded-xl pointer-events-none -z-10">
+            <motion.div
+              className="absolute inset-0 bg-primary"
+              variants={{
+                initial: { scaleX: 0 },
+                hover: { scaleX: 1 },
+              }}
+              transition={{ type: "tween", ease: "easeInOut", duration: 0.3 }}
+              style={{ originX: 0 }}
+            />
+          </span>
         )}
       </motion.button>
     );

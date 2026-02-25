@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { useUser } from "@/hooks/useAuth";
 import Loader from "@/components/ui/Loader";
@@ -8,27 +8,27 @@ import Loader from "@/components/ui/Loader";
 const ProtectedRoute = ({ children }) => {
   const router = useRouter();
   const { data: user, isLoading } = useUser();
-  const [isMounting, setIsMounting] = useState(true);
+
+  const isMounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
-    setIsMounting(false);
-  }, []);
+    if (!isMounted || isLoading) return;
 
-  useEffect(() => {
-    if (!isMounting && !isLoading) {
-      if (!user) {
-        router.push("/login");
-      } else if (!user.isProfileComplete) {
-        router.push("/onboarding");
-      }
+    if (!user) {
+      router.push("/login");
+    } else if (!user.isProfileComplete) {
+      router.push("/onboarding");
     }
-  }, [user, isLoading, isMounting, router]);
+  }, [user, isLoading, isMounted, router]);
 
-  if (isMounting || isLoading) {
+  if (!isMounted || isLoading) {
     return <Loader fullScreen={true} />;
   }
 
-  // Wait for redirect to happen if profile is incomplete or user not found
   if (!user || !user.isProfileComplete) {
     return null;
   }

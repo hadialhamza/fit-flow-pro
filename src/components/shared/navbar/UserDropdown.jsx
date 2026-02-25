@@ -11,7 +11,7 @@ import {
   LayoutDashboard,
   ChevronDown,
 } from "lucide-react";
-import { toast } from "sonner";
+import { customToast } from "@/components/ui/customToast";
 import { useUser, useLogout } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/Button";
 
@@ -37,10 +37,13 @@ const UserDropdown = () => {
     try {
       setIsOpen(false);
       await logoutMutation();
-      toast.success("Logged out successfully");
+      customToast.success(
+        "Logged Out",
+        "You have been logged out successfully.",
+      );
       router.push("/login");
     } catch (error) {
-      toast.error("Logout failed. Please try again.");
+      customToast.error("Logout Failed", "Please try again.");
     }
   };
 

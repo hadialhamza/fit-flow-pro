@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import {
-  Activity,
   Ruler,
   Weight,
   User,
@@ -12,7 +11,7 @@ import {
   ArrowLeft,
   CheckCircle2,
 } from "lucide-react";
-import { toast } from "sonner";
+import { customToast } from "@/components/ui/customToast";
 import { useUpdateMetrics, useUser } from "@/hooks/useAuth";
 import InputGroup from "@/components/ui/InputGroup";
 import { Button } from "@/components/ui/Button";
@@ -90,11 +89,17 @@ export default function OnboardingForm() {
 
   const handleNext = () => {
     if (step === 1 && (!formData.age || !formData.gender)) {
-      toast.error("Please fill in your age and gender.");
+      customToast.error(
+        "Missing Fields",
+        "Please fill in your age and gender.",
+      );
       return;
     }
     if (step === 2 && (!formData.height || !formData.weight)) {
-      toast.error("Please fill in your height and weight.");
+      customToast.error(
+        "Missing Fields",
+        "Please fill in your height and weight.",
+      );
       return;
     }
     setStep((prev) => prev + 1);
@@ -106,17 +111,20 @@ export default function OnboardingForm() {
 
   const handleSubmit = () => {
     if (!formData.activityLevel) {
-      toast.error("Please select an activity level.");
+      customToast.error("Missing Fields", "Please select an activity level.");
       return;
     }
 
     updateMetrics(formData, {
       onSuccess: () => {
-        toast.success("Profile updated! Calculating your metrics...");
+        customToast.success("Profile Updated!", "Calculating your metrics...");
         router.push("/dashboard");
       },
       onError: (error) => {
-        toast.error(error.response?.data?.message || "Failed to save profile.");
+        customToast.error(
+          "Save Failed",
+          error.response?.data?.message || "Failed to save profile.",
+        );
       },
     });
   };
