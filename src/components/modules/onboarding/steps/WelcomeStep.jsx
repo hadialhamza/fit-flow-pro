@@ -9,7 +9,7 @@ export default function WelcomeStep() {
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, x: -20 }}
       transition={{ duration: 0.3 }}
-      className="space-y-6 pt-2 text-center flex flex-col items-center justify-center h-full"
+      className="space-y-6 pt-2 text-center flex flex-col items-center justify-center"
     >
       <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-2">
         <span className="text-4xl">👋</span>

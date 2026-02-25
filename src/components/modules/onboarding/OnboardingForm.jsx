@@ -147,7 +147,11 @@ export default function OnboardingForm() {
             />
           )}
           {step === 2 && (
-            <BodyMetricsStep formData={formData} handleChange={handleChange} />
+            <BodyMetricsStep
+              formData={formData}
+              handleChange={handleChange}
+              setFormData={setFormData}
+            />
           )}
           {step === 3 && (
             <ActivityLevelStep formData={formData} setFormData={setFormData} />
