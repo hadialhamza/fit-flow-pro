@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "motion/react";
 import StatsCard from "@/components/modules/dashboard/StatsCard";
 import RecentActivity from "@/components/modules/dashboard/RecentActivity";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
@@ -32,35 +31,19 @@ export function DashboardStatsGrid() {
   const tdee = calculatedMetrics.tdee || 0;
 
   return (
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1 }}
-      >
+    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both delay-150">
+      <div>
         <BmiCard bmi={bmi} />
-      </motion.div>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-      >
+      </div>
+      <div>
         <BmrCard bmr={bmr} />
-      </motion.div>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
-      >
+      </div>
+      <div>
         <TdeeCard tdee={tdee} />
-      </motion.div>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.4 }}
-      >
+      </div>
+      <div>
         <IdealWeightCard heightCm={height} currentWeight={weight} />
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -70,12 +53,7 @@ export function DashboardMainGrid() {
   return (
     <div className="grid gap-6 lg:grid-cols-7">
       {/* Chart Section */}
-      <motion.div
-        className="lg:col-span-4"
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.5 }}
-      >
+      <div className="lg:col-span-4 animate-in fade-in zoom-in-95 duration-500 fill-mode-both delay-300">
         <Card className="h-full min-h-120">
           <CardHeader className="flex flex-row items-center justify-between pb-8">
             <CardTitle className="flex items-center gap-2 text-xl font-bold">
@@ -91,17 +69,12 @@ export function DashboardMainGrid() {
             <WeeklyActivityChart />
           </CardContent>
         </Card>
-      </motion.div>
+      </div>
 
       {/* Recent Activity */}
-      <motion.div
-        className="lg:col-span-3"
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.6 }}
-      >
+      <div className="lg:col-span-3 animate-in fade-in slide-in-from-right-4 duration-500 fill-mode-both delay-300">
         <RecentActivity />
-      </motion.div>
+      </div>
     </div>
   );
 }

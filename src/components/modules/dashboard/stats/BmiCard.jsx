@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import { Card, CardContent } from "@/components/ui/Card";
-import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 export default function BmiCard({ bmi, className }) {
@@ -78,21 +77,17 @@ export default function BmiCard({ bmi, className }) {
           <div className="absolute bottom-0 left-[20%] w-[60%] h-[120%] bg-card rounded-t-full" />
 
           {/* Needle */}
-          <motion.div
+          <div
             className="absolute bottom-0 left-1/2 w-1.5 h-[85%] bg-foreground origin-bottom rounded-full z-10"
-            initial={{ rotate: -90 }}
-            animate={{ rotate: rotation }}
-            transition={{
-              type: "spring",
-              stiffness: 40,
-              damping: 12,
-              delay: 0.2,
+            style={{
+              marginLeft: "-3px",
+              transform: `rotate(${rotation}deg)`,
+              transition: "transform 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s"
             }}
-            style={{ marginLeft: "-3px" }}
           >
             {/* Center dot */}
             <div className="absolute -bottom-2.5 -left-2.5 w-6 h-6 rounded-full bg-foreground border-4 border-background" />
-          </motion.div>
+          </div>
         </div>
 
         <div className="text-center mt-2">

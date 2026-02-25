@@ -14,13 +14,13 @@ export default function BmrCard({ bmr, className }) {
         className,
       )}
     >
-      <div className="absolute inset-0 bg-linear-to-br from-orange-500/10 to-rose-500/5 opacity-50 transition-opacity duration-300 group-hover:opacity-100" />
+      <div className="absolute inset-0 bg-orange-500/5 group-hover:bg-orange-500/10 transition-colors duration-300" />
       <CardContent className="space-y-3 p-4 relative z-10 flex flex-col justify-between h-full">
         <div className="flex items-center justify-between">
           <span className="text-base font-bold tracking-wide text-muted-foreground uppercase">
             BMR
           </span>
-          <div className="p-2 rounded-xl bg-linear-to-br from-orange-500/20 to-rose-500/10 text-orange-500 border border-orange-500/20 shadow-xs backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+          <div className="p-2 rounded-xl bg-orange-500/10 text-orange-500 border border-orange-500/20">
             <Flame className="h-5 w-5 fill-orange-500/20" strokeWidth={2.5} />
           </div>
         </div>

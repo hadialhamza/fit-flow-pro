@@ -14,20 +14,20 @@ export default function TdeeCard({ tdee, className }) {
         className,
       )}
     >
-      <div className="absolute inset-0 bg-linear-to-br from-cyan-500/10 to-blue-500/5 opacity-50 transition-opacity duration-300 group-hover:opacity-100" />
+      <div className="absolute inset-0 bg-cyan-500/5 group-hover:bg-cyan-500/10 transition-colors duration-300" />
       <CardContent className="space-y-3 p-4 relative z-10 flex flex-col justify-between h-full">
         <div className="flex items-center justify-between">
           <span className="text-base font-bold tracking-wide text-muted-foreground uppercase">
             Daily Target
           </span>
-          <div className="p-2 rounded-xl bg-linear-to-br from-cyan-500/20 to-blue-500/10 text-cyan-500 border border-cyan-500/20 shadow-xs backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+          <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-500 border border-cyan-500/20">
             <Target className="h-5 w-5" strokeWidth={2.5} />
           </div>
         </div>
 
         <div className="space-y-1">
           <div className="flex items-baseline gap-1.5">
-            <h3 className="text-3xl font-heading font-extrabold tracking-tight text-transparent bg-clip-text bg-linear-to-r from-cyan-500 to-blue-500">
+            <h3 className="text-3xl font-heading font-extrabold tracking-tight text-cyan-500">
               {tdee.toLocaleString()}
             </h3>
             <span className="text-muted-foreground font-medium">kcal/day</span>

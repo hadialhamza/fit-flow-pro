@@ -2,7 +2,6 @@
 import React from "react";
 import { Card, CardContent } from "@/components/ui/Card";
 import { Scale } from "lucide-react";
-import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 export default function IdealWeightCard({
@@ -40,13 +39,13 @@ export default function IdealWeightCard({
         className,
       )}
     >
-      <div className="absolute inset-0 bg-linear-to-br from-emerald-500/10 to-teal-500/5 opacity-50 transition-opacity duration-300 group-hover:opacity-100" />
+      <div className="absolute inset-0 bg-emerald-500/5 group-hover:bg-emerald-500/10 transition-colors duration-300" />
       <CardContent className="space-y-3 p-4 relative z-10 flex flex-col justify-between h-full">
         <div className="flex items-center justify-between">
           <span className="text-base font-bold tracking-wide text-muted-foreground uppercase">
             Ideal Weight
           </span>
-          <div className="p-2 rounded-xl bg-linear-to-br from-emerald-500/20 to-teal-500/10 text-emerald-500 border border-emerald-500/20 shadow-xs backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+          <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
             <Scale className="h-5 w-5" strokeWidth={2.5} />
           </div>
         </div>
@@ -68,17 +67,13 @@ export default function IdealWeightCard({
             />
 
             {/* The current weight pin */}
-            <motion.div
-              initial={{ left: "50%" }}
-              animate={{ left: `${positionPercent}%` }}
-              transition={{
-                type: "spring",
-                stiffness: 60,
-                damping: 15,
-                delay: 0.3,
-              }}
+            <div
               className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-background border-[3px] border-emerald-500 shadow-sm"
-              style={{ zIndex: 10 }}
+              style={{
+                left: `${positionPercent}%`,
+                transition: "left 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.3s",
+                zIndex: 10
+              }}
             />
           </div>
 
