@@ -6,6 +6,7 @@ import RecentActivity from "@/components/modules/dashboard/RecentActivity";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
 import { Activity, Flame, Timer, TrendingUp, BarChart3 } from "lucide-react";
 import { useUser } from "@/hooks/useAuth";
+import WeeklyActivityChart from "@/components/modules/dashboard/WeeklyActivityChart";
 
 export function DashboardStatsGrid() {
   const { isLoading } = useUser();
@@ -67,6 +68,7 @@ export function DashboardStatsGrid() {
   );
 }
 
+
 // Animated chart & activity section — isolated client component
 export function DashboardMainGrid() {
   return (
@@ -78,21 +80,19 @@ export function DashboardMainGrid() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.5 }}
       >
-        <Card className="h-full min-h-100">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <BarChart3 className="h-5 w-5 text-primary" />
+        <Card className="h-full min-h-120">
+          <CardHeader className="flex flex-row items-center justify-between pb-8">
+            <CardTitle className="flex items-center gap-2 text-xl font-bold">
+              <BarChart3 className="h-5.5 w-5.5 text-primary" />
               Weekly Activity
             </CardTitle>
-          </CardHeader>
-          <CardContent className="h-87.5 flex items-center justify-center bg-secondary/20 rounded-xl border border-dashed border-border m-4">
-            <div className="text-center space-y-2">
-              <BarChart3 className="h-10 w-10 text-muted-foreground mx-auto opacity-50" />
-              <p className="text-muted-foreground">
-                Activity Chart Visualization
-              </p>
-              <p className="text-xs text-muted-foreground">(Coming soon)</p>
+            <div className="flex items-center gap-2 text-[13px] font-medium text-muted-foreground bg-secondary/30 px-3 py-1 rounded-full">
+              <span className="w-2 h-2 rounded-full bg-primary" />
+              Calories Burned
             </div>
+          </CardHeader>
+          <CardContent className="h-87.5 px-2 sm:px-4">
+            <WeeklyActivityChart />
           </CardContent>
         </Card>
       </motion.div>
