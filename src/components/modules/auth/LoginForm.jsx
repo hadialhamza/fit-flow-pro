@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Mail, Lock, ArrowRight } from "lucide-react";
-import { toast } from "sonner";
+import { customToast } from "@/components/ui/customToast";
 
 import { Button } from "@/components/ui/Button";
 import InputGroup from "@/components/ui/InputGroup";
@@ -55,7 +55,10 @@ const LoginForm = () => {
         password: formData.password,
       });
 
-      toast.success("Login successful!");
+      customToast.success(
+        "Login successful!",
+        "Welcome to FitFlow Pro. Let's start!",
+      );
 
       // If user profile is not complete, redirect to onboarding
       if (!user?.isProfileComplete) {
@@ -73,7 +76,8 @@ const LoginForm = () => {
       }
     } catch (error) {
       // Error mapped from axios instance logic or backend message
-      toast.error(
+      customToast.error(
+        "Sign in failed",
         error?.response?.data?.message ||
           "Something went wrong. Please try again.",
       );
@@ -149,7 +153,9 @@ const LoginForm = () => {
           variant="outline"
           className="w-full"
           disabled={isLoading}
-          onClick={() => toast.info("Google login coming soon!")}
+          onClick={() =>
+            customToast.info("Coming Soon", "Google login coming soon!")
+          }
         >
           Google
         </Button>
@@ -158,7 +164,9 @@ const LoginForm = () => {
           variant="outline"
           className="w-full"
           disabled={isLoading}
-          onClick={() => toast.info("GitHub login coming soon!")}
+          onClick={() =>
+            customToast.info("Coming Soon", "GitHub login coming soon!")
+          }
         >
           GitHub
         </Button>
