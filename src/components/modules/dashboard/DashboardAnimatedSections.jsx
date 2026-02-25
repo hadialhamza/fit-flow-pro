@@ -4,45 +4,19 @@ import { motion } from "motion/react";
 import StatsCard from "@/components/modules/dashboard/StatsCard";
 import RecentActivity from "@/components/modules/dashboard/RecentActivity";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
-import { Activity, Flame, Timer, TrendingUp, BarChart3 } from "lucide-react";
+import { BarChart3 } from "lucide-react";
 import { useUser } from "@/hooks/useAuth";
 import WeeklyActivityChart from "@/components/modules/dashboard/WeeklyActivityChart";
 
+import BmiCard from "@/components/modules/dashboard/stats/BmiCard";
+import BmrCard from "@/components/modules/dashboard/stats/BmrCard";
+import TdeeCard from "@/components/modules/dashboard/stats/TdeeCard";
+import IdealWeightCard from "@/components/modules/dashboard/stats/IdealWeightCard";
+
 export function DashboardStatsGrid() {
-  const { isLoading } = useUser();
+  const { data: user, isLoading } = useUser();
 
-  const statsData = [
-    {
-      title: "Total Workouts",
-      value: "12",
-      change: "+2.5%",
-      icon: Activity,
-      trend: "up",
-    },
-    {
-      title: "Calories Burned",
-      value: "2,340",
-      change: "+12%",
-      icon: Flame,
-      trend: "up",
-    },
-    {
-      title: "Active Minutes",
-      value: "340",
-      change: "-5.4%",
-      icon: Timer,
-      trend: "down",
-    },
-    {
-      title: "Progress",
-      value: "85%",
-      change: "+4%",
-      icon: TrendingUp,
-      trend: "up",
-    },
-  ];
-
-  if (isLoading) {
+  if (isLoading || !user || !user.calculatedMetrics) {
     return (
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {[1, 2, 3, 4].map((_, i) => (
@@ -52,22 +26,44 @@ export function DashboardStatsGrid() {
     );
   }
 
+  const { calculatedMetrics, height, weight } = user;
+  const bmi = calculatedMetrics.bmi || 0;
+  const bmr = calculatedMetrics.bmr || 0;
+  const tdee = calculatedMetrics.tdee || 0;
+
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-      {statsData.map((stat, i) => (
-        <motion.div
-          key={i}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 * (i + 1) }}
-        >
-          <StatsCard {...stat} index={i} />
-        </motion.div>
-      ))}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1 }}
+      >
+        <BmiCard bmi={bmi} />
+      </motion.div>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+      >
+        <BmrCard bmr={bmr} />
+      </motion.div>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
+      >
+        <TdeeCard tdee={tdee} />
+      </motion.div>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.4 }}
+      >
+        <IdealWeightCard heightCm={height} currentWeight={weight} />
+      </motion.div>
     </div>
   );
 }
-
 
 // Animated chart & activity section — isolated client component
 export function DashboardMainGrid() {
