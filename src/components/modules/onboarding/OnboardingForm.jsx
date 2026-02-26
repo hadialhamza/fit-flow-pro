@@ -126,20 +126,18 @@ export default function OnboardingForm() {
           <CardDescription className="text-base">
             {step === 0
               ? "Your journey to a healthier you starts here."
-              : `Step ${step} of 3: ${
-                  step === 1
-                    ? "Basic Information"
-                    : step === 2
-                      ? "Body Metrics"
-                      : "Daily Activity Level"
-                }`}
+              : `Step ${step} of 3: ${step === 1
+                ? "Basic Information"
+                : step === 2
+                  ? "Body Metrics"
+                  : "Daily Activity Level"
+              }`}
           </CardDescription>
 
           {/* Global Progress Bar */}
           <div
-            className={`w-full h-2 bg-secondary rounded-full mt-4 overflow-hidden relative transition-opacity duration-300 ${
-              step === 0 ? "opacity-0" : "opacity-100"
-            }`}
+            className={`w-full h-2 bg-secondary rounded-full mt-4 overflow-hidden relative transition-opacity duration-300 ${step === 0 ? "opacity-0" : "opacity-100"
+              }`}
           >
             <motion.div
               className="absolute top-0 left-0 h-full bg-primary"
@@ -177,9 +175,8 @@ export default function OnboardingForm() {
         </CardContent>
 
         <CardFooter
-          className={`border-t border-border px-8 pt-6 ${
-            step === 0 ? "flex flex-col" : "flex items-center justify-between"
-          }`}
+          className={`border-t border-border px-8 pt-6 ${step === 0 ? "flex flex-col" : "flex items-center justify-between"
+            }`}
         >
           {step === 0 ? (
             <Button

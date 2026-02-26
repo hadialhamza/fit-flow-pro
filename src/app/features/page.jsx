@@ -16,17 +16,15 @@ const LoginRequiredModal = ({ open, onClose }) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
       <div className="bg-background rounded-2xl p-8 max-w-md w-full shadow-xl border">
-        <h3 className="text-2xl font-bold mb-2">
-          You’re one step away 🚀
-        </h3>
+        <h3 className="text-2xl font-bold mb-2">You’re one step away 🚀</h3>
         <p className="text-muted-foreground mb-6">
-          Create a free account to save workouts, track progress,
-          and build unstoppable consistency.
+          Create a free account to save workouts, track progress, and build
+          unstoppable consistency.
         </p>
 
         <div className="flex gap-3">
           <Link href="/register">
-          <Button className="flex-1">Create Free Account</Button>
+            <Button className="flex-1">Create Free Account</Button>
           </Link>
           <Button variant="outline" onClick={onClose}>
             Cancel
@@ -49,8 +47,8 @@ const HeroSection = () => (
         </h1>
 
         <p className="text-lg text-muted-foreground">
-          Log workouts, stay consistent, and see your progress —
-          without spreadsheets or confusion.
+          Log workouts, stay consistent, and see your progress — without
+          spreadsheets or confusion.
         </p>
 
         <div className="flex flex-wrap justify-center gap-4 pt-4">
@@ -116,7 +114,7 @@ const WeeklyCalendarPreview = ({ onLocked }) => (
         onClick={onLocked}
       >
         <div className="grid grid-cols-7 text-center text-sm">
-          {["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((d, i) => (
+          {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d, i) => (
             <div key={i} className="space-y-1">
               <div>{d}</div>
               {i < 3 ? (
@@ -222,68 +220,11 @@ export default function DailyWorkoutPage() {
       <AnalyticsPreview onLocked={() => setOpen(true)} />
       <StreakPreview onLocked={() => setOpen(true)} />
       <FinalCTA />
-      
 
       <LoginRequiredModal open={open} onClose={() => setOpen(false)} />
     </>
   );
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // import AnalyticsPreview from '@/components/features/AnalyticsPreview.jsx';
 // import DemoWorkoutLogger from '@/components/features/DemoWorkoutLogger';
@@ -299,7 +240,7 @@ export default function DailyWorkoutPage() {
 //             <WeeklyCalendarPreview></WeeklyCalendarPreview>
 //             <AnalyticsPreview></AnalyticsPreview>
 //             <StreakPreview></StreakPreview>
-            
+
 //         </div>
 //     );
 // };

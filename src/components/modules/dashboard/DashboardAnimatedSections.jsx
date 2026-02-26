@@ -3,7 +3,7 @@
 import StatsCard from "@/components/modules/dashboard/StatsCard";
 import RecentActivity from "@/components/modules/dashboard/RecentActivity";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
-import { BarChart3 } from "lucide-react";
+import { BarChart3, Sparkles, ChevronRight } from "lucide-react";
 import { useUser } from "@/hooks/useAuth";
 import WeeklyActivityChart from "@/components/modules/dashboard/WeeklyActivityChart";
 
@@ -43,6 +43,54 @@ export function DashboardStatsGrid() {
       </div>
       <div>
         <IdealWeightCard heightCm={height} currentWeight={weight} />
+      </div>
+    </div>
+  );
+}
+
+/* CTA Section — only shown when user has no fitness goal */
+export function GoalCTASection({ onOpenModal }) {
+  const { data: user } = useUser();
+  if (!user || user.fitnessGoal) return null;
+
+  return (
+    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both delay-300">
+      <div className="relative overflow-hidden rounded-2xl border border-primary/20 bg-primary/5 backdrop-blur-sm p-6 sm:p-8">
+        {/* Background glow orbs */}
+        <div className="absolute -top-8 -right-8 w-48 h-48 bg-primary/10 rounded-full blur-[60px] pointer-events-none" />
+        <div className="absolute -bottom-8 -left-8 w-40 h-40 bg-purple-500/10 rounded-full blur-[60px] pointer-events-none" />
+
+        <div className="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <Sparkles size={18} className="text-primary" />
+              <span className="text-xs font-bold uppercase tracking-widest text-primary">
+                Next Step
+              </span>
+            </div>
+            <h2 className="text-xl font-bold text-foreground leading-snug">
+              Now set your fitness goal
+            </h2>
+            <p className="text-sm text-muted-foreground max-w-sm">
+              You&apos;ve seen your metrics. Define a real target — let the
+              system calculate your daily calorie blueprint.
+            </p>
+          </div>
+
+          <button
+            onClick={onOpenModal}
+            className="group relative flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm bg-primary text-primary-foreground shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 cursor-pointer shrink-0"
+          >
+            {/* Animated glow ring */}
+            <span className="absolute inset-0 rounded-xl bg-primary opacity-0 group-hover:opacity-20 blur-md transition-opacity duration-300" />
+            <Sparkles size={16} className="relative z-10" />
+            <span className="relative z-10">Set Your Fitness Goal</span>
+            <ChevronRight
+              size={16}
+              className="relative z-10 group-hover:translate-x-0.5 transition-transform"
+            />
+          </button>
+        </div>
       </div>
     </div>
   );
