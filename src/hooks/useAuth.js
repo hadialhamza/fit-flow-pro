@@ -79,3 +79,20 @@ export const useResetPassword = () => {
     },
   });
 };
+
+// 7. Update User Metrics (Onboarding)
+export const useUpdateMetrics = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (metricsData) => {
+      // Import dynamically to avoid circular dependencies
+      const { updateUserMetrics } = await import("@/api/user.api.js");
+      return await updateUserMetrics(metricsData);
+    },
+    onSuccess: () => {
+      // Invalidate the authUser query
+      queryClient.invalidateQueries({ queryKey: ["authUser"] });
+    },
+  });
+};

@@ -1,11 +1,10 @@
-// Component for rendering the Forgot Password form
 "use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Mail, ArrowRight, ArrowLeft } from "lucide-react";
-import { toast } from "sonner";
+import { customToast } from "@/components/ui/customToast";
 import { motion } from "motion/react";
 
 import { Button } from "@/components/ui/Button";
@@ -41,13 +40,16 @@ const ForgotPasswordForm = () => {
     try {
       await forgotPasswordMutation(email);
       setIsSuccess(true);
-      toast.success("Password reset link sent to your email!");
-      // Automatically redirect back to login after showing success state
+      customToast.success(
+        "Email Sent!",
+        "Password reset link sent to your email.",
+      );
       setTimeout(() => {
         router.push("/login");
-      }, 6000);
+      }, 8000);
     } catch (error) {
-      toast.error(
+      customToast.error(
+        "Failed to Send",
         error?.response?.data?.message ||
           "Failed to send reset link. Try again.",
       );
@@ -66,7 +68,7 @@ const ForgotPasswordForm = () => {
         </div>
         <h3 className="text-xl font-bold text-foreground">Check your email</h3>
         <p className="text-muted-foreground text-sm leading-relaxed px-4">
-          We've sent a password reset link to <br />
+          We have sent a password reset link to <br />
           <span className="font-semibold text-foreground">{email}</span>.
           <br />
           Please check your inbox and spam folder.
@@ -91,7 +93,7 @@ const ForgotPasswordForm = () => {
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="space-y-1 mb-2">
         <p className="text-sm text-muted-foreground mb-6 text-center">
-          Enter the email address associated with your account and we'll send
+          Enter the email address associated with your account and we will send
           you a link to reset your password.
         </p>
       </div>
