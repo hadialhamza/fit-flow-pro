@@ -16,7 +16,6 @@ const navLinks = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/features", label: "Features" },
   { href: "/performance-lab", label: "Performance Lab" },
-  { href: "/pricing", label: "Pricing" },
 ];
 
 const Navbar = () => {

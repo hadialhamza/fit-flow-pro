@@ -3,6 +3,7 @@ import {
   DashboardMainGrid,
 } from "@/components/modules/dashboard/DashboardAnimatedSections";
 import DashboardHeader from "@/components/modules/dashboard/DashboardHeader";
+import DashboardGoalSection from "@/components/modules/dashboard/DashboardGoalSection";
 
 export const metadata = {
   title: "Dashboard — FitFlow Pro",
@@ -17,6 +18,9 @@ export default function DashboardPage() {
 
       {/* Stats Grid */}
       <DashboardStatsGrid />
+
+      {/* Goal CTA (no goal) or Active Goal Card (goal exists) */}
+      <DashboardGoalSection />
 
       {/* Chart + Recent Activity */}
       <DashboardMainGrid />
