@@ -39,7 +39,7 @@ const LoginRequiredModal = ({ open, onClose }) => {
    HERO + TRUST SIGNALS
 ========================================================= */
 const HeroSection = () => (
-  <section className="pt-24 pb-16 bg-linear-to-b from-background to-secondary/20">
+  <section className="pt-26 md:pt-32 bg-linear-to-b from-background to-secondary/20">
     <Container>
       <div className="text-center max-w-3xl mx-auto space-y-6">
         <h1 className="text-4xl md:text-5xl font-bold">
@@ -209,7 +209,7 @@ const FinalCTA = () => (
 /* =========================================================
    PAGE EXPORT
 ========================================================= */
-export default function DailyWorkoutPage() {
+export default function Discard() {
   const [open, setOpen] = useState(false);
 
   return (
