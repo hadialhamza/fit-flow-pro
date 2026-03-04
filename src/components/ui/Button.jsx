@@ -26,6 +26,7 @@ const buttonVariants = cva(
         sm: "h-9 px-4 text-xs",
         md: "h-11 px-6 text-sm",
         lg: "h-14 px-8 text-base",
+        icon: "h-12 w-12",
       },
     },
     defaultVariants: {
@@ -86,8 +87,8 @@ const Button = React.forwardRef(
           iconPlacement === "left" &&
           (React.isValidElement(icon)
             ? React.cloneElement(icon, {
-                className: cn("w-5 h-5 mr-2", icon.props.className),
-              })
+              className: cn("w-5 h-5 mr-2", icon.props.className),
+            })
             : React.createElement(icon, { className: "w-5 h-5 mr-2" }))}
 
         {/* Text Content */}
@@ -106,8 +107,8 @@ const Button = React.forwardRef(
           >
             {React.isValidElement(icon)
               ? React.cloneElement(icon, {
-                  className: cn("w-5 h-5 ml-2", icon.props.className),
-                })
+                className: cn("w-5 h-5 ml-2", icon.props.className),
+              })
               : React.createElement(icon, { className: "w-5 h-5 ml-2" })}
           </motion.div>
         )}
