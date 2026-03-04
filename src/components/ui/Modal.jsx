@@ -61,7 +61,7 @@ const Modal = ({
             <motion.div
               key="modal"
               className={cn(
-                "relative bg-card w-full rounded-2xl border border-border shadow-2xl overflow-hidden pointer-events-auto",
+                "relative bg-white dark:bg-zinc-950 w-full rounded-2xl border border-border shadow-2xl overflow-hidden pointer-events-auto text-foreground",
                 maxWidth,
                 className,
               )}
@@ -75,7 +75,7 @@ const Modal = ({
 
               {/* Header */}
               {!hideHeader && (
-                <div className="relative flex items-center justify-between p-6 border-b border-border bg-muted/30">
+                <div className="relative flex items-center justify-between p-6 border-b border-border bg-slate-50 dark:bg-white/5">
                   <div>
                     {title && (
                       <h3 className="text-xl font-heading font-bold flex items-center gap-2 text-foreground">

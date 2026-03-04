@@ -57,6 +57,12 @@ const navigation = [
     icon: Activity,
     active: true,
   },
+  {
+    name: "Achievements",
+    href: "/dashboard/achievements",
+    icon: Trophy,
+    active: true,
+  },
 ];
 
 const DashboardSidebar = ({ className }) => {

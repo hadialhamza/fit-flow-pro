@@ -18,6 +18,7 @@ export const useNutrition = () => {
         queryClient.invalidateQueries({
           queryKey: ["dailyNutrition", variables.date],
         });
+        queryClient.invalidateQueries({ queryKey: ["gamification"] });
       },
       onError: (error) => {
         const message = error.response?.data?.message || "Failed to log meal.";
@@ -47,6 +48,7 @@ export const useNutrition = () => {
         customToast.success("Success", "Meal deleted.");
         // Invalidate all dailyNutrition since we might not have the precise date in context
         queryClient.invalidateQueries({ queryKey: ["dailyNutrition"] });
+        queryClient.invalidateQueries({ queryKey: ["gamification"] });
       },
       onError: (error) => {
         const message =
