@@ -36,7 +36,7 @@ const navigation = [
     name: "Nutrition",
     href: "/dashboard/nutrition",
     icon: UtensilsCrossed,
-    active: false,
+    active: true,
   },
   { name: "Goals", href: "/dashboard/goals", icon: Target, active: true },
   {
