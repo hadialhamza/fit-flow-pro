@@ -3,6 +3,7 @@ import "./globals.css";
 import ToastProvider from "@/components/ui/ToastProvider";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import QueryProvider from "@/providers/QueryProvider";
+import GoToTop from "@/components/shared/GoToTop";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -42,6 +43,7 @@ export default function RootLayout({ children }) {
           <ThemeProvider>
             {children}
             <ToastProvider />
+            <GoToTop />
           </ThemeProvider>
         </QueryProvider>
       </body>
