@@ -51,6 +51,12 @@ const navigation = [
     icon: Users,
     active: false,
   },
+  {
+    name: "Lifestyle",
+    href: "/dashboard/lifestyle",
+    icon: Activity,
+    active: true,
+  },
 ];
 
 const DashboardSidebar = ({ className }) => {
