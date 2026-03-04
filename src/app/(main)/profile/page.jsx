@@ -47,7 +47,7 @@ export default function ProfilePage() {
 
     return (
         <ProtectedRoute>
-            <Container className="py-12 max-w-4xl">
+            <Container className="pt-32 pb-12 max-w-4xl">
                 <div className="space-y-8">
                     <div>
                         <h1 className="text-3xl font-bold text-foreground">My Profile</h1>
