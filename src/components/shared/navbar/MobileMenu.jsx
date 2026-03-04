@@ -11,7 +11,7 @@ import NavLink from "@/components/ui/NavLink";
 import { Button } from "@/components/ui/Button";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { useUser, useLogout } from "@/hooks/useAuth";
-import { toast } from "sonner";
+import { customToast } from "@/components/ui/customToast";
 
 const MobileMenu = ({ navLinks }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -29,9 +29,12 @@ const MobileMenu = ({ navLinks }) => {
     try {
       setIsOpen(false);
       await logoutMutation();
-      toast.success("Logged out successfully");
+      customToast.success(
+        "Logged Out",
+        "You have been logged out successfully.",
+      );
     } catch (error) {
-      toast.error("Logout failed. Please try again.");
+      customToast.error("Logout Failed", "Please try again.");
     }
   };
 
@@ -126,20 +129,27 @@ const MobileMenu = ({ navLinks }) => {
                         {user.name?.charAt(0).toUpperCase() || "U"}
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-foreground leading-tight">{user.name}</p>
-                        <p className="text-xs text-muted-foreground">{user.email}</p>
+                        <p className="text-sm font-semibold text-foreground leading-tight">
+                          {user.name}
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                          {user.email}
+                        </p>
                       </div>
                     </div>
 
-                    <Link href={getDashboardRoute()} onClick={() => setIsOpen(false)}>
-                      <Button variant="outline" className="w-full justify-start py-5 px-4 bg-secondary/30">
+                    <Link
+                      href={getDashboardRoute()}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      <Button variant="outline" className="w-full">
                         <LayoutDashboard className="w-4 h-4 mr-3 text-primary" />
                         Dashboard
                       </Button>
                     </Link>
                     <Button
-                      variant="outline"
-                      className="w-full justify-start py-5 px-4 text-red-500 hover:text-red-500 hover:bg-red-500/10 border-red-500/20"
+                      variant="danger"
+                      className="w-full"
                       onClick={handleLogout}
                     >
                       <LogOut className="w-4 h-4 mr-3" />

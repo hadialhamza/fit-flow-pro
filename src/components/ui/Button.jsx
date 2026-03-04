@@ -8,12 +8,12 @@ import { motion } from "motion/react";
 
 // 1. Variants Configuration
 const buttonVariants = cva(
-  "relative inline-flex items-center justify-center font-bold tracking-wide rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:pointer-events-none overflow-hidden cursor-pointer",
+  "relative inline-flex items-center justify-center font-bold tracking-wide rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:pointer-events-none cursor-pointer",
   {
     variants: {
       variant: {
         primary:
-          "bg-primary text-primary-foreground shadow-lg border border-transparent",
+          "bg-primary text-primary-foreground shadow-md border border-transparent",
         outline:
           "bg-transparent border-2 border-primary text-primary hover:text-white",
         ghost:
@@ -58,7 +58,7 @@ const Button = React.forwardRef(
         ref={ref}
         initial="initial"
         whileHover="hover"
-        whileTap={{ scale: 0.95 }}
+        whileTap={{ scale: 1 }}
         variants={{
           initial: { scale: 1 },
           hover: { scale: 1.02 },
@@ -81,11 +81,14 @@ const Button = React.forwardRef(
         )}
 
         {/* Left Icon */}
-        {!isLoading && icon && iconPlacement === "left" && (
-          React.isValidElement(icon)
-            ? React.cloneElement(icon, { className: cn("w-5 h-5 mr-2", icon.props.className) })
-            : React.createElement(icon, { className: "w-5 h-5 mr-2" })
-        )}
+        {!isLoading &&
+          icon &&
+          iconPlacement === "left" &&
+          (React.isValidElement(icon)
+            ? React.cloneElement(icon, {
+                className: cn("w-5 h-5 mr-2", icon.props.className),
+              })
+            : React.createElement(icon, { className: "w-5 h-5 mr-2" }))}
 
         {/* Text Content */}
         <span className="relative z-10 flex items-center gap-2">
@@ -102,42 +105,47 @@ const Button = React.forwardRef(
             transition={{ type: "spring", stiffness: 300 }}
           >
             {React.isValidElement(icon)
-              ? React.cloneElement(icon, { className: cn("w-5 h-5 ml-2", icon.props.className) })
-              : React.createElement(icon, { className: "w-5 h-5 ml-2" })
-            }
+              ? React.cloneElement(icon, {
+                  className: cn("w-5 h-5 ml-2", icon.props.className),
+                })
+              : React.createElement(icon, { className: "w-5 h-5 ml-2" })}
           </motion.div>
         )}
 
         {/* Shine Effect */}
         {isPrimary && !isLoading && !disabled && (
-          <motion.div
-            variants={{
-              initial: {
-                x: "-100%",
-                opacity: 0,
-                transition: { duration: 0 },
-              },
-              hover: {
-                x: "100%",
-                opacity: 1,
-                transition: { duration: 0.5, ease: "easeInOut" },
-              },
-            }}
-            className="absolute inset-0 z-0 bg-linear-to-r from-transparent via-white/30 to-transparent skew-x-[-20deg]"
-          />
+          <span className="absolute inset-0 overflow-hidden rounded-xl pointer-events-none -z-10">
+            <motion.div
+              variants={{
+                initial: {
+                  x: "-100%",
+                  opacity: 0,
+                  transition: { duration: 0 },
+                },
+                hover: {
+                  x: "100%",
+                  opacity: 1,
+                  transition: { duration: 0.4, ease: "easeInOut" },
+                },
+              }}
+              className="absolute inset-0 z-0 bg-linear-to-r from-transparent via-white/60 to-transparent skew-x-[-20deg]"
+            />
+          </span>
         )}
 
         {/* Outline Fill Effect */}
         {variant === "outline" && (
-          <motion.div
-            className="absolute inset-0 bg-primary -z-10"
-            variants={{
-              initial: { scaleX: 0 },
-              hover: { scaleX: 1 },
-            }}
-            transition={{ type: "tween", ease: "easeInOut", duration: 0.3 }}
-            style={{ originX: 0 }}
-          />
+          <span className="absolute -inset-0.5 overflow-hidden rounded-xl pointer-events-none -z-10">
+            <motion.div
+              className="absolute inset-0 bg-primary"
+              variants={{
+                initial: { scaleX: 0 },
+                hover: { scaleX: 1 },
+              }}
+              transition={{ type: "tween", ease: "easeInOut", duration: 0.3 }}
+              style={{ originX: 0 }}
+            />
+          </span>
         )}
       </motion.button>
     );

@@ -8,6 +8,7 @@ const SectionTitle = ({
   title,
   subtitle,
   tag, // Badge
+  tagIcon,
   align = "center", // left | center | right
   className,
   titleClassName,
@@ -59,8 +60,9 @@ const SectionTitle = ({
       {tag && (
         <motion.span
           variants={itemVariants}
-          className="inline-block mb-3 px-3 py-1 text-xs font-bold tracking-wider text-primary uppercase bg-primary/10 rounded-full border border-primary/20"
+          className="inline-flex items-center gap-2 mb-3 px-3 py-1 text-xs font-bold tracking-wider text-primary uppercase bg-primary/10 rounded-full border border-primary/20"
         >
+          {tagIcon && tagIcon}
           {tag}
         </motion.span>
       )}
