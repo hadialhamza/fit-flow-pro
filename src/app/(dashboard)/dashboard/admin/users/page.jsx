@@ -15,7 +15,11 @@ import {
     ChevronLeft,
     ChevronRight,
     ShieldCheck,
-    ShieldAlert
+    ShieldAlert,
+    Ban,
+    Bell,
+    UserX,
+    Target
 } from "lucide-react";
 import Loader from "@/components/ui/Loader";
 import { cn } from "@/lib/utils";
@@ -77,8 +81,9 @@ export default function AdminUserManagementPage() {
                                 <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">User Entity</th>
                                 <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">System Role</th>
                                 <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Verification</th>
+                                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Goal</th>
                                 <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Registered</th>
-                                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground text-center">Actions</th>
+                                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground text-right">System Controls</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -132,26 +137,49 @@ export default function AdminUserManagementPage() {
                                             )}
                                         </td>
                                         <td className="px-6 py-5">
+                                            <div className="flex items-center gap-2">
+                                                <Target className="h-3.5 w-3.5 text-primary/60" />
+                                                <span className="text-[10px] font-black uppercase tracking-wider text-foreground">
+                                                    {user.fitnessGoal?.goalType || "Not Set"}
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td className="px-6 py-5">
                                             <div className="flex items-center gap-2 text-muted-foreground text-[9px] font-bold uppercase whitespace-nowrap">
                                                 <Calendar className="h-3 w-3" />
                                                 {new Date(user.createdAt).toLocaleDateString()}
                                             </div>
                                         </td>
-                                        <td className="px-6 py-5 text-center">
-                                            <div className="flex items-center justify-center gap-2">
+                                        <td className="px-6 py-5">
+                                            <div className="flex items-center justify-end gap-2">
+                                                <button
+                                                    className="p-2 rounded-lg bg-card hover:bg-blue-500/10 hover:text-blue-500 border border-border/50 transition-all"
+                                                    title="Send Notification"
+                                                >
+                                                    <Bell className="h-3.5 w-3.5" />
+                                                </button>
+                                                <button
+                                                    className="p-2 rounded-lg bg-card hover:bg-orange-500/10 hover:text-orange-500 border border-border/50 transition-all"
+                                                    title="Suspend Account"
+                                                >
+                                                    <UserX className="h-3.5 w-3.5" />
+                                                </button>
+                                                <button
+                                                    className="p-2 rounded-lg bg-card hover:bg-red-500/10 hover:text-red-500 border border-border/50 transition-all shadow-sm"
+                                                    title="Ban User"
+                                                >
+                                                    <Ban className="h-3.5 w-3.5" />
+                                                </button>
                                                 <button
                                                     onClick={() => handleRoleChange(user._id, user.role)}
                                                     disabled={isUpdating}
                                                     className={cn(
-                                                        "p-2 rounded-lg transition-all hover:scale-110 active:scale-90 border border-border/50 shadow-md",
+                                                        "p-2 rounded-lg transition-all border border-border/50 shadow-md",
                                                         user.role === 'admin' ? "bg-card hover:bg-destructive/10 hover:text-destructive" : "bg-card hover:bg-primary/10 hover:text-primary"
                                                     )}
                                                     title={user.role === 'admin' ? "Revoke Admin" : "Make Admin"}
                                                 >
                                                     {user.role === 'admin' ? <ShieldAlert className="h-3.5 w-3.5" /> : <ShieldCheck className="h-3.5 w-3.5" />}
-                                                </button>
-                                                <button className="p-2 rounded-lg bg-card hover:bg-muted border border-border/50 transition-all">
-                                                    <MoreVertical className="h-3.5 w-3.5 text-muted-foreground" />
                                                 </button>
                                             </div>
                                         </td>
