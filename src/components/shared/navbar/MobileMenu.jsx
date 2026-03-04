@@ -20,8 +20,8 @@ const MobileMenu = ({ navLinks }) => {
   const { mutateAsync: logoutMutation } = useLogout();
 
   const getDashboardRoute = () => {
-    if (user?.role === "admin") return "/admin-dashboard";
-    if (user?.role === "trainer") return "/trainer-dashboard";
+    if (user?.role === "admin") return "/dashboard/admin";
+    if (user?.role === "trainer") return "/dashboard/trainer";
     return "/dashboard";
   };
 

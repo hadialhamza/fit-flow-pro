@@ -14,6 +14,7 @@ import {
   LogOut,
   Target,
   User,
+  ShieldCheck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "motion/react";
@@ -119,6 +120,62 @@ const DashboardSidebar = ({ className }) => {
               </Link>
             );
           })}
+
+          {user?.role === "trainer" && (
+            <div className="mt-4 pt-4 border-t border-border/50 space-y-1">
+              <div className="px-3 mb-2">
+                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">Trainer Console</span>
+              </div>
+              <Link
+                href="/dashboard/trainer"
+                className={cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  pathname === "/dashboard/trainer" ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                )}
+              >
+                <LayoutDashboard className="h-4 w-4" />
+                <span>Coach Command</span>
+              </Link>
+              <Link
+                href="/dashboard/trainer/clients"
+                className={cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  pathname === "/dashboard/trainer/clients" ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                )}
+              >
+                <Users className="h-4 w-4" />
+                <span>My Clients</span>
+              </Link>
+            </div>
+          )}
+
+          {user?.role === "admin" && (
+            <div className="mt-4 pt-4 border-t border-border/50 space-y-1">
+              <div className="px-3 mb-2">
+                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">Admin Console</span>
+              </div>
+              <Link
+                href="/dashboard/admin"
+                className={cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  pathname === "/dashboard/admin" ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                )}
+              >
+                <LayoutDashboard className="h-4 w-4" />
+                <span>System Overview</span>
+              </Link>
+              <Link
+                href="/dashboard/admin/users"
+                className={cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  pathname === "/dashboard/admin/users" ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                )}
+              >
+                <Users className="h-4 w-4" />
+                <span>Manage Users</span>
+              </Link>
+            </div>
+          )}
         </nav>
       </div>
 
