@@ -47,9 +47,9 @@ export default function NotFound() {
             Lost in the Ecosystem?
           </h2>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-md mx-auto">
-            The page you are looking for doesn't exist, has been moved, or you
-            took a wrong turn. Let's get you back on track to achieving your
-            fitness goals.
+            The page you are looking for does not exist, has been moved, or you
+            took a wrong turn. Let&apos;s get you back on track to achieving
+            your fitness goals.
           </p>
         </div>
 
