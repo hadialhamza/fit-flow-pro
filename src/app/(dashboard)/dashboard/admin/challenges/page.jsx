@@ -67,7 +67,7 @@ const ChallengesManagementPage = () => {
       id: 2,
       name: "Iron Lung",
       category: "Cardio",
-      criteria: "Complete 10 HIIT sessions",
+      criteria: "Complete 10 HIT sessions",
       rarity: "Epic",
     },
     {
@@ -235,12 +235,12 @@ const ChallengesManagementPage = () => {
                     className={cn(
                       "h-20 w-20 rounded-full mx-auto mb-6 flex items-center justify-center shadow-inner relative z-10",
                       badge.rarity === "Legendary"
-                        ? "bg-gradient-to-br from-yellow-400 to-orange-600 shadow-yellow-500/20"
+                        ? "bg-linear-to-br from-yellow-400 to-orange-600 shadow-yellow-500/20"
                         : badge.rarity === "Epic"
-                          ? "bg-gradient-to-br from-purple-500 to-blue-600 shadow-purple-500/20"
+                          ? "bg-linear-to-br from-purple-500 to-blue-600 shadow-purple-500/20"
                           : badge.rarity === "Rare"
-                            ? "bg-gradient-to-br from-blue-400 to-indigo-600 shadow-blue-500/20"
-                            : "bg-gradient-to-br from-slate-400 to-slate-600 shadow-slate-500/20",
+                            ? "bg-linear-to-br from-blue-400 to-indigo-600 shadow-blue-500/20"
+                            : "bg-linear-to-br from-slate-400 to-slate-600 shadow-slate-500/20",
                     )}
                   >
                     <Award className="h-10 w-10 text-white drop-shadow-lg" />

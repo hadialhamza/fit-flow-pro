@@ -1,13 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { GoalCTASection } from "@/components/modules/dashboard/DashboardAnimatedSections";
-import GoalSetupModal from "@/components/modules/dashboard/GoalSetupModal";
 import ActiveGoalCard from "@/components/modules/dashboard/ActiveGoalCard";
 import { useUser } from "@/hooks/useAuth";
 
 export default function DashboardGoalSection() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const router = useRouter();
   const { data: user } = useUser();
 
   return (
@@ -16,14 +15,8 @@ export default function DashboardGoalSection() {
       {user?.fitnessGoal ? (
         <ActiveGoalCard />
       ) : (
-        <GoalCTASection onOpenModal={() => setIsModalOpen(true)} />
+        <GoalCTASection onOpenModal={() => router.push("/dashboard/goals")} />
       )}
-
-      {/* Goal Setup Modal */}
-      <GoalSetupModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
     </>
   );
 }

@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/Button";
 import InputGroup from "@/components/ui/InputGroup";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 const ExerciseLibraryPage = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -29,7 +30,7 @@ const ExerciseLibraryPage = () => {
     "all",
     "Strength",
     "Cardio",
-    "HIIT",
+    "HIT",
     "Flexibility",
     "Yoga",
   ];
@@ -57,8 +58,8 @@ const ExerciseLibraryPage = () => {
     },
     {
       id: 3,
-      title: "Burpees",
-      category: "HIIT",
+      title: "Burgees",
+      category: "HIT",
       level: "Expert",
       equipment: "None",
       videoUrl: true,
@@ -164,12 +165,14 @@ const ExerciseLibraryPage = () => {
             >
               <Card className="group border-border/50 bg-card/60 backdrop-blur-xl rounded-2xl overflow-hidden hover:border-primary/50 transition-all duration-500 shadow-xl shadow-black/5">
                 <div className="relative h-48 overflow-hidden">
-                  <img
+                  <Image
                     src={ex.thumbnail}
                     alt={ex.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 transition-opacity group-hover:opacity-40" />
+                  <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-60 transition-opacity group-hover:opacity-40" />
 
                   <div className="absolute top-3 left-3 flex gap-2">
                     <span className="px-2 py-1 rounded-full bg-black/50 backdrop-blur-md text-[10px] font-black uppercase text-white tracking-widest border border-white/10">
@@ -236,7 +239,7 @@ const ExerciseLibraryPage = () => {
               Add New Content
             </p>
             <p className="text-xs text-muted-foreground mt-1">
-              Upload tutorials, form gifs or instructions
+              Upload tutorials, form gif or instructions
             </p>
           </div>
         </motion.div>
