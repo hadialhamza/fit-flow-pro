@@ -76,7 +76,7 @@ const DashboardSidebar = ({ className }) => {
       {/* Navigation */}
       <div className="flex-1 overflow-y-auto py-6 px-4">
         <nav className="flex flex-col gap-1">
-          {navigation.map((item) => {
+          {user?.role === "user" && navigation.map((item) => {
             const isActive = pathname === item.href;
             return (
               <Link
@@ -114,7 +114,7 @@ const DashboardSidebar = ({ className }) => {
           })}
 
           {user?.role === "trainer" && (
-            <div className="mt-4 pt-4 border-t border-border/50 space-y-1">
+            <div className="space-y-1">
               <div className="px-3 mb-2">
                 <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">Trainer Console</span>
               </div>
@@ -142,7 +142,7 @@ const DashboardSidebar = ({ className }) => {
           )}
 
           {user?.role === "admin" && (
-            <div className="mt-4 pt-4 border-t border-border/50 space-y-1">
+            <div className="space-y-1">
               <div className="px-3 mb-2">
                 <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">Admin Console</span>
               </div>
