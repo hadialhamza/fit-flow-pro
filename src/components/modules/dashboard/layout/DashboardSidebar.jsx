@@ -38,6 +38,12 @@ const navigation = [
     icon: UtensilsCrossed,
     active: true,
   },
+  {
+    name: "Exercises",
+    href: "/dashboard/exercises",
+    icon: Dumbbell,
+    active: true,
+  },
   { name: "Goals", href: "/dashboard/goals", icon: Target, active: true },
   {
     name: "Community",
