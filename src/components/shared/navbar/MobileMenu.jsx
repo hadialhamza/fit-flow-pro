@@ -20,8 +20,8 @@ const MobileMenu = ({ navLinks }) => {
   const { mutateAsync: logoutMutation } = useLogout();
 
   const getDashboardRoute = () => {
-    if (user?.role === "admin") return "/admin-dashboard";
-    if (user?.role === "trainer") return "/trainer-dashboard";
+    if (user?.role === "admin") return "/dashboard/admin";
+    if (user?.role === "trainer") return "/dashboard/trainer";
     return "/dashboard";
   };
 
@@ -136,6 +136,25 @@ const MobileMenu = ({ navLinks }) => {
                           {user.email}
                         </p>
                       </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2">
+                      <Link
+                        href="/profile"
+                        onClick={() => setIsOpen(false)}
+                        className="flex flex-col items-center justify-center p-4 rounded-2xl bg-secondary/50 border border-border/50 hover:bg-secondary transition-all"
+                      >
+                        <User className="w-5 h-5 mb-2 text-blue-500" />
+                        <span className="text-xs font-bold uppercase tracking-widest">Profile</span>
+                      </Link>
+                      <Link
+                        href="/settings"
+                        onClick={() => setIsOpen(false)}
+                        className="flex flex-col items-center justify-center p-4 rounded-2xl bg-secondary/50 border border-border/50 hover:bg-secondary transition-all"
+                      >
+                        <Settings className="w-5 h-5 mb-2 text-purple-500" />
+                        <span className="text-xs font-bold uppercase tracking-widest">Settings</span>
+                      </Link>
                     </div>
 
                     <Link

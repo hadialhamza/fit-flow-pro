@@ -68,9 +68,9 @@ const LoginForm = () => {
 
       // Redirect based on role if profile is complete
       if (user?.role === "admin") {
-        router.push("/admin-dashboard");
+        router.push("/dashboard/admin");
       } else if (user?.role === "trainer") {
-        router.push("/trainer-dashboard");
+        router.push("/dashboard/trainer");
       } else {
         router.push("/dashboard");
       }
@@ -79,7 +79,7 @@ const LoginForm = () => {
       customToast.error(
         "Sign in failed",
         error?.response?.data?.message ||
-          "Something went wrong. Please try again.",
+        "Something went wrong. Please try again.",
       );
     }
   };

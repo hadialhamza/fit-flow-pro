@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/Button";
 import { useUser } from "@/hooks/useAuth";
 import { useSaveGoal } from "@/hooks/useGoalSetup";
 import { customToast } from "@/components/ui/customToast";
+import Modal from "@/components/ui/Modal";
 
 const GOAL_TYPES = [
   {
@@ -181,8 +182,8 @@ export default function GoalSetupModal({ isOpen, onClose }) {
       : Math.ceil((weightDiff / weeklyPaceNum) * 7);
   const selectedDays = formData.deadline
     ? Math.ceil(
-        (new Date(formData.deadline) - new Date()) / (1000 * 60 * 60 * 24),
-      )
+      (new Date(formData.deadline) - new Date()) / (1000 * 60 * 60 * 24),
+    )
     : 0;
   const isUnrealistic =
     formData.goalType !== "maintain_weight" &&
@@ -237,158 +238,115 @@ export default function GoalSetupModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <>
-          {/* Backdrop */}
-          <motion.div
-            key="backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm"
-            onClick={onClose}
-          />
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title="Smart Goal Setting"
+      description={`Step ${step} of ${TOTAL_STEPS}`}
+      maxWidth="max-w-lg"
+    >
+      {/* Step Progress Bar */}
+      <div className="px-6 py-3 bg-secondary/10">
+        <div className="flex gap-1.5">
+          {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
+            <div
+              key={i}
+              className={`h-1 flex-1 rounded-full transition-all duration-500 ${i < step ? "bg-primary" : "bg-border"
+                }`}
+            />
+          ))}
+        </div>
+      </div>
 
-          {/* Modal */}
+      {/* Step Content */}
+      <div className="overflow-hidden px-6 py-5 min-h-72">
+        <AnimatePresence mode="wait" custom={dir}>
           <motion.div
-            key="modal"
-            initial={{ opacity: 0, scale: 0.94, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 20 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none"
+            key={step}
+            custom={dir}
+            variants={slideVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ duration: 0.25, ease: "easeInOut" }}
           >
-            <div className="relative w-full max-w-lg bg-background border border-border/60 rounded-2xl shadow-2xl overflow-hidden pointer-events-auto">
-              {/* Glow bg */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[80px] pointer-events-none" />
-
-              {/* Header */}
-              <div className="relative flex items-center justify-between px-6 pt-6 pb-4 border-b border-border/40">
-                <div>
-                  <h2 className="text-lg font-bold text-foreground">
-                    Smart Goal Setting
-                  </h2>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    Step {step} of {TOTAL_STEPS}
-                  </p>
-                </div>
-                <button
-                  onClick={onClose}
-                  className="p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors cursor-pointer"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-
-              {/* Step Progress Bar */}
-              <div className="px-6 py-3 bg-secondary/10">
-                <div className="flex gap-1.5">
-                  {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
-                    <div
-                      key={i}
-                      className={`h-1 flex-1 rounded-full transition-all duration-500 ${
-                        i < step ? "bg-primary" : "bg-border"
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              {/* Step Content */}
-              <div className="overflow-hidden px-6 py-5 min-h-72">
-                <AnimatePresence mode="wait" custom={dir}>
-                  <motion.div
-                    key={step}
-                    custom={dir}
-                    variants={slideVariants}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    transition={{ duration: 0.25, ease: "easeInOut" }}
-                  >
-                    {step === 1 && (
-                      <StepOne formData={formData} setFormData={setFormData} />
-                    )}
-                    {step === 2 && (
-                      <StepTwo
-                        formData={formData}
-                        setFormData={setFormData}
-                        currentWeight={currentWeight}
-                        idealMin={idealMin}
-                        idealMax={idealMax}
-                        minDateStr={minDateStr}
-                      />
-                    )}
-                    {step === 3 && (
-                      <StepThree
-                        formData={formData}
-                        setFormData={setFormData}
-                      />
-                    )}
-                    {step === 4 && (
-                      <StepFour
-                        formData={formData}
-                        currentWeight={currentWeight}
-                        tdee={tdee}
-                        adjustedCalories={adjustedCalories}
-                        isCapped={isCapped}
-                        isUnrealistic={isUnrealistic}
-                        requiredDays={requiredDays}
-                        gender={gender}
-                        minCalories={minCalories}
-                      />
-                    )}
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              {/* Footer Buttons */}
-              <div className="px-6 pb-6 flex items-center justify-between gap-3 border-t border-border/40 pt-4">
-                {step > 1 ? (
-                  <button
-                    onClick={goPrev}
-                    className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                  >
-                    <ChevronLeft size={16} />
-                    Back
-                  </button>
-                ) : (
-                  <div />
-                )}
-
-                {step < TOTAL_STEPS ? (
-                  <Button
-                    onClick={goNext}
-                    className="ml-auto px-6"
-                    disabled={
-                      step === 2 &&
-                      formData.goalType !== "maintain_weight" &&
-                      !formData.deadline
-                    }
-                  >
-                    Continue
-                    <ChevronRight size={16} className="ml-1" />
-                  </Button>
-                ) : (
-                  <Button
-                    onClick={handleConfirm}
-                    className="ml-auto px-6"
-                    isLoading={isPending}
-                    icon={<Target size={16} />}
-                    iconPlacement="right"
-                    disabled={isUnrealistic}
-                  >
-                    Confirm Goal
-                  </Button>
-                )}
-              </div>
-            </div>
+            {step === 1 && (
+              <StepOne formData={formData} setFormData={setFormData} />
+            )}
+            {step === 2 && (
+              <StepTwo
+                formData={formData}
+                setFormData={setFormData}
+                currentWeight={currentWeight}
+                idealMin={idealMin}
+                idealMax={idealMax}
+                minDateStr={minDateStr}
+              />
+            )}
+            {step === 3 && (
+              <StepThree
+                formData={formData}
+                setFormData={setFormData}
+              />
+            )}
+            {step === 4 && (
+              <StepFour
+                formData={formData}
+                currentWeight={currentWeight}
+                tdee={tdee}
+                adjustedCalories={adjustedCalories}
+                isCapped={isCapped}
+                isUnrealistic={isUnrealistic}
+                requiredDays={requiredDays}
+                gender={gender}
+                minCalories={minCalories}
+              />
+            )}
           </motion.div>
-        </>
-      )}
-    </AnimatePresence>
+        </AnimatePresence>
+      </div>
+
+      {/* Footer Buttons */}
+      <div className="px-6 pb-6 flex items-center justify-between gap-3 border-t border-border/40 pt-4">
+        {step > 1 ? (
+          <button
+            onClick={goPrev}
+            className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          >
+            <ChevronLeft size={16} />
+            Back
+          </button>
+        ) : (
+          <div />
+        )}
+
+        {step < TOTAL_STEPS ? (
+          <Button
+            onClick={goNext}
+            className="ml-auto px-6"
+            disabled={
+              step === 2 &&
+              formData.goalType !== "maintain_weight" &&
+              !formData.deadline
+            }
+          >
+            Continue
+            <ChevronRight size={16} className="ml-1" />
+          </Button>
+        ) : (
+          <Button
+            onClick={handleConfirm}
+            className="ml-auto px-6"
+            isLoading={isPending}
+            icon={<Target size={16} />}
+            iconPlacement="right"
+            disabled={isUnrealistic}
+          >
+            Confirm Goal
+          </Button>
+        )}
+      </div>
+    </Modal>
   );
 }
 
@@ -412,16 +370,14 @@ function StepOne({ formData, setFormData }) {
             <div
               key={g.id}
               onClick={() => setFormData((p) => ({ ...p, goalType: g.id }))}
-              className={`cursor-pointer flex items-center gap-4 p-4 rounded-xl border-2 transition-all duration-200 ${
-                isActive
-                  ? `${g.border} ${g.activeBg} shadow-lg ${g.glow}`
-                  : "border-border/50 hover:border-border hover:bg-secondary/20"
-              }`}
+              className={`cursor-pointer flex items-center gap-4 p-4 rounded-xl border-2 transition-all duration-200 ${isActive
+                ? `${g.border} ${g.activeBg} shadow-lg ${g.glow}`
+                : "border-border/50 hover:border-border hover:bg-secondary/20"
+                }`}
             >
               <div
-                className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                  isActive ? g.bg : "bg-secondary/40"
-                }`}
+                className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${isActive ? g.bg : "bg-secondary/40"
+                  }`}
               >
                 <Icon
                   size={22}
@@ -430,9 +386,8 @@ function StepOne({ formData, setFormData }) {
               </div>
               <div className="flex-1 min-w-0">
                 <p
-                  className={`font-semibold text-sm ${
-                    isActive ? g.color : "text-foreground"
-                  }`}
+                  className={`font-semibold text-sm ${isActive ? g.color : "text-foreground"
+                    }`}
                 >
                   {g.label}
                 </p>
@@ -591,16 +546,14 @@ function StepThree({ formData, setFormData }) {
               onClick={() =>
                 setFormData((prev) => ({ ...prev, weeklyPace: p.val }))
               }
-              className={`cursor-pointer flex items-center gap-4 p-4 rounded-xl border-2 transition-all duration-200 ${
-                isActive
-                  ? `border-primary bg-primary/5 shadow-md shadow-primary/10`
-                  : `border-border/50 hover:border-border hover:bg-secondary/20`
-              }`}
+              className={`cursor-pointer flex items-center gap-4 p-4 rounded-xl border-2 transition-all duration-200 ${isActive
+                ? `border-primary bg-primary/5 shadow-md shadow-primary/10`
+                : `border-border/50 hover:border-border hover:bg-secondary/20`
+                }`}
             >
               <div
-                className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                  isActive ? "bg-primary text-primary-foreground" : p.bg
-                }`}
+                className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${isActive ? "bg-primary text-primary-foreground" : p.bg
+                  }`}
               >
                 <Icon size={20} className={isActive ? "" : p.color} />
               </div>
