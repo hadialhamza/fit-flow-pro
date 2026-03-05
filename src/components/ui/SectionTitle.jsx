@@ -8,7 +8,6 @@ const SectionTitle = ({
   title,
   subtitle,
   tag, // Badge
-  tagIcon,
   align = "center", // left | center | right
   className,
   titleClassName,
@@ -58,20 +57,19 @@ const SectionTitle = ({
     >
       {/* Badge */}
       {tag && (
-        <motion.span
+        <motion.div
           variants={itemVariants}
-          className="inline-flex items-center gap-2 mb-3 px-3 py-1 text-xs font-bold tracking-wider text-primary uppercase bg-primary/10 rounded-full border border-primary/20"
+          className="relative inline-block mb-2.5 px-8 py-1.5 text-xs font-semibold tracking-widest md:tracking-[0.15em] text-white uppercase bg-[url('/brush-stroke.png')] bg-size-[100%_100%] bg-no-repeat bg-center"
         >
-          {tagIcon && tagIcon}
           {tag}
-        </motion.span>
+        </motion.div>
       )}
 
       {/* Main Title */}
       <motion.h2
         variants={itemVariants}
         className={cn(
-          "text-3xl md:text-4xl font-heading font-bold tracking-tight text-foreground",
+          "text-4xl md:text-[2.5rem] font-bold tracking-tight text-foreground leading-[1.1] md:leading-[1.15]",
           titleClassName,
         )}
       >
@@ -83,7 +81,7 @@ const SectionTitle = ({
         <motion.p
           variants={itemVariants}
           className={cn(
-            "mt-4 text-lg text-muted-foreground leading-relaxed max-w-2xl",
+            "mt-2.5 text-sm md:text-base text-muted-foreground leading-relaxed max-w-[90%]",
             subtitleClassName,
           )}
         >
