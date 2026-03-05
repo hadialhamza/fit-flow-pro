@@ -11,3 +11,9 @@ export const setFitnessGoal = async (goalData) => {
   const response = await axiosInstance.patch("/users/goal-setting", goalData);
   return response.data.data;
 };
+
+// Update user profile
+export const updateUserProfile = async (profileData) => {
+  const response = await axiosInstance.patch("/users/profile", profileData);
+  return response.data.data;
+};

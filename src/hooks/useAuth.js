@@ -96,3 +96,19 @@ export const useUpdateMetrics = () => {
     },
   });
 };
+
+// 8. Update User Profile
+export const useUpdateProfile = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (profileData) => {
+      const { updateUserProfile } = await import("@/api/user.api.js");
+      return await updateUserProfile(profileData);
+    },
+    onSuccess: (updatedUser) => {
+      queryClient.setQueryData(["authUser"], updatedUser);
+      queryClient.invalidateQueries({ queryKey: ["authUser"] });
+    },
+  });
+};
