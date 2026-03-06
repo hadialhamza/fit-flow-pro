@@ -82,14 +82,14 @@ const UserDropdown = () => {
         <div className="w-7 h-7 bg-primary text-primary-foreground flex items-center justify-center rounded-full font-bold text-xs shadow-md">
           {user.name?.charAt(0).toUpperCase() || "U"}
         </div>
-        <span className="text-sm font-medium pr-1 text-foreground hidden sm:block">
+        <span className="text-sm font-medium pr-1 text-foreground dark:text-white hidden sm:block">
           {user.name?.split(" ")[0] || "User"}
         </span>
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.2 }}
         >
-          <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />
+          <ChevronDown className="w-3.5 h-3.5 text-muted-foreground dark:text-white/70" />
         </motion.div>
       </button>
 
