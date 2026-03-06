@@ -2,7 +2,7 @@ import React from "react";
 import { Users, Dumbbell, Trophy, Activity, ArrowUpRight } from "lucide-react";
 import Container from "@/components/ui/Container";
 import SectionTitle from "@/components/ui/SectionTitle";
-import FadeInScroll from "@/components/ui/FadeInScroll";
+import ScrollAnimation from "@/components/ui/ScrollAnimation";
 import { cn } from "@/lib/utils";
 
 const statsData = [
@@ -63,9 +63,9 @@ const StatsSection = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {statsData.map((stat, index) => (
-            <FadeInScroll
+            <ScrollAnimation
               key={stat.id}
-              delay={index * 150}
+              delay={index * 0.15}
               className="group h-full"
             >
               <div className="h-full border border-border/50 rounded-3xl bg-card overflow-hidden transition-transform duration-300 relative shadow-sm hover:shadow-md hover:-translate-y-1">
@@ -109,7 +109,7 @@ const StatsSection = () => {
                   </div>
                 </div>
               </div>
-            </FadeInScroll>
+            </ScrollAnimation>
           ))}
         </div>
       </Container>

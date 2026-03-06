@@ -3,11 +3,12 @@ import Container from "@/components/ui/Container";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { Dumbbell, Activity } from "lucide-react";
 import DecorativeElements from "@/components/ui/DecorativeElements";
+import ScrollAnimation from "@/components/ui/ScrollAnimation";
 import AboutUsImage from "@/assets/svg/about-us.svg";
 
 const AboutSection = () => {
   return (
-    <section className="py-20  relative">
+    <section className="py-20 relative">
       <DecorativeElements
         text="ABOUT"
         textClassName="lg:-right-32 -rotate-90"
@@ -17,7 +18,10 @@ const AboutSection = () => {
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center relative z-10">
           {/* Left Column: Graphics */}
-          <div className="relative w-full flex items-center justify-center">
+          <ScrollAnimation
+            direction="left"
+            className="relative w-full flex items-center justify-center"
+          >
             {/* Large Semi-Circle Background Element */}
             <div className="absolute hidden lg:block left-1/4 top-1/2 -translate-y-1/2 w-87.5 h-87.5 lg:w-112.5 lg:h-112.5 bg-primary rounded-l-full z-10 opacity-90"></div>
 
@@ -29,7 +33,7 @@ const AboutSection = () => {
                 className="max-h-full object-contain object-bottom w-auto transform hover:scale-103 transition-transform duration-300"
               />
             </div>
-          </div>
+          </ScrollAnimation>
 
           {/* Right Column: Content */}
           <div className="relative z-20 space-y-8 pl-0 lg:pl-10">
@@ -39,12 +43,14 @@ const AboutSection = () => {
               subtitle="FitFlow Pro is more than just a tracking app. We provide the tools, insights, and community you need to sculpt the body you want and achieve your ultimate health goals."
               align="left"
               className="max-w-xl mb-4"
-              subtitleClassName="text-muted-foreground leading-loose mt-4"
-              titleClassName="leading-tight mt-2"
             />
 
             {/* Features List */}
-            <div className="space-y-8 pt-2">
+            <ScrollAnimation
+              direction="right"
+              staggerChildren={0.2}
+              className="space-y-8 pt-2"
+            >
               {/* Feature 1 */}
               <div className="flex gap-5 items-start">
                 <div className="shrink-0 w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
@@ -76,7 +82,7 @@ const AboutSection = () => {
                   </p>
                 </div>
               </div>
-            </div>
+            </ScrollAnimation>
           </div>
         </div>
       </Container>
