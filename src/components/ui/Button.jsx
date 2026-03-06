@@ -87,8 +87,8 @@ const Button = React.forwardRef(
           iconPlacement === "left" &&
           (React.isValidElement(icon)
             ? React.cloneElement(icon, {
-              className: cn("w-5 h-5 mr-2", icon.props.className),
-            })
+                className: cn("w-5 h-5 mr-2", icon.props.className),
+              })
             : React.createElement(icon, { className: "w-5 h-5 mr-2" }))}
 
         {/* Text Content */}
@@ -107,8 +107,8 @@ const Button = React.forwardRef(
           >
             {React.isValidElement(icon)
               ? React.cloneElement(icon, {
-                className: cn("w-5 h-5 ml-2", icon.props.className),
-              })
+                  className: cn("w-5 h-5 ml-2", icon.props.className),
+                })
               : React.createElement(icon, { className: "w-5 h-5 ml-2" })}
           </motion.div>
         )}
