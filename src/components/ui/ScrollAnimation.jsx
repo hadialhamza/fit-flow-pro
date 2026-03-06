@@ -25,31 +25,36 @@ const ScrollAnimation = ({
   staggerChildren,
   once = true,
 }) => {
+  const transitionSettings = { type: "spring", stiffness: 100, damping: 13 };
+
   const getVariants = () => {
     switch (direction) {
       case "left":
         return {
           hidden: { opacity: 0, x: -100 },
-          visible: { opacity: 1, x: 0 },
+          visible: { opacity: 1, x: 0, transition: transitionSettings },
         };
       case "right":
         return {
           hidden: { opacity: 0, x: 100 },
-          visible: { opacity: 1, x: 0 },
+          visible: { opacity: 1, x: 0, transition: transitionSettings },
         };
       case "down":
         return {
           hidden: { opacity: 0, y: -60 },
-          visible: { opacity: 1, y: 0 },
+          visible: { opacity: 1, y: 0, transition: transitionSettings },
         };
       case "scale":
         return {
           hidden: { opacity: 0, scale: 0.95 },
-          visible: { opacity: 1, scale: 1 },
+          visible: { opacity: 1, scale: 1, transition: transitionSettings },
         };
       case "up":
       default:
-        return { hidden: { opacity: 0, y: 60 }, visible: { opacity: 1, y: 0 } };
+        return {
+          hidden: { opacity: 0, y: 60 },
+          visible: { opacity: 1, y: 0, transition: transitionSettings },
+        };
     }
   };
 
@@ -72,7 +77,7 @@ const ScrollAnimation = ({
       <motion.div
         initial="hidden"
         whileInView="visible"
-        viewport={{ once, margin: "-50px" }}
+        viewport={{ once, amount: 0.1, margin: "0px" }}
         variants={containerVariants}
         className={cn(className)}
       >
@@ -94,9 +99,9 @@ const ScrollAnimation = ({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once, margin: "-50px" }}
+      viewport={{ once, amount: 0.1, margin: "0px" }}
       variants={itemVariants}
-      transition={{ duration, ease: [0.215, 0.61, 0.355, 1], delay }}
+      transition={{ ...transitionSettings, delay }}
       className={cn("w-full h-full relative", className)}
     >
       {children}
