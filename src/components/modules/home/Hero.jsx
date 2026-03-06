@@ -30,7 +30,7 @@ export default function Hero() {
           <div className="w-full lg:w-[50%]">
             <div className="flex flex-col items-start mb-8 text-left animate-in fade-in slide-in-from-bottom-8 duration-700 ease-out fill-mode-both">
               {/* Badge */}
-              <div className="relative inline-block mb-4 px-10 py-1.5 text-sm md:text-base font-bold tracking-widest md:tracking-[0.15em] text-white uppercase bg-[url('/brush-stroke.png')] bg-size-[100%_100%] bg-no-repeat bg-center">
+              <div className="relative inline-block mb-4 px-10 py-1.5 text-sm font-bold tracking-widest md:tracking-[0.15em] text-white uppercase bg-[url('/brush-stroke.png')] bg-size-[100%_100%] bg-no-repeat bg-center">
                 Start Your Journey
               </div>
 

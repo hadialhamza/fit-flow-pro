@@ -29,6 +29,7 @@ export default function HeroVideoBackground() {
       <video
         ref={videoRef}
         src={videos[currentVideoIndex]}
+        poster={videos[currentVideoIndex].replace('.mp4', '.jpg')}
         className="w-full h-full object-cover"
         muted
         playsInline

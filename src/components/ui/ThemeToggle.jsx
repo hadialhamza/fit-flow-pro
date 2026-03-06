@@ -18,7 +18,7 @@ const ThemeToggle = ({ className }) => {
     return (
       <button
         className={cn(
-          "relative flex items-center justify-center w-10 h-10 rounded-xl bg-secondary/50 border border-border/50",
+          "relative flex items-center justify-center w-10 h-10 rounded-xl bg-secondary/50 dark:bg-white/5 border border-border/50 dark:border-white/10",
           className,
         )}
         aria-label="Toggle Theme placeholder"
@@ -34,7 +34,7 @@ const ThemeToggle = ({ className }) => {
     <button
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className={cn(
-        "relative flex items-center justify-center w-10 h-10 rounded-xl bg-secondary/50 hover:bg-secondary transition-colors duration-300 overflow-hidden border border-border/50",
+        "relative flex items-center justify-center w-10 h-10 rounded-xl bg-secondary/50 dark:bg-white/5 hover:bg-secondary dark:hover:bg-white/10  duration-300 overflow-hidden border border-border/50 dark:border-white/10",
         className,
       )}
       aria-label="Toggle Theme"
