@@ -1,9 +1,9 @@
 import Container from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import HeroVideoBackground from "./hero/HeroVideoBackground";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import HeroVideoBackground from "./HeroVideoBackground";
 
 export default function Hero() {
   return (

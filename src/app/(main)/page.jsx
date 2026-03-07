@@ -1,14 +1,12 @@
-import StatsSection from "@/components/modules/home/StatsSection";
-import ComparisonSection from "@/components/modules/home/ComparisonSection";
-import Hero from "@/components/modules/home/Hero";
-import CTA from "@/components/modules/home/CTA";
-import Testimonial from "@/components/modules/home/Testimonial";
-import Gamification from "@/components/modules/home/Gamification";
-import GoalIntelligence from "@/components/modules/home/GoalIntelligence";
-import HealthEcosystem from "@/components/modules/home/HealthEcosystem";
+import Hero from "@/components/modules/home/hero/Hero";
 import AboutSection from "@/components/modules/home/AboutSection";
-import FeaturesSection from "@/components/modules/home/FeaturesSection";
+import FeaturesSection from "@/components/modules/home/features/FeaturesSection";
 import HowItWorks from "@/components/modules/home/HowItWorks";
+import StatsSection from "@/components/modules/home/StatsSection";
+import Gamification from "@/components/modules/home/Gamification";
+import Testimonial from "@/components/modules/home/Testimonial";
+import PricingSection from "@/components/modules/home/PricingSection";
+import CTA from "@/components/modules/home/CTA";
 
 export const metadata = {
   title: "FitFlow Pro — Train Smarter, Track Better, Transform Faster",
@@ -31,16 +29,8 @@ export default function Home() {
       {/* 4. How It Works Section */}
       <HowItWorks />
 
-      {/* 2. Brand Stats */}
+      {/* 5. Brand Stats */}
       <StatsSection />
-
-      {/* 3. Smart System Framework */}
-
-      {/* 4. Goal Intelligence Section */}
-      <GoalIntelligence />
-
-      {/* 5. Health Eco System Section */}
-      <HealthEcosystem />
 
       {/* 6. Gamification */}
       <Gamification />
@@ -48,8 +38,8 @@ export default function Home() {
       {/* 7. Testimonials */}
       <Testimonial />
 
-      {/* 8. Comparison Section */}
-      <ComparisonSection />
+      {/* 8. Pricing Section */}
+      <PricingSection />
 
       {/* 9. Call To Action */}
       <CTA />
