@@ -8,6 +8,7 @@ import Gamification from "@/components/modules/home/Gamification";
 import GoalIntelligence from "@/components/modules/home/GoalIntelligence";
 import HealthEcosystem from "@/components/modules/home/HealthEcosystem";
 import AboutSection from "@/components/modules/home/AboutSection";
+import FeaturesSection from "@/components/modules/home/FeaturesSection";
 
 export const metadata = {
   title: "FitFlow Pro — Train Smarter, Track Better, Transform Faster",
@@ -24,6 +25,7 @@ export default function Home() {
       {/* 2. About Section */}
       <AboutSection />
 
+      <FeaturesSection/>
       {/* 2. Brand Stats */}
       <StatsSection />
 

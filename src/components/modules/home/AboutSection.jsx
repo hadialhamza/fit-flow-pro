@@ -23,7 +23,7 @@ const AboutSection = () => {
             className="relative w-full flex items-center justify-center"
           >
             {/* Large Semi-Circle Background Element */}
-            <div className="absolute hidden lg:block left-1/4 top-1/2 -translate-y-1/2 w-87.5 h-87.5 lg:w-112.5 lg:h-112.5 bg-primary rounded-l-full z-10 opacity-90"></div>
+            <div className="absolute hidden lg:block left-1/4 top-1/2 -translate-y-1/2 lg:w-112.5 lg:h-112.5 bg-primary rounded-l-full z-10 opacity-90"></div>
 
             {/* Main Image */}
             <div className="relative z-20 w-full h-full p-4 lg:p-0 flex justify-center lg:justify-end items-center drop-shadow-2xl">
