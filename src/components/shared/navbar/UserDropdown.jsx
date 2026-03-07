@@ -10,6 +10,7 @@ import {
   Settings,
   LayoutDashboard,
   ChevronDown,
+  LogIn,
 } from "lucide-react";
 import { customToast } from "@/components/ui/customToast";
 import { useUser, useLogout } from "@/hooks/useAuth";
@@ -64,7 +65,7 @@ const UserDropdown = () => {
   if (!user) {
     return (
       <Link href="/login">
-        <Button size="sm" className="rounded-full">
+        <Button size="sm" className="rounded-full" icon={<LogIn />}>
           Log in
         </Button>
       </Link>
@@ -76,19 +77,19 @@ const UserDropdown = () => {
     <div className="relative z-50" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 pr-3 pl-1 py-1 bg-secondary/50 hover:bg-secondary/80 border border-border/80 rounded-full transition-all duration-300"
+        className="flex items-center gap-2 pr-3 pl-1 py-1 bg-secondary/50 dark:bg-white/5 hover:bg-secondary/80 dark:hover:bg-white/10 border border-border/80 dark:border-white/10 rounded-full transition-all duration-300"
       >
         <div className="w-7 h-7 bg-primary text-primary-foreground flex items-center justify-center rounded-full font-bold text-xs shadow-md">
           {user.name?.charAt(0).toUpperCase() || "U"}
         </div>
-        <span className="text-sm font-medium pr-1 text-foreground hidden sm:block">
+        <span className="text-sm font-medium pr-1 text-foreground dark:text-white hidden sm:block">
           {user.name?.split(" ")[0] || "User"}
         </span>
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.2 }}
         >
-          <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />
+          <ChevronDown className="w-3.5 h-3.5 text-muted-foreground dark:text-white/70" />
         </motion.div>
       </button>
 
@@ -99,10 +100,10 @@ const UserDropdown = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="absolute right-0 mt-3 w-56 rounded-2xl bg-background/80 backdrop-blur-xl border border-border/60 shadow-2xl overflow-hidden"
+            className="absolute right-0 mt-3 w-56 rounded-2xl bg-background border border-border/60 shadow-sm overflow-hidden"
           >
             {/* User Info Header */}
-            <div className="px-4 py-3 bg-secondary/30 border-b border-border/50">
+            <div className="px-4 py-3 bg-secondary/80 border-b border-border/50">
               <p className="text-sm font-semibold truncate text-foreground">
                 {user.name}
               </p>
