@@ -48,7 +48,7 @@ const DecorativeElements = ({
       {showText && (
         <div
           className={cn(
-            "hidden lg:block absolute select-none z-0 pointer-events-none",
+            "hidden lg:block absolute select-none z-0 pointer-events-none -rotate-90",
             getAlignClasses("text"),
             textClassName,
           )}
