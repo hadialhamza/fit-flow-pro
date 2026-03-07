@@ -12,57 +12,57 @@ import feature6Img from "@/assets/svg/feature6.svg";
 const featuresData = [
   {
     id: 1,
-    title: "Workout",
+    title: "Daily Workout Logging",
     description:
-      "The Best Body Fitness in Town Authoritatively disseminate multimedia based",
-    iconName: "feature2",
+      "Track your daily exercises, sets, reps and burned calories just like a digital fitness diary.",
+    iconName: "feature1",
     bgImage: feature1Img,
-    gradient: "from-blue-500/10 to-cyan-500/10", // energy / strength
+    iconColor: "bg-blue-500",
   },
   {
     id: 2,
-    title: "Heart Health",
+    title: "Custom Nutrition Planner",
     description:
-      "Keep your heart healthy with our customized cardio and endurance plans.",
-    iconName: "feature3",
+      "Calculate your perfect macros — protein, carbs and fat — based on your fitness goals with daily meal tracking.",
+    iconName: "feature2",
     bgImage: feature2Img,
-    gradient: "from-rose-500/10 to-pink-500/10", // heart / cardio
+    iconColor: "bg-emerald-500",
   },
   {
     id: 3,
-    title: "Daily Activity",
+    title: "Visual Exercise Library",
     description:
-      "Track your everyday movements and stay active with zero friction.",
-    iconName: "feature1",
+      "Step-by-step visual guides and instructions to help you perform every exercise with perfect form.",
+    iconName: "feature3",
     bgImage: feature3Img,
-    gradient: "from-emerald-500/10 to-teal-500/10", // movement / nature
+    iconColor: "bg-violet-500",
   },
   {
     id: 4,
-    title: "Rewards",
+    title: "Lifestyle Tracker",
     description:
-      "Earn badges and trophies as you hit your fitness milestones week by week.",
+      "Track your water intake and sleep quality, because proper recovery is essential to achieving your fitness goals.",
     iconName: "feature4",
     bgImage: feature4Img,
-    gradient: "from-orange-500/10 to-amber-500/10", // gold / achievement
+    iconColor: "bg-cyan-500",
   },
   {
     id: 5,
-    title: "Nutrition",
+    title: "Gamification & Badges",
     description:
-      "Get personalized meal plans and nutritional advice from expert dietitians.",
+      "Earn points by completing tasks, maintain your streak, and unlock badges like 'Nutrition King' or 'Hydration Hero'.",
     iconName: "feature5",
     bgImage: feature5Img,
-    gradient: "from-lime-500/10 to-green-500/10", // food / health
+    iconColor: "bg-orange-500",
   },
   {
     id: 6,
-    title: "Time Tracker",
+    title: "Smart AI Insights",
     description:
-      "Optimize your workouts using our built-in high intensity interval timers.",
+      "Powered by advanced Llama 3.3 AI to analyze your body metrics, reveal next steps and calculate your health score.",
     iconName: "feature6",
     bgImage: feature6Img,
-    gradient: "from-violet-500/10 to-purple-500/10", // focus / time
+    iconColor: "bg-purple-600",
   },
 ];
 
@@ -93,7 +93,7 @@ const FeaturesSection = () => {
           align="center"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-16 mt-16 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 mt-16 pb-10">
           {featuresData.map((feature) => (
             <FeatureCard
               key={feature.id}
@@ -101,7 +101,7 @@ const FeaturesSection = () => {
               description={feature.description}
               iconName={feature.iconName}
               bgImage={feature.bgImage}
-              gradient={feature.gradient}
+              iconColor={feature.iconColor}
             />
           ))}
         </div>
