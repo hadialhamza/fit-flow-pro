@@ -1,6 +1,7 @@
 import Container from "@/components/ui/Container";
 import SectionTitle from "@/components/ui/SectionTitle";
 import DecorativeElements from "@/components/ui/DecorativeElements";
+import ScrollAnimation from "@/components/ui/ScrollAnimation";
 import FeatureCard from "./FeatureCard";
 import feature1Img from "@/assets/svg/feature1.svg";
 import feature2Img from "@/assets/svg/feature2.svg";
@@ -93,7 +94,11 @@ const FeaturesSection = () => {
           align="center"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 mt-16 pb-10">
+        <ScrollAnimation
+          direction="up"
+          staggerChildren={0.2}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 mt-14 pb-10"
+        >
           {featuresData.map((feature) => (
             <FeatureCard
               key={feature.id}
@@ -104,7 +109,7 @@ const FeaturesSection = () => {
               iconColor={feature.iconColor}
             />
           ))}
-        </div>
+        </ScrollAnimation>
       </Container>
     </section>
   );
