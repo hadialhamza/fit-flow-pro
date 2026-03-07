@@ -1,5 +1,4 @@
 import StatsSection from "@/components/modules/home/StatsSection";
-import SmartSystemFramework from "@/components/modules/home/SmartSystemFramework";
 import ComparisonSection from "@/components/modules/home/ComparisonSection";
 import Hero from "@/components/modules/home/Hero";
 import CTA from "@/components/modules/home/CTA";
@@ -9,6 +8,7 @@ import GoalIntelligence from "@/components/modules/home/GoalIntelligence";
 import HealthEcosystem from "@/components/modules/home/HealthEcosystem";
 import AboutSection from "@/components/modules/home/AboutSection";
 import FeaturesSection from "@/components/modules/home/FeaturesSection";
+import HowItWorks from "@/components/modules/home/HowItWorks";
 
 export const metadata = {
   title: "FitFlow Pro — Train Smarter, Track Better, Transform Faster",
@@ -25,12 +25,16 @@ export default function Home() {
       {/* 2. About Section */}
       <AboutSection />
 
-      <FeaturesSection/>
+      {/* 3. Features Section */}
+      <FeaturesSection />
+
+      {/* 4. How It Works Section */}
+      <HowItWorks />
+
       {/* 2. Brand Stats */}
       <StatsSection />
 
       {/* 3. Smart System Framework */}
-      <SmartSystemFramework />
 
       {/* 4. Goal Intelligence Section */}
       <GoalIntelligence />

@@ -53,7 +53,7 @@ const DecorativeElements = ({
             textClassName,
           )}
         >
-          <h2 className="text-[120px] font-extrabold tracking-widest text-foreground/5 opacity-70 font-heading">
+          <h2 className="text-[120px] font-extrabold tracking-widest text-foreground/5 opacity-70 font-heading uppercase">
             {text}
           </h2>
         </div>
