@@ -51,7 +51,7 @@ export const getDailySummary = async (date) => {
  * @param {Object} mealData - Data containing name, mealType, calories, protein, carbs, fats, date
  */
 export const logMealDirect = async (mealData) => {
-  const response = await axiosInstance.post("/nutrition/log-direct", mealData);
+  const response = await axiosInstance.post("/nutrition/log", mealData);
   return response.data;
 };
 

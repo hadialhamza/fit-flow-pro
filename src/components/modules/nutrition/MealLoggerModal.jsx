@@ -17,8 +17,8 @@ import { useNutrition } from "@/hooks/useNutrition";
 import { format } from "date-fns";
 
 export default function MealLoggerModal({ isOpen, onClose }) {
-  const { useLogMeal } = useNutrition();
-  const { mutate: logMeal, isPending } = useLogMeal();
+  const { useLogMealDirect } = useNutrition();
+  const { mutate: logMeal, isPending } = useLogMealDirect();
 
   const [formData, setFormData] = useState({
     name: "",
