@@ -13,6 +13,7 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/dashboard", label: "Dashboard" },
   { href: "/features", label: "Features" },
+  { href: "/exercises", label: "Exercises" },
   { href: "/performance-lab", label: "Performance Lab" },
 ];
 
