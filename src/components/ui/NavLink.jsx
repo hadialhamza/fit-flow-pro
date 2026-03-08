@@ -26,8 +26,8 @@ const NavLink = ({
       className={cn(
         "relative flex items-center gap-2 py-2 px-3 text-sm font-medium transition-colors duration-300 rounded-lg group",
         isActive
-          ? "text-primary bg-primary/5"
-          : "text-muted-foreground hover:text-foreground hover:bg-secondary/50",
+          ? "text-primary bg-primary/5 dark:bg-white/10"
+          : "text-muted-foreground dark:text-white/80 hover:text-foreground dark:hover:text-white hover:bg-secondary/50 dark:hover:bg-white/10",
         activeClassName && isActive ? activeClassName : "",
         className,
       )}
