@@ -2,21 +2,26 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-import { ArrowDownNarrowWide } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import React from "react";
 import FadeInScroll from "@/components/ui/FadeInScroll";
 
 export default function CTA() {
   return (
-    <div className="bg-primary/90 flex flex-col items-center justify-center px-8 py-16 md:py-24 text-center relative overflow-hidden">
-      {/* Subtle background glow */}
-      <div className="absolute inset-0 bg-linear-to-b from-black/0 via-black/5 to-black/20 pointer-events-none" />
+    <section 
+      className="relative flex flex-col items-center justify-center px-8 py-20 md:py-32 text-center bg-cover bg-center overflow-hidden"
+      style={{
+        backgroundImage: 'url("https://res.cloudinary.com/djmfhatti/image/upload/v1773008539/cta-bg_tgs39s.png")'
+      }}
+    >
+      {/* Light dark overlay to help text readability */}
+      <div className="absolute inset-0 bg-black/60 pointer-events-none" />
 
       <FadeInScroll
         delay={0}
         className="relative z-10 w-full flex flex-col items-center"
       >
-        <h2 className="text-3xl md:text-5xl font-heading font-bold text-white mb-6 drop-shadow-sm">
+        <h2 className="text-4xl md:text-6xl font-heading font-black text-white mb-6 tracking-tight drop-shadow-md">
           Ready to Take Control of Your Fitness?
         </h2>
       </FadeInScroll>
@@ -25,23 +30,24 @@ export default function CTA() {
         delay={150}
         className="relative z-10 w-full flex flex-col items-center"
       >
-        <p className="md:text-xl text-primary-foreground/90 mb-10 max-w-2xl mx-auto font-medium">
+        <p className="md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-medium leading-relaxed drop-shadow-sm">
           Join thousands of users who are training smarter, tracking better, and
           transforming faster with FitFlow Pro.
         </p>
       </FadeInScroll>
 
-      <FadeInScroll delay={300} className="relative z-10">
+      <FadeInScroll delay={300} className="relative z-10 mt-4">
         <Link href="/register">
           <Button
             size="lg"
-            icon={<ArrowDownNarrowWide className="w-6 h-6 -rotate-90" />}
-            className="bg-accent text-accent-foreground text-lg font-bold hover:bg-accent/90"
+            icon={<ArrowRight className="w-5 h-5 ml-2" />}
+            iconPlacement="right"
+            className="text-lg font-bold px-8 h-14"
           >
             Create Free Account
           </Button>
         </Link>
       </FadeInScroll>
-    </div>
+    </section>
   );
 }

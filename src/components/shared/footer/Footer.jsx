@@ -35,11 +35,15 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-background relative overflow-hidden border-t border-border/50 pt-20 pb-10">
-      {/* Subtle Background Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-64 bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
+    <footer 
+      className="relative h-[950px] sm:h-[800px] md:h-[650px] lg:h-[450px]"
+      style={{ clipPath: "polygon(0% 0, 100% 0%, 100% 100%, 0 100%)" }}
+    >
+      <div className="fixed bottom-0 left-0 w-full h-[950px] sm:h-[800px] md:h-[650px] lg:h-[450px] bg-background border-t border-border/50 flex flex-col justify-end z-[-1]">
+        {/* Subtle Background Glow */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-64 bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
 
-      <Container className="relative z-10">
+        <Container className="relative z-10 pt-20 flex-grow">
         {/* ===== Main Grid ===== */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-14">
           {/* 1️⃣ Brand */}
@@ -131,28 +135,34 @@ const Footer = () => {
           </FadeInScroll>
         </div>
 
-        {/* ===== Bottom Bar ===== */}
-        <FadeInScroll delay={400}>
-          <div className="mt-16 pt-6 border-t border-border/40 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground text-center md:text-left">
-            <p>© {currentYear} FitFlow Pro. Built for a healthier lifestyle.</p>
+        </Container>
 
-            <div className="flex items-center gap-6 justify-center">
-              <Link
-                href="/privacy"
-                className="hover:text-primary transition-colors"
-              >
-                Privacy Policy
-              </Link>
-              <Link
-                href="/terms"
-                className="hover:text-primary transition-colors"
-              >
-                Terms of Service
-              </Link>
-            </div>
-          </div>
-        </FadeInScroll>
-      </Container>
+        {/* ===== Bottom Bar ===== */}
+        <div className="w-full bg-primary py-6 z-10 relative">
+          <Container>
+            <FadeInScroll delay={400}>
+              <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-primary-foreground/90 font-medium text-center md:text-left">
+                <p>© {currentYear} FitFlow Pro. Built for a healthier lifestyle.</p>
+
+                <div className="flex items-center gap-6 justify-center">
+                  <Link
+                    href="/privacy"
+                    className="hover:text-white transition-colors"
+                  >
+                    Privacy Policy
+                  </Link>
+                  <Link
+                    href="/terms"
+                    className="hover:text-white transition-colors"
+                  >
+                    Terms of Service
+                  </Link>
+                </div>
+              </div>
+            </FadeInScroll>
+          </Container>
+        </div>
+      </div>
     </footer>
   );
 };
