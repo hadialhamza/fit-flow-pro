@@ -69,7 +69,7 @@ const featuresData = [
 
 const FeaturesSection = () => {
   return (
-    <section className="py-24 bg-muted-foreground/5 min-h-[70vh] relative overflow-hidden">
+    <section className="py-20 bg-muted-foreground/5 min-h-[70vh] relative overflow-hidden">
       {/* Interactive Dotted Background overlay */}
       <div
         className="absolute inset-0 opacity-5 dark:opacity-10"
@@ -97,7 +97,7 @@ const FeaturesSection = () => {
         <ScrollAnimation
           direction="up"
           staggerChildren={0.2}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 mt-14 pb-10"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 mt-14 "
         >
           {featuresData.map((feature) => (
             <FeatureCard

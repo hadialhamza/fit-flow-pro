@@ -75,7 +75,7 @@ const StepCard = ({ step, index, isReversed }) => {
             isReversed && "lg:order-2 lg:direction-ltr",
           )}
         >
-          <div className="relative w-full max-w-sm aspect-square p-6">
+          <div className="relative w-full max-w-sm aspect-square">
             {/* Decorative blob behind image */}
             <div
               className={cn(
@@ -175,11 +175,10 @@ const HowItWorks = () => {
           title="Your Journey to Transformation"
           subtitle="A seamless 4-step process designed to simplify your fitness journey and guarantee results."
           align="center"
-          className="mb-12"
         />
 
         {/* Alternating Step Rows */}
-        <div className="space-y-8 lg:space-y-12">
+        <div className="">
           {stepsData.map((step, index) => (
             <StepCard
               key={step.id}

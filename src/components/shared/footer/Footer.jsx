@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Facebook,
   Twitter,
@@ -17,10 +18,6 @@ import {
   Users,
   FileText,
   Award,
-  Info,
-  BookOpen,
-  HelpCircle,
-  LifeBuoy,
   Send,
 } from "lucide-react";
 
@@ -28,8 +25,6 @@ import Container from "@/components/ui/Container";
 import Logo from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import InputGroup from "@/components/ui/InputGroup";
-import FadeInScroll from "@/components/ui/FadeInScroll";
-import { cn } from "@/lib/utils";
 
 const Footer = () => {
   const [currentYear, setCurrentYear] = React.useState(new Date().getFullYear());
@@ -41,16 +36,27 @@ const Footer = () => {
   }, []);
 
   return (
-    <footer className="bg-background relative overflow-hidden border-t border-border/50 pt-20 pb-10">
-      {/* Subtle Background Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-64 bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
+    <footer
+      className="relative h-237.5 sm:h-200 md:h-162.5 lg:h-112.5"
+      style={{ clipPath: "polygon(0% 0, 100% 0%, 100% 100%, 0 100%)" }}
+    >
+      <div className="fixed bottom-0 left-0 w-full h-237.5 sm:h-200 md:h-162.5 lg:h-112.5 bg-background border-t border-border/50 flex flex-col justify-end -z-10 overflow-hidden">
+        {/* Decorative Dumbbell */}
+        <div className="absolute top-1/2 right-0 -translate-y-1/2 pointer-events-none z-0 hidden lg:block opacity-[0.03] dark:opacity-5">
+          <Image
+            src="https://cdn-icons-png.flaticon.com/512/2871/2871284.png"
+            alt="Decorative Dumbbell"
+            width={400}
+            height={400}
+            className="object-contain -rotate-15 dark:invert"
+          />
+        </div>
 
-      <Container className="relative z-10">
-        {/* ===== Main Grid ===== */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-14">
-          {/* 1️⃣ Brand */}
-          <div className="space-y-6 text-center md:text-left">
-            <FadeInScroll delay={0}>
+        <Container className="relative z-10 pt-20 grow">
+          {/* ===== Main Grid ===== */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-14">
+            {/* 1️⃣ Brand */}
+            <div className="space-y-6 text-center md:text-left">
               <div className="flex justify-center md:justify-start">
                 <Logo />
               </div>
@@ -67,11 +73,9 @@ const Footer = () => {
                 <SocialLink icon={Instagram} />
                 <SocialLink icon={Linkedin} />
               </div>
-            </FadeInScroll>
-          </div>
+            </div>
 
-          {/* 2️⃣ Platform */}
-          <FadeInScroll delay={100}>
+            {/* 2️⃣ Platform */}
             <FooterColumn title="Platform">
               <FooterLink href="/features" icon={Dumbbell}>
                 Workout Tracker
@@ -86,10 +90,8 @@ const Footer = () => {
                 Goals & Streaks
               </FooterLink>
             </FooterColumn>
-          </FadeInScroll>
 
-          {/* 3️⃣ Management */}
-          <FadeInScroll delay={200}>
+            {/* 3️⃣ Management */}
             <FooterColumn title="Management">
               <FooterLink href="/trainer" icon={Users}>
                 Trainer Dashboard
@@ -104,10 +106,9 @@ const Footer = () => {
                 Badges & Rewards
               </FooterLink>
             </FooterColumn>
-          </FadeInScroll>
 
-          {/* 4️⃣ Newsletter */}
-          <FadeInScroll delay={300} className="text-center md:text-left">
+            {/* 4️⃣ Newsletter */}
+
             <div>
               <h4 className="flex items-center justify-center md:justify-start font-heading font-bold text-foreground mb-5 tracking-wide uppercase text-sm">
                 Stay Connected
@@ -138,35 +139,52 @@ const Footer = () => {
               ) : (
                 <div className="h-28 animate-pulse bg-zinc-100 dark:bg-zinc-800/50 rounded-xl" />
               )}
-            </div>
-          </FadeInScroll>
-        </div>
-
-        {/* ===== Bottom Bar ===== */}
-        <FadeInScroll delay={400}>
-          <div className="mt-16 pt-6 border-t border-border/40 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground text-center md:text-left">
-            {/* Added suppressHydrationWarning to the currentYear display as it can vary based on locale/timezone during SSR vs Client hydration */}
-            <p suppressHydrationWarning>
-              © {currentYear} FitFlow Pro. Built for a healthier lifestyle.
-            </p>
-
-            <div className="flex items-center gap-6 justify-center">
-              <Link
-                href="/privacy"
-                className="hover:text-primary transition-colors"
-              >
-                Privacy Policy
-              </Link>
-              <Link
-                href="/terms"
-                className="hover:text-primary transition-colors"
-              >
-                Terms of Service
-              </Link>
+              <div className="space-y-3 max-w-xs mx-auto md:mx-0">
+                <InputGroup
+                  type="email"
+                  placeholder="you@example.com"
+                  icon={<Mail className="w-4 h-4" />}
+                  iconPlacement="right"
+                  containerClassName="mb-3"
+                />
+                <Button
+                  size="sm"
+                  className="w-full font-bold h-11 text-sm"
+                  icon={<Send className="w-4 h-4" />}
+                >
+                  Subscribe
+                </Button>
+              </div>
             </div>
           </div>
-        </FadeInScroll>
-      </Container>
+        </Container>
+
+        {/* ===== Bottom Bar ===== */}
+        <div className="w-full bg-primary py-6 z-10 relative">
+          <Container>
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white font-normal text-center md:text-left">
+              <p>
+                © {currentYear} FitFlow Pro. Built for a healthier lifestyle.
+              </p>
+
+              <div className="flex items-center gap-6 justify-center">
+                <Link
+                  href="/privacy"
+                  className="hover:text-white transition-colors"
+                >
+                  Privacy Policy
+                </Link>
+                <Link
+                  href="/terms"
+                  className="hover:text-white transition-colors"
+                >
+                  Terms of Service
+                </Link>
+              </div>
+            </div>
+          </Container>
+        </div>
+      </div>
     </footer>
   );
 };
