@@ -218,6 +218,9 @@ const ChallengesManagementPage = () => {
                         <CardTitle className="text-lg font-black mt-4 tracking-tight group-hover:text-primary transition-colors">
                           {challenge.title}
                         </CardTitle>
+                        <p className="text-xs text-muted-foreground line-clamp-2 mt-2 leading-relaxed font-medium">
+                          {challenge.description}
+                        </p>
                       </CardHeader>
                       <CardContent>
                         <div className="space-y-4">
