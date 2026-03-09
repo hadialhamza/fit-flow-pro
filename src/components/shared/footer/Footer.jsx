@@ -32,7 +32,13 @@ import FadeInScroll from "@/components/ui/FadeInScroll";
 import { cn } from "@/lib/utils";
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
+  const [currentYear, setCurrentYear] = React.useState(new Date().getFullYear());
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+    setMounted(true);
+  }, []);
 
   return (
     <footer className="bg-background relative overflow-hidden border-t border-border/50 pt-20 pb-10">
@@ -111,22 +117,27 @@ const Footer = () => {
                 your inbox.
               </p>
 
-              <form className="space-y-3 max-w-xs mx-auto md:mx-0">
-                <InputGroup
-                  type="email"
-                  placeholder="you@example.com"
-                  icon={<Mail className="w-4 h-4" />}
-                  iconPlacement="right"
-                  containerClassName="mb-3"
-                />
-                <Button
-                  size="sm"
-                  className="w-full font-bold h-11 text-sm"
-                  icon={<Send className="w-4 h-4" />}
-                >
-                  Subscribe
-                </Button>
-              </form>
+              {/* Newsletter Form rendered only after client mount to prevent extension-driven hydration errors */}
+              {mounted ? (
+                <form className="space-y-3 max-w-xs mx-auto md:mx-0">
+                  <InputGroup
+                    type="email"
+                    placeholder="you@example.com"
+                    icon={<Mail className="w-4 h-4" />}
+                    iconPlacement="right"
+                    containerClassName="mb-3"
+                  />
+                  <Button
+                    size="sm"
+                    className="w-full font-bold h-11 text-sm"
+                    icon={<Send className="w-4 h-4" />}
+                  >
+                    Subscribe
+                  </Button>
+                </form>
+              ) : (
+                <div className="h-28 animate-pulse bg-zinc-100 dark:bg-zinc-800/50 rounded-xl" />
+              )}
             </div>
           </FadeInScroll>
         </div>
@@ -134,7 +145,10 @@ const Footer = () => {
         {/* ===== Bottom Bar ===== */}
         <FadeInScroll delay={400}>
           <div className="mt-16 pt-6 border-t border-border/40 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground text-center md:text-left">
-            <p>© {currentYear} FitFlow Pro. Built for a healthier lifestyle.</p>
+            {/* Added suppressHydrationWarning to the currentYear display as it can vary based on locale/timezone during SSR vs Client hydration */}
+            <p suppressHydrationWarning>
+              © {currentYear} FitFlow Pro. Built for a healthier lifestyle.
+            </p>
 
             <div className="flex items-center gap-6 justify-center">
               <Link
