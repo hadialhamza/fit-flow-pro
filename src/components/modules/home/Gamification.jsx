@@ -1,168 +1,173 @@
 import React from "react";
-import { Card, CardContent } from "@/components/ui/Card";
-import { Award, Trophy, Star, CheckCircle, Flame, Zap } from "lucide-react";
+import { Medal, Flame, Timer, Flag, Trophy, Leaf, Lock } from "lucide-react";
 import Container from "@/components/ui/Container";
 import SectionTitle from "@/components/ui/SectionTitle";
-import FadeInScroll from "@/components/ui/FadeInScroll";
+import ScrollAnimation from "@/components/ui/ScrollAnimation";
 import { cn } from "@/lib/utils";
 
 export default function Gamification() {
-  const cards = [
+  const badges = [
     {
-      id: "badges",
-      icon: Award,
-      title: "Achievement Badges",
-      desc: "Unlock special badges for milestones and consistent performance",
-      gradient: "from-blue-500 to-cyan-500",
-      shadow: "shadow-blue-500/20",
-    },
-    {
-      id: "streak",
+      id: 1,
       icon: Flame,
-      title: "Streak Counter",
-      desc: "Build momentum with daily workout streaks",
-      gradient: "from-orange-500 to-amber-500",
-      shadow: "shadow-orange-500/20",
+      label: "7 Day Streak",
+      desc: "Workout 7 days in a row",
+      active: true,
     },
     {
-      id: "level",
-      icon: Zap,
-      title: "Level Progress",
-      desc: "Advance through levels as you complete workouts",
-      gradient: "from-purple-500 to-pink-500",
-      shadow: "shadow-purple-500/20",
+      id: 2,
+      icon: Timer,
+      label: "Speed Demon",
+      desc: "Finish under 20 mins",
+      active: true,
+    },
+    {
+      id: 3,
+      icon: Flag,
+      label: "Peak Performer",
+      desc: "Hit all weekly goals",
+      active: true,
+    },
+    {
+      id: 4,
+      icon: Trophy,
+      label: "Monthly Champ",
+      desc: "Top 10% on leaderboard",
+      active: true,
+    },
+    {
+      id: 5,
+      icon: Leaf,
+      label: "Early Bird",
+      desc: "Workout before 6 AM",
+      active: true,
+    },
+    {
+      id: 6,
+      icon: Medal,
+      label: "Ultra Runner",
+      desc: "Run a total of 100km",
+      active: false,
     },
   ];
 
   return (
-    <section className="py-24 bg-background relative overflow-hidden border-y border-border/50">
-      {/* Background Decor */}
-      <div className="absolute inset-0 bg-grid-white/[0.02] bg-size-[3rem_3rem] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-7xl h-full pointer-events-none">
-        <div className="absolute top-[30%] left-[20%] w-96 h-96 bg-primary/5 rounded-full blur-[100px]" />
-        <div className="absolute bottom-[30%] right-[20%] w-96 h-96 bg-accent/5 rounded-full blur-[100px]" />
-      </div>
+    <section
+      className="py-20 relative overflow-hidden bg-fixed bg-center bg-cover bg-no-repeat text-white"
+      id="gamification"
+      style={{
+        backgroundImage:
+          'url("https://res.cloudinary.com/djmfhatti/image/upload/v1773009471/gemification_1_jzrvmm.png")',
+      }}
+    >
+      {/* Dark Overlay for better text readability */}
+      <div className="absolute inset-0 bg-black/10 z-0" />
 
       <Container className="relative z-10">
-        <FadeInScroll delay={0}>
-          <SectionTitle
-            tag="Gamification"
-            title={
-              <>
-                Stay Motivated with{" "}
-                <span className="text-primary">Gamification</span>
-              </>
-            }
-            subtitle="Earn rewards, build streaks, and level up as you progress."
-            align="center"
-            className="mb-16"
-          />
-        </FadeInScroll>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left Column: Text & Weekly Challenge */}
+          <div className="lg:col-span-5 space-y-8">
+            <SectionTitle
+              tag="ACHIEVEMENTS"
+              title="Gamification & Rewards"
+              titleClassName="text-white"
+              subtitleClassName="text-gray-300"
+              subtitle="Stay motivated with our gamified ecosystem. Unlock exclusive digital collectibles as you hit your milestones."
+              align="left"
+            />
 
-        {/* Cards Grid */}
-        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {cards.map((card, index) => (
-            <FadeInScroll
-              key={card.id}
-              delay={150 * (index + 1)}
-              className="h-full"
-            >
-              <Card
-                variant="glass"
-                padding="md"
-                hoverEffect={false}
-                className="group h-full flex flex-col items-center justify-center relative overflow-hidden bg-card/60 border-border/50 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/10"
+            <ScrollAnimation delay={0.2} direction="up">
+              <div className="p-8 rounded-2xl bg-gray/90 backdrop-blur-sm border border-white/10">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center shrink-0 shadow-[0_0_15px_var(--color-primary)]">
+                    <Medal
+                      className="w-6 h-6 text-primary-foreground"
+                      strokeWidth={2}
+                    />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-white text-lg">
+                      Weekly Challenge
+                    </h4>
+                    <p className="text-sm text-gray-300">15km Run in 7 Days</p>
+                  </div>
+                </div>
+
+                <div className="w-full bg-white/10 h-2.5 rounded-full mb-5 overflow-hidden relative border border-white/5">
+                  {/* Progress Bar with glow effect */}
+                  <div className="bg-primary h-full w-[65%] absolute left-0 top-0 rounded-full"></div>
+                </div>
+
+                <div className="flex justify-between text-xs font-bold uppercase tracking-wider">
+                  <span className="text-primary drop-shadow-sm">
+                    9.75 km completed
+                  </span>
+                  <span className="text-gray-400">2 days left</span>
+                </div>
+              </div>
+            </ScrollAnimation>
+          </div>
+
+          {/* Right Column: Badges Grid */}
+          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-5">
+            {badges.map((badge, index) => (
+              <ScrollAnimation
+                key={badge.id}
+                delay={0.1 * index}
+                direction="up"
+                className="h-full w-full"
               >
-                {/* Subtle Hover Gradient Overlay */}
                 <div
                   className={cn(
-                    "absolute inset-0 bg-linear-to-br opacity-[0] group-hover:opacity-[0.05] transition-opacity duration-300 pointer-events-none",
-                    card.gradient,
+                    "flex flex-col items-center justify-center rounded-2xl border transition-all duration-300 relative overflow-hidden group cursor-pointer aspect-square",
+                    badge.active
+                      ? "bg-black/70 backdrop-blur-sm border-primary/30 hover:border-primary/50 shadow-sm"
+                      : "bg-black/70 backdrop-blur-sm border-white/40 opacity-70 grayscale hover:grayscale-0 hover:opacity-100",
                   )}
-                />
+                >
+                  {!badge.active && (
+                    <div className="absolute top-2 right-2 text-white/50 p-1 rounded-full bg-white/10">
+                      <Lock className="w-3 h-3" />
+                    </div>
+                  )}
 
-                {/* Inner highlight */}
-                <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/10 to-transparent opacity-60" />
+                  {/* Visual Glow Effect for unlocked */}
+                  {badge.active && (
+                    <div className="absolute inset-0 bg-primary/10 blur-sm group-hover:bg-primary/20 transition-colors pointer-events-none" />
+                  )}
 
-                <CardContent className="relative z-10 flex flex-col items-center w-full p-2">
-                  {/* Icon Block */}
-                  <div className="relative mb-6">
-                    <div
+                  <div
+                    className={cn(
+                      "w-18 h-18 rounded-full flex items-center justify-center mb-3 relative z-10 transition-transform duration-300 shadow-inner group-hover:scale-110",
+                      badge.active
+                        ? "bg-linear-to-br from-primary/30 to-white/10 text-primary border border-primary/30"
+                        : "bg-white/10 text-white/50 border border-white/10",
+                    )}
+                  >
+                    <badge.icon
                       className={cn(
-                        "absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-40 transition-opacity duration-300 bg-linear-to-br blur-xl pointer-events-none",
-                        card.gradient,
+                        "w-10 h-10",
+                        badge.active ? "drop-shadow-sm" : "",
                       )}
                     />
-                    <div
-                      className={cn(
-                        "relative w-16 h-16 rounded-2xl flex items-center justify-center bg-linear-to-br border border-white/10 text-white shadow-sm transition-transform duration-300 group-hover:scale-110",
-                        card.gradient,
-                        card.shadow,
-                      )}
-                    >
-                      <card.icon
-                        className="w-8 h-8 drop-shadow-md"
-                        strokeWidth={2.5}
-                      />
-                    </div>
                   </div>
 
-                  <h3 className="text-xl md:text-2xl font-heading font-bold mb-3 text-center text-foreground tracking-tight group-hover:text-primary transition-colors">
-                    {card.title}
-                  </h3>
-                  <p className="text-muted-foreground text-center text-sm md:text-base leading-relaxed mb-6">
-                    {card.desc}
+                  <h4
+                    className={cn(
+                      "text-lg font-bold text-center mb-1 relative z-10",
+                      badge.active ? "text-white" : "text-gray-400",
+                    )}
+                  >
+                    {badge.label}
+                  </h4>
+
+                  <p className="text-xs text-center text-gray-400 font-medium leading-tight relative z-10">
+                    {badge.desc}
                   </p>
-
-                  {/* Specifically customized bottom section per card */}
-                  <div className="w-full mt-auto">
-                    {card.id === "badges" && (
-                      <div className="grid grid-cols-3 gap-3 w-full">
-                        <div className="bg-background/80 rounded-xl p-3 border border-yellow-500/20 shadow-sm flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-6">
-                          <Trophy className="w-6 h-6 text-yellow-500 drop-shadow-sm" />
-                        </div>
-                        <div className="bg-background/80 rounded-xl p-3 border border-blue-500/20 shadow-sm flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-2 group-hover:-rotate-3">
-                          <Star className="w-6 h-6 text-blue-500 drop-shadow-sm" />
-                        </div>
-                        <div className="bg-background/80 rounded-xl p-3 border border-emerald-500/20 shadow-sm flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-3">
-                          <CheckCircle className="w-6 h-6 text-emerald-500 drop-shadow-sm" />
-                        </div>
-                      </div>
-                    )}
-
-                    {card.id === "streak" && (
-                      <div className="bg-background/80 rounded-2xl p-4 border border-border/50 shadow-sm text-center transition-transform duration-300 group-hover:scale-[1.03]">
-                        <p className="text-6xl font-black bg-linear-to-br from-orange-400 to-amber-600 bg-clip-text text-transparent mb-1 drop-shadow-sm">
-                          21
-                        </p>
-                        <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                          consecutive days
-                        </p>
-                      </div>
-                    )}
-
-                    {card.id === "level" && (
-                      <div className="bg-background/80 rounded-2xl p-5 border border-border/50 shadow-sm transition-transform duration-300 group-hover:scale-[1.03]">
-                        <div className="flex justify-between items-center text-sm font-bold mb-3">
-                          <span className="text-foreground">Level 8</span>
-                          <span className="text-purple-500">
-                            2,400 / 3,000 XP
-                          </span>
-                        </div>
-                        <div className="w-full bg-secondary/80 rounded-full h-3 overflow-hidden border border-border/50 shadow-inner">
-                          {/* CSS Width Animation on hover / static loaded state */}
-                          <div className="bg-linear-to-r from-purple-500 to-pink-500 h-full rounded-full w-[80%] transition-all duration-1000 ease-out group-hover:w-[85%] relative">
-                            {/* Inner glow */}
-                            <div className="absolute inset-0 bg-white/20 w-full h-full rounded-full blur-[2px]" />
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
-            </FadeInScroll>
-          ))}
+                </div>
+              </ScrollAnimation>
+            ))}
+          </div>
         </div>
       </Container>
     </section>

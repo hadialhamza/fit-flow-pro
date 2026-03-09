@@ -26,11 +26,11 @@ export default function Home() {
       {/* 3. Features Section */}
       <FeaturesSection />
 
-      {/* 4. How It Works Section */}
-      <HowItWorks />
-
-      {/* 5. Brand Stats */}
+      {/* 4. Brand Stats */}
       <StatsSection />
+
+      {/* 5. How It Works Section */}
+      <HowItWorks />
 
       {/* 6. Gamification */}
       <Gamification />

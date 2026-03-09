@@ -2,46 +2,48 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-import { ArrowDownNarrowWide } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import React from "react";
-import FadeInScroll from "@/components/ui/FadeInScroll";
+import SectionTitle from "@/components/ui/SectionTitle";
+import ScrollAnimation from "@/components/ui/ScrollAnimation";
 
 export default function CTA() {
   return (
-    <div className="bg-primary/90 flex flex-col items-center justify-center px-8 py-16 md:py-24 text-center relative overflow-hidden">
-      {/* Subtle background glow */}
-      <div className="absolute inset-0 bg-linear-to-b from-black/0 via-black/5 to-black/20 pointer-events-none" />
+    <section
+      className="relative flex flex-col items-center justify-center px-8 py-20 md:py-32 text-center bg-cover bg-center overflow-hidden"
+      style={{
+        backgroundImage:
+          'url("https://res.cloudinary.com/djmfhatti/image/upload/v1773008539/cta-bg_tgs39s.png")',
+      }}
+    >
+      {/* Light dark overlay to help text readability */}
+      <div className="absolute inset-0 bg-black/60 pointer-events-none" />
 
-      <FadeInScroll
-        delay={0}
-        className="relative z-10 w-full flex flex-col items-center"
+      <SectionTitle
+        title="Ready to Take Control of Your Fitness?"
+        subtitle="Join thousands of users who are training smarter, tracking better, and transforming faster with FitFlow Pro."
+        titleClassName="text-white text-4xl md:text-5xl lg:text-6xl tracking-normal"
+        subtitleClassName="mt-5 text-gray-300 md:text-lg font-medium leading-relaxed"
+        align="center"
+        className="relative z-10 mb-8 w-full max-w-full!"
+      />
+
+      <ScrollAnimation
+        direction="up"
+        delay={0.3}
+        className="relative z-10 flex w-full justify-center"
       >
-        <h2 className="text-3xl md:text-5xl font-heading font-bold text-white mb-6 drop-shadow-sm">
-          Ready to Take Control of Your Fitness?
-        </h2>
-      </FadeInScroll>
-
-      <FadeInScroll
-        delay={150}
-        className="relative z-10 w-full flex flex-col items-center"
-      >
-        <p className="md:text-xl text-primary-foreground/90 mb-10 max-w-2xl mx-auto font-medium">
-          Join thousands of users who are training smarter, tracking better, and
-          transforming faster with FitFlow Pro.
-        </p>
-      </FadeInScroll>
-
-      <FadeInScroll delay={300} className="relative z-10">
         <Link href="/register">
           <Button
             size="lg"
-            icon={<ArrowDownNarrowWide className="w-6 h-6 -rotate-90" />}
-            className="bg-accent text-accent-foreground text-lg font-bold hover:bg-accent/90"
+            icon={<ArrowRight className="w-5 h-5 ml-2" />}
+            iconPlacement="right"
+            className="text-lg font-bold px-8 h-14"
           >
             Create Free Account
           </Button>
         </Link>
-      </FadeInScroll>
-    </div>
+      </ScrollAnimation>
+    </section>
   );
 }
