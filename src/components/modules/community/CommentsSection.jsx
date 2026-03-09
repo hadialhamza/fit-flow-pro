@@ -38,10 +38,34 @@ const CommentsSection = ({ story }) => {
     };
 
     const handleDelete = (commentId) => {
-        deleteCommentMutation.mutate(
-            { storyId: story._id, commentId },
-            { onError: () => toast.error("Failed to delete comment") }
-        );
+        toast.custom((t) => (
+            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4 rounded-xl shadow-lg w-80">
+                <h4 className="font-bold text-zinc-900 dark:text-white mb-2">Delete Comment?</h4>
+                <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-4">
+                    Are you sure you want to permanently delete this comment?
+                </p>
+                <div className="flex gap-2 justify-end">
+                    <button
+                        onClick={() => toast.dismiss(t)}
+                        className="px-3 py-1.5 text-xs font-semibold text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
+                    >
+                        Cancel
+                    </button>
+                    <button
+                        onClick={() => {
+                            toast.dismiss(t);
+                            deleteCommentMutation.mutate(
+                                { storyId: story._id, commentId },
+                                { onError: () => toast.error("Failed to delete comment") }
+                            );
+                        }}
+                        className="px-3 py-1.5 text-xs font-semibold bg-red-500 text-white hover:bg-red-600 rounded-lg transition-colors"
+                    >
+                        Delete
+                    </button>
+                </div>
+            </div>
+        ), { duration: Infinity });
     };
 
     return (

@@ -142,12 +142,35 @@ const StoryCard = ({ story, index = 0 }) => {
     };
 
     const handleDelete = () => {
-        if (!confirm("Are you sure you want to delete this story? This cannot be undone.")) return;
-        setMenuOpen(false);
-        deleteMutation.mutate(story._id, {
-            onSuccess: () => toast.success("Story deleted"),
-            onError: (err) => toast.error(err?.response?.data?.message ?? "Delete failed"),
-        });
+        toast.custom((t) => (
+            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4 rounded-xl shadow-lg w-80">
+                <h4 className="font-bold text-zinc-900 dark:text-white mb-2">Delete Story?</h4>
+                <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-4">
+                    This action cannot be undone. Are you sure you want to permanently delete this story?
+                </p>
+                <div className="flex gap-2 justify-end">
+                    <button
+                        onClick={() => toast.dismiss(t)}
+                        className="px-3 py-1.5 text-xs font-semibold text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
+                    >
+                        Cancel
+                    </button>
+                    <button
+                        onClick={() => {
+                            toast.dismiss(t);
+                            setMenuOpen(false);
+                            deleteMutation.mutate(story._id, {
+                                onSuccess: () => toast.success("Story deleted"),
+                                onError: (err) => toast.error(err?.response?.data?.message ?? "Delete failed"),
+                            });
+                        }}
+                        className="px-3 py-1.5 text-xs font-semibold bg-red-500 text-white hover:bg-red-600 rounded-lg transition-colors"
+                    >
+                        Delete
+                    </button>
+                </div>
+            </div>
+        ), { duration: Infinity });
     };
 
     const timeAgo = story.createdAt
