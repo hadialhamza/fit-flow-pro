@@ -4,34 +4,65 @@ import * as communityApi from "@/api/community.api";
 export const useCommunity = () => {
     const queryClient = useQueryClient();
 
-    const useStories = () => {
-        return useQuery({
+    const invalidateStories = () =>
+        queryClient.invalidateQueries({ queryKey: ["community", "stories"] });
+
+    /** Fetch all stories */
+    const useStories = () =>
+        useQuery({
             queryKey: ["community", "stories"],
             queryFn: communityApi.fetchStories,
         });
-    };
 
-    const useCreateStory = () => {
-        return useMutation({
-            mutationFn: (storyData) => communityApi.createStory(storyData),
-            onSuccess: () => {
-                queryClient.invalidateQueries({ queryKey: ["community", "stories"] });
-            },
+    /** Create a new story */
+    const useCreateStory = () =>
+        useMutation({
+            mutationFn: communityApi.createStory,
+            onSuccess: invalidateStories,
         });
-    };
 
-    const useReactToStory = () => {
-        return useMutation({
+    /** Update a story (owner only) */
+    const useUpdateStory = () =>
+        useMutation({
+            mutationFn: communityApi.updateStory,
+            onSuccess: invalidateStories,
+        });
+
+    /** Delete a story (owner only) */
+    const useDeleteStory = () =>
+        useMutation({
+            mutationFn: communityApi.deleteStory,
+            onSuccess: invalidateStories,
+        });
+
+    /** Toggle reaction */
+    const useReactToStory = () =>
+        useMutation({
             mutationFn: ({ storyId, type }) => communityApi.reactToStory(storyId, type),
-            onSuccess: () => {
-                queryClient.invalidateQueries({ queryKey: ["community", "stories"] });
-            },
+            onSuccess: invalidateStories,
         });
-    };
+
+    /** Add a comment */
+    const useAddComment = () =>
+        useMutation({
+            mutationFn: communityApi.addComment,
+            onSuccess: invalidateStories,
+        });
+
+    /** Delete a comment */
+    const useDeleteComment = () =>
+        useMutation({
+            mutationFn: communityApi.deleteComment,
+            onSuccess: invalidateStories,
+        });
 
     return {
         useStories,
         useCreateStory,
+        useUpdateStory,
+        useDeleteStory,
         useReactToStory,
+        useAddComment,
+        useDeleteComment,
     };
 };
