@@ -16,16 +16,26 @@ export const getWorkoutTrends = async () => {
 };
 
 export const exportReport = async (type) => {
-    const response = await axiosInstance.get(`/analytics/export/${type}`, {
-        responseType: "blob",
-    });
+    try {
+        const response = await axiosInstance.get(`/analytics/export/${type}`, {
+            responseType: "blob",
+        });
 
-    // Create a link to download the file
-    const url = window.URL.createObjectURL(new Blob([response.data]));
-    const link = document.createElement("a");
-    link.href = url;
-    link.setAttribute("download", `${type}_report_${new Date().toISOString().split('T')[0]}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+        // Use a more robust way to trigger download
+        const blob = new Blob([response.data], { type: "text/csv" });
+        const url = window.URL.createObjectURL(blob);
+        const link = document.body.appendChild(document.createElement("a"));
+        link.href = url;
+        link.download = `${type}_report_${new Date().toISOString().split('T')[0]}.csv`;
+        link.click();
+
+        // Clean up
+        setTimeout(() => {
+            window.URL.revokeObjectURL(url);
+            link.remove();
+        }, 100);
+    } catch (error) {
+        console.error("Failed to export report:", error);
+        throw error;
+    }
 };
