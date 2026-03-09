@@ -467,7 +467,7 @@ const ChallengesManagementPage = () => {
           </div>
           <div className="flex gap-3 pt-2">
             <Button variant="outline" type="button" onClick={() => setIsModalOpen(false)} className="flex-1">Cancel</Button>
-            <Button type="submit" className="flex-1" loading={createMutation.isPending || updateMutation.isPending}>
+            <Button type="submit" className="flex-1" isLoading={createMutation.isPending || updateMutation.isPending}>
               {editingChallenge ? "Update Event" : "Launch Challenge"}
             </Button>
           </div>
@@ -484,7 +484,7 @@ const ChallengesManagementPage = () => {
       >
         <div className="p-6 flex gap-3">
           <Button variant="outline" onClick={() => setIsDeleteModalOpen(false)} className="flex-1">Keep it</Button>
-          <Button variant="danger" onClick={confirmDelete} className="flex-1" loading={deleteMutation.isPending}>Delete</Button>
+          <Button variant="danger" onClick={confirmDelete} className="flex-1" isLoading={deleteMutation.isPending}>Delete</Button>
         </div>
       </Modal>
 
@@ -544,7 +544,7 @@ const ChallengesManagementPage = () => {
           </div>
           <div className="flex gap-3 pt-2">
             <Button variant="outline" type="button" onClick={() => setIsBadgeModalOpen(false)} className="flex-1">Cancel</Button>
-            <Button type="submit" className="flex-1" loading={createBadgeMutation.isPending || updateBadgeMutation.isPending}>
+            <Button type="submit" className="flex-1" isLoading={createBadgeMutation.isPending || updateBadgeMutation.isPending}>
               {editingBadge ? "Update Badge" : "Forge Badge"}
             </Button>
           </div>
@@ -561,7 +561,7 @@ const ChallengesManagementPage = () => {
       >
         <div className="p-6 flex gap-3">
           <Button variant="outline" onClick={() => setIsBadgeDeleteModalOpen(false)} className="flex-1">Keep it</Button>
-          <Button variant="danger" onClick={confirmBadgeDelete} className="flex-1" loading={deleteBadgeMutation.isPending}>Delete</Button>
+          <Button variant="danger" onClick={confirmBadgeDelete} className="flex-1" isLoading={deleteBadgeMutation.isPending}>Delete</Button>
         </div>
       </Modal>
     </div>
