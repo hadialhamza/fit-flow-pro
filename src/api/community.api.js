@@ -43,3 +43,20 @@ export const deleteComment = async ({ storyId, commentId }) => {
     );
     return data.data;
 };
+
+/** Add a reply to a comment */
+export const addReply = async ({ storyId, commentId, text }) => {
+    const { data } = await axiosInstance.post(
+        `/community/stories/${storyId}/comments/${commentId}/replies`,
+        { text }
+    );
+    return data.data;
+};
+
+/** Delete a reply */
+export const deleteReply = async ({ storyId, commentId, replyId }) => {
+    const { data } = await axiosInstance.delete(
+        `/community/stories/${storyId}/comments/${commentId}/replies/${replyId}`
+    );
+    return data.data;
+};

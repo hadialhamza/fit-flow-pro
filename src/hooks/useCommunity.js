@@ -56,6 +56,20 @@ export const useCommunity = () => {
             onSuccess: invalidateStories,
         });
 
+    /** Add a reply to a comment */
+    const useAddReply = () =>
+        useMutation({
+            mutationFn: communityApi.addReply,
+            onSuccess: invalidateStories,
+        });
+
+    /** Delete a reply */
+    const useDeleteReply = () =>
+        useMutation({
+            mutationFn: communityApi.deleteReply,
+            onSuccess: invalidateStories,
+        });
+
     return {
         useStories,
         useCreateStory,
@@ -64,5 +78,7 @@ export const useCommunity = () => {
         useReactToStory,
         useAddComment,
         useDeleteComment,
+        useAddReply,
+        useDeleteReply,
     };
 };
