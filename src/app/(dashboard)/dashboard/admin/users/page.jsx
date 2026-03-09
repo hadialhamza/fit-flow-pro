@@ -24,6 +24,7 @@ import {
 import Loader from "@/components/ui/Loader";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
+import { customToast } from "@/components/ui/customToast";
 
 export default function AdminUserManagementPage() {
     const [page, setPage] = useState(1);
@@ -43,13 +44,35 @@ export default function AdminUserManagementPage() {
 
     const handleRoleChange = (userId, currentRole) => {
         const nextRole = currentRole === 'admin' ? 'user' : 'admin';
-        if (confirm(`Are you sure you want to change this user's role to ${nextRole}?`)) {
-            updateRole({ userId, role: nextRole });
-        }
+        customToast.confirm(
+            "Security Update",
+            `Promote this user to ${nextRole.toUpperCase()} level?`,
+            () => updateRole({ userId, role: nextRole })
+        );
+    };
+
+    const handleSuspend = (userId, currentRole) => {
+        const nextRole = currentRole === 'suspended' ? 'user' : 'suspended';
+        const action = currentRole === 'suspended' ? 'Unsuspend' : 'Suspend';
+        customToast.confirm(
+            "Account Protocol",
+            `${action} this user's system access?`,
+            () => updateRole({ userId, role: nextRole })
+        );
+    };
+
+    const handleBan = (userId, currentRole) => {
+        const nextRole = currentRole === 'banned' ? 'user' : 'banned';
+        const action = currentRole === 'banned' ? 'Unban' : 'Ban';
+        customToast.confirm(
+            "Critical Enforcement",
+            `${action} this user from the entire ecosystem?`,
+            () => updateRole({ userId, role: nextRole })
+        );
     };
 
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-12">
+        <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-8">
             <section className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                 <div>
                     <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest mb-1">
@@ -78,12 +101,12 @@ export default function AdminUserManagementPage() {
                     <table className="w-full text-left border-collapse">
                         <thead>
                             <tr className="border-b border-border/50 bg-muted/20">
-                                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">User Entity</th>
-                                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">System Role</th>
-                                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Verification</th>
-                                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Goal</th>
-                                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Registered</th>
-                                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground text-right">System Controls</th>
+                                <th className="px-6 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">User Entity</th>
+                                <th className="px-6 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">System Role</th>
+                                <th className="px-6 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Verification</th>
+                                <th className="px-6 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Goal</th>
+                                <th className="px-6 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Registered</th>
+                                <th className="px-6 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground text-right">System Controls</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -97,7 +120,7 @@ export default function AdminUserManagementPage() {
                                         transition={{ delay: index * 0.05 }}
                                         className="border-b border-border/10 hover:bg-primary/5 transition-colors group"
                                     >
-                                        <td className="px-6 py-5">
+                                        <td className="px-6 py-1.5">
                                             <div className="flex items-center gap-4">
                                                 <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/10 flex items-center justify-center overflow-hidden shrink-0 group-hover:scale-105 transition-transform duration-500 shadow-lg shadow-primary/5">
                                                     {user.profilePicture ? (
@@ -114,18 +137,19 @@ export default function AdminUserManagementPage() {
                                                 </div>
                                             </div>
                                         </td>
-                                        <td className="px-6 py-5">
+                                        <td className="px-6 py-1.5">
                                             <div className={cn(
-                                                "inline-flex items-center gap-2 px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest",
-                                                user.role === 'admin'
-                                                    ? "bg-primary/10 text-primary border border-primary/20 shadow-lg shadow-primary/5"
-                                                    : "bg-muted text-muted-foreground border border-border/50"
+                                                "inline-flex items-center gap-2 px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all duration-300",
+                                                user.role === 'admin' && "bg-primary/10 text-primary border border-primary/20 shadow-lg shadow-primary/5",
+                                                user.role === 'suspended' && "bg-orange-500/10 text-orange-500 border border-orange-500/20 shadow-lg shadow-orange-500/5",
+                                                user.role === 'banned' && "bg-red-500/10 text-red-500 border border-red-500/20 shadow-lg shadow-red-500/5",
+                                                !['admin', 'suspended', 'banned'].includes(user.role) && "bg-muted text-muted-foreground border border-border/50"
                                             )}>
-                                                {user.role === 'admin' ? <ShieldCheck className="h-3 w-3" /> : <Shield className="h-3 w-3" />}
+                                                {user.role === 'admin' ? <ShieldCheck className="h-3 w-3" /> : user.role === 'suspended' ? <UserX className="h-3 w-3" /> : user.role === 'banned' ? <Ban className="h-3 w-3" /> : <Shield className="h-3 w-3" />}
                                                 {user.role}
                                             </div>
                                         </td>
-                                        <td className="px-6 py-5">
+                                        <td className="px-6 py-1.5">
                                             {user.isVerified ? (
                                                 <div className="flex items-center gap-2 text-green-500 text-[9px] font-bold">
                                                     <CheckCircle2 className="h-3.5 w-3.5" /> VERIFIED
@@ -136,7 +160,7 @@ export default function AdminUserManagementPage() {
                                                 </div>
                                             )}
                                         </td>
-                                        <td className="px-6 py-5">
+                                        <td className="px-6 py-1.5">
                                             <div className="flex items-center gap-2">
                                                 <Target className="h-3.5 w-3.5 text-primary/60" />
                                                 <span className="text-[10px] font-black uppercase tracking-wider text-foreground">
@@ -144,13 +168,13 @@ export default function AdminUserManagementPage() {
                                                 </span>
                                             </div>
                                         </td>
-                                        <td className="px-6 py-5">
+                                        <td className="px-6 py-1.5">
                                             <div className="flex items-center gap-2 text-muted-foreground text-[9px] font-bold uppercase whitespace-nowrap">
                                                 <Calendar className="h-3 w-3" />
                                                 {new Date(user.createdAt).toLocaleDateString()}
                                             </div>
                                         </td>
-                                        <td className="px-6 py-5">
+                                        <td className="px-6 py-1.5">
                                             <div className="flex items-center justify-end gap-2">
                                                 <button
                                                     className="p-2 rounded-lg bg-card hover:bg-blue-500/10 hover:text-blue-500 border border-border/50 transition-all"
@@ -159,14 +183,24 @@ export default function AdminUserManagementPage() {
                                                     <Bell className="h-3.5 w-3.5" />
                                                 </button>
                                                 <button
-                                                    className="p-2 rounded-lg bg-card hover:bg-orange-500/10 hover:text-orange-500 border border-border/50 transition-all"
-                                                    title="Suspend Account"
+                                                    onClick={() => handleSuspend(user._id, user.role)}
+                                                    disabled={isUpdating}
+                                                    className={cn(
+                                                        "p-2 rounded-lg transition-all border border-border/50",
+                                                        user.role === 'suspended' ? "bg-orange-500/20 text-orange-500 border-orange-500/50" : "bg-card hover:bg-orange-500/10 hover:text-orange-500"
+                                                    )}
+                                                    title={user.role === 'suspended' ? "Unsuspend Account" : "Suspend Account"}
                                                 >
                                                     <UserX className="h-3.5 w-3.5" />
                                                 </button>
                                                 <button
-                                                    className="p-2 rounded-lg bg-card hover:bg-red-500/10 hover:text-red-500 border border-border/50 transition-all shadow-sm"
-                                                    title="Ban User"
+                                                    onClick={() => handleBan(user._id, user.role)}
+                                                    disabled={isUpdating}
+                                                    className={cn(
+                                                        "p-2 rounded-lg transition-all border border-border/50",
+                                                        user.role === 'banned' ? "bg-red-500/20 text-red-500 border-red-500/50" : "bg-card hover:bg-red-500/10 hover:text-red-500"
+                                                    )}
+                                                    title={user.role === 'banned' ? "Unban User" : "Ban User"}
                                                 >
                                                     <Ban className="h-3.5 w-3.5" />
                                                 </button>
@@ -190,7 +224,7 @@ export default function AdminUserManagementPage() {
                     </table>
                 </div>
 
-                <div className="px-6 py-6 border-t border-border/50 flex flex-col sm:flex-row items-center justify-between gap-4 bg-muted/5">
+                <div className="px-6 py-4 border-t border-border/50 flex flex-col sm:flex-row items-center justify-between gap-4 bg-muted/5">
                     <div className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground">
                         Page {page} of {totalPages} — {totalUsers} total
                     </div>

@@ -40,7 +40,7 @@ const TrainerManagementPage = () => {
     );
 
     return (
-        <div className="space-y-8 animate-in fade-in duration-700 slide-in-from-bottom-4 pb-12">
+        <div className="space-y-6 animate-in fade-in duration-700 slide-in-from-bottom-4 pb-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest">
@@ -113,12 +113,12 @@ const TrainerManagementPage = () => {
                     <table className="w-full text-left border-collapse">
                         <thead>
                             <tr className="border-b border-border/50 bg-secondary/20">
-                                <th className="p-4 text-xs font-black uppercase tracking-widest text-muted-foreground">Trainer</th>
-                                <th className="p-4 text-xs font-black uppercase tracking-widest text-muted-foreground">Specialty</th>
-                                <th className="p-4 text-xs font-black uppercase tracking-widest text-muted-foreground">Status</th>
-                                <th className="p-4 text-xs font-black uppercase tracking-widest text-muted-foreground">Clients</th>
-                                <th className="p-4 text-xs font-black uppercase tracking-widest text-muted-foreground">Internal Rating</th>
-                                <th className="p-4 text-xs font-black uppercase tracking-widest text-muted-foreground text-right">Actions</th>
+                                <th className="py-2 px-4 text-xs font-black uppercase tracking-widest text-muted-foreground">Trainer</th>
+                                <th className="py-2 px-4 text-xs font-black uppercase tracking-widest text-muted-foreground">Specialty</th>
+                                <th className="py-2 px-4 text-xs font-black uppercase tracking-widest text-muted-foreground">Status</th>
+                                <th className="py-2 px-4 text-xs font-black uppercase tracking-widest text-muted-foreground">Clients</th>
+                                <th className="py-2 px-4 text-xs font-black uppercase tracking-widest text-muted-foreground">Internal Rating</th>
+                                <th className="py-2 px-4 text-xs font-black uppercase tracking-widest text-muted-foreground text-right">Actions</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-border/50">
@@ -131,7 +131,7 @@ const TrainerManagementPage = () => {
                                         exit={{ opacity: 0 }}
                                         className="hover:bg-primary/5 transition-colors group"
                                     >
-                                        <td className="p-4">
+                                        <td className="py-2 px-4">
                                             <div className="flex items-center gap-3">
                                                 <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-black">
                                                     {trainer.name.charAt(0)}
@@ -142,10 +142,10 @@ const TrainerManagementPage = () => {
                                                 </div>
                                             </div>
                                         </td>
-                                        <td className="p-4">
+                                        <td className="py-2 px-4">
                                             <span className="text-xs font-bold text-muted-foreground bg-secondary/50 px-2.5 py-1 rounded-full">{trainer.specialty}</span>
                                         </td>
-                                        <td className="p-4">
+                                        <td className="py-2 px-4">
                                             <div className={cn(
                                                 "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border",
                                                 trainer.status === "active" ? "bg-green-500/10 text-green-500 border-green-500/20" :
@@ -159,16 +159,16 @@ const TrainerManagementPage = () => {
                                                 {trainer.status}
                                             </div>
                                         </td>
-                                        <td className="p-4">
+                                        <td className="py-2 px-4">
                                             <div className="flex items-center gap-1">
                                                 <Users className="w-3.5 h-3.5 text-muted-foreground" />
                                                 <span className="text-sm font-bold">{trainer.activeClients}</span>
                                             </div>
                                         </td>
-                                        <td className="p-4 font-mono text-xs font-bold text-primary">
+                                        <td className="py-2 px-4 font-mono text-xs font-bold text-primary">
                                             {trainer.internalRate}
                                         </td>
-                                        <td className="p-4 text-right">
+                                        <td className="py-2 px-4 text-right">
                                             <div className="flex items-center justify-end gap-2">
                                                 <button className="p-2 hover:bg-primary hover:text-white rounded-lg transition-all text-muted-foreground" title="View Profile">
                                                     <ExternalLink className="w-4 h-4" />
