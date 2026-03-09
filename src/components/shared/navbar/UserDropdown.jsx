@@ -79,8 +79,16 @@ const UserDropdown = () => {
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-2 pr-3 pl-1 py-1 bg-secondary/50 dark:bg-white/5 hover:bg-secondary/80 dark:hover:bg-white/10 border border-border/80 dark:border-white/10 rounded-full transition-all duration-300"
       >
-        <div className="w-7 h-7 bg-primary text-primary-foreground flex items-center justify-center rounded-full font-bold text-xs shadow-md">
-          {user.name?.charAt(0).toUpperCase() || "U"}
+        <div className="w-7 h-7 bg-primary text-primary-foreground flex items-center justify-center rounded-full font-bold text-xs shadow-md overflow-hidden">
+          {user.profilePicture ? (
+            <img
+              src={user.profilePicture}
+              alt={user.name}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            user.name?.charAt(0).toUpperCase() || "U"
+          )}
         </div>
         <span className="text-sm font-medium pr-1 text-foreground dark:text-white hidden sm:block">
           {user.name?.split(" ")[0] || "User"}
@@ -103,15 +111,28 @@ const UserDropdown = () => {
             className="absolute right-0 mt-3 w-56 rounded-2xl bg-background border border-border/60 shadow-sm overflow-hidden"
           >
             {/* User Info Header */}
-            <div className="px-4 py-3 bg-secondary/80 border-b border-border/50">
-              <p className="text-sm font-semibold truncate text-foreground">
-                {user.name}
-              </p>
-              <p className="text-xs text-muted-foreground truncate">
-                {user.email}
-              </p>
-              <div className="mt-2 inline-block px-2 py-0.5 bg-primary/10 border border-primary/20 rounded-full">
-                <p className="text-[10px] uppercase font-bold text-primary tracking-wider">
+            <div className="px-4 py-4 bg-secondary/80 border-b border-border/50 flex flex-col items-center text-center gap-2">
+              <div className="w-12 h-12 bg-primary text-primary-foreground flex items-center justify-center rounded-full font-bold text-lg shadow-lg overflow-hidden mb-1">
+                {user.profilePicture ? (
+                  <img
+                    src={user.profilePicture}
+                    alt={user.name}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  user.name?.charAt(0).toUpperCase() || "U"
+                )}
+              </div>
+              <div className="flex flex-col items-center w-full">
+                <p className="text-sm font-black truncate text-foreground w-full">
+                  {user.name}
+                </p>
+                <p className="text-[11px] text-muted-foreground truncate w-full">
+                  {user.email}
+                </p>
+              </div>
+              <div className="mt-1 inline-block px-3 py-1 bg-primary/10 border border-primary/20 rounded-full">
+                <p className="text-[10px] uppercase font-bold text-primary tracking-widest">
                   {user.role || "User"}
                 </p>
               </div>
