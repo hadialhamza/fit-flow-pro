@@ -20,10 +20,28 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useExercise } from "@/hooks/useExercise";
+import Modal from "@/components/ui/Modal";
 
 const ExerciseLibraryPage = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("all");
+
+  // Modal State
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [editingExercise, setEditingExercise] = useState(null);
+  const [deletingExerciseId, setDeletingExerciseId] = useState(null);
+
+  // Form State
+  const [formData, setFormData] = useState({
+    title: "",
+    category: "Strength",
+    level: "Beginner",
+    equipment: "",
+    thumbnail: "",
+    videoUrl: "",
+    instructions: "",
+  });
 
   const categories = [
     "all",
@@ -34,13 +52,73 @@ const ExerciseLibraryPage = () => {
     "Yoga",
   ];
 
-  const { useGetAllExercises } = useExercise();
+  const { useGetAllExercises, useCreateExercise, useUpdateExercise, useDeleteExercise } = useExercise();
+
   const { data: exercisesData, isLoading } = useGetAllExercises({
     category: activeCategory,
     search: searchQuery,
   });
 
+  const createMutation = useCreateExercise();
+  const updateMutation = useUpdateExercise();
+  const deleteMutation = useDeleteExercise();
+
   const exercises = exercisesData || [];
+
+  const handleOpenModal = (exercise = null) => {
+    if (exercise) {
+      setEditingExercise(exercise);
+      setFormData({
+        title: exercise.title || "",
+        category: exercise.category || "Strength",
+        level: exercise.level || "Beginner",
+        equipment: exercise.equipment || "",
+        thumbnail: exercise.thumbnail || "",
+        videoUrl: exercise.videoUrl || "",
+        instructions: exercise.instructions || "",
+      });
+    } else {
+      setEditingExercise(null);
+      setFormData({
+        title: "",
+        category: "Strength",
+        level: "Beginner",
+        equipment: "",
+        thumbnail: "",
+        videoUrl: "",
+        instructions: "",
+      });
+    }
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setEditingExercise(null);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (editingExercise) {
+      await updateMutation.mutateAsync({ id: editingExercise._id || editingExercise.id, ...formData });
+    } else {
+      await createMutation.mutateAsync(formData);
+    }
+    handleCloseModal();
+  };
+
+  const handleDeleteClick = (id) => {
+    setDeletingExerciseId(id);
+    setIsDeleteModalOpen(true);
+  };
+
+  const confirmDelete = async () => {
+    if (deletingExerciseId) {
+      await deleteMutation.mutateAsync(deletingExerciseId);
+      setIsDeleteModalOpen(false);
+      setDeletingExerciseId(null);
+    }
+  };
 
   return (
     <div className="space-y-8 animate-in fade-in duration-700 slide-in-from-bottom-4 pb-12">
@@ -57,7 +135,7 @@ const ExerciseLibraryPage = () => {
           <Button variant="outline" icon={<Tag className="w-4 h-4" />}>
             Manage Categories
           </Button>
-          <Button icon={<Plus className="w-4 h-4" />}>Add Exercise</Button>
+          <Button onClick={() => handleOpenModal()} icon={<Plus className="w-4 h-4" />}>Add Exercise</Button>
         </div>
       </div>
 
@@ -96,18 +174,19 @@ const ExerciseLibraryPage = () => {
           <Loader fullScreen={false} />
         </div>
       ) : exercises.length === 0 ? (
-        <div className="flex flex-col items-center justify-center space-y-4 py-24 px-4 rounded-xl border-2 border-dashed border-border/50 bg-secondary/5">
+        <div className="flex flex-col items-center justify-center space-y-4 py-24 px-4 rounded-xl border-2 border-dashed border-border/50 bg-secondary/5" onClick={() => handleOpenModal()}>
           <Filter className="h-12 w-12 text-muted-foreground/30" />
           <h3 className="text-xl font-bold font-heading text-foreground">
             No Exercises Found
           </h3>
           <p className="text-sm text-muted-foreground text-center max-w-sm">
             Adjust your filters or search query to find the movements you are
-            looking for.
+            looking for. Click here to add your first exercise.
           </p>
           <Button
             variant="outline"
-            onClick={() => {
+            onClick={(e) => {
+              e.stopPropagation();
               setSearchQuery("");
               setActiveCategory("all");
             }}
@@ -182,10 +261,16 @@ const ExerciseLibraryPage = () => {
                     </div>
 
                     <div className="flex items-center gap-2 pt-4 border-t border-border/50">
-                      <button className="flex-1 px-3 py-2 rounded-lg bg-secondary/50 text-xs font-bold hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+                      <button
+                        onClick={() => handleOpenModal(exercise)}
+                        className="flex-1 px-3 py-2 rounded-lg bg-secondary/50 text-xs font-bold hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2"
+                      >
                         <Edit2 className="h-3.5 w-3.5" /> Edit
                       </button>
-                      <button className="px-3 py-2 rounded-lg bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-all">
+                      <button
+                        onClick={() => handleDeleteClick(exercise._id || exercise.id)}
+                        className="px-3 py-2 rounded-lg bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-all"
+                      >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </div>
@@ -197,6 +282,7 @@ const ExerciseLibraryPage = () => {
 
           {/* Add New Placeholder Card */}
           <motion.div
+            onClick={() => handleOpenModal()}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="border-2 border-dashed border-border/50 rounded-2xl flex flex-col items-center justify-center p-8 hover:border-primary/50 cursor-pointer transition-all group gap-4 bg-primary/5"
@@ -215,6 +301,97 @@ const ExerciseLibraryPage = () => {
           </motion.div>
         </div>
       )}
+
+      {/* Add/Edit Modal */}
+      <Modal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        title={editingExercise ? "Edit Exercise" : "Add New Exercise"}
+        description={editingExercise ? "Update the details of this movement." : "Create a new movement for the library."}
+      >
+        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+          <InputGroup
+            label="Exercise Title"
+            value={formData.title}
+            onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+            placeholder="e.g. Barbell Deadlift"
+            required
+          />
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-1.5">
+              <label className="text-sm font-medium">Category</label>
+              <select
+                value={formData.category}
+                onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                className="w-full h-11 px-3 rounded-xl border border-input bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"
+              >
+                {categories.filter(c => c !== "all").map(c => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
+            </div>
+            <div className="space-y-1.5">
+              <label className="text-sm font-medium">Difficulty Level</label>
+              <select
+                value={formData.level}
+                onChange={(e) => setFormData({ ...formData, level: e.target.value })}
+                className="w-full h-11 px-3 rounded-xl border border-input bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"
+              >
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+          </div>
+          <InputGroup
+            label="Equipment Needed"
+            value={formData.equipment}
+            onChange={(e) => setFormData({ ...formData, equipment: e.target.value })}
+            placeholder="e.g. Dumbbells, Barbell, None"
+          />
+          <InputGroup
+            label="Thumbnail URL"
+            value={formData.thumbnail}
+            onChange={(e) => setFormData({ ...formData, thumbnail: e.target.value })}
+            placeholder="https://images.unsplash.com/..."
+          />
+          <InputGroup
+            label="Video/GIF URL"
+            value={formData.videoUrl}
+            onChange={(e) => setFormData({ ...formData, videoUrl: e.target.value })}
+            placeholder="Exercise demonstration video link"
+          />
+          <div className="space-y-1.5">
+            <label className="text-sm font-medium">Instructions</label>
+            <textarea
+              value={formData.instructions}
+              onChange={(e) => setFormData({ ...formData, instructions: e.target.value })}
+              className="w-full min-h-[100px] p-3 rounded-xl border border-input bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"
+              placeholder="Step-by-step guidance..."
+            />
+          </div>
+          <div className="flex gap-3 pt-4">
+            <Button variant="outline" type="button" onClick={handleCloseModal} className="flex-1">Cancel</Button>
+            <Button type="submit" className="flex-1" loading={createMutation.isPending || updateMutation.isPending}>
+              {editingExercise ? "Update Exercise" : "Create Exercise"}
+            </Button>
+          </div>
+        </form>
+      </Modal>
+
+      {/* Delete Confirmation Modal */}
+      <Modal
+        isOpen={isDeleteModalOpen}
+        onClose={() => setIsDeleteModalOpen(false)}
+        title="Confirm Deletion"
+        description="Are you sure you want to delete this exercise? This action cannot be undone."
+        maxWidth="max-w-sm"
+      >
+        <div className="p-6 flex gap-3">
+          <Button variant="outline" onClick={() => setIsDeleteModalOpen(false)} className="flex-1">Cancel</Button>
+          <Button variant="danger" onClick={confirmDelete} className="flex-1" loading={deleteMutation.isPending}>Delete</Button>
+        </div>
+      </Modal>
     </div>
   );
 };
