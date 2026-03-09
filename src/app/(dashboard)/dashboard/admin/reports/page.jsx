@@ -33,25 +33,58 @@ import {
 } from "recharts";
 import { motion } from "framer-motion";
 
-const ReportsPage = () => {
-  // Mock Analytics Data
-  const growthData = [
-    { name: "Jan", users: 400, trainers: 24, engagement: 2400 },
-    { name: "Feb", users: 600, trainers: 28, engagement: 3100 },
-    { name: "Mar", users: 900, trainers: 35, engagement: 4500 },
-    { name: "Apr", users: 1500, trainers: 48, engagement: 6200 },
-    { name: "May", users: 2100, trainers: 55, engagement: 7800 },
-    { name: "Jun", users: 2800, trainers: 72, engagement: 9400 },
-  ];
+import { useAnalytics } from "@/hooks/useAnalytics";
+import Loader from "@/components/ui/Loader";
 
-  const conversionData = [
-    { name: "Mon", rate: 5.2 },
-    { name: "Tue", rate: 4.8 },
-    { name: "Wed", rate: 6.1 },
-    { name: "Thu", rate: 7.4 },
-    { name: "Fri", rate: 5.9 },
-    { name: "Sat", rate: 8.2 },
-    { name: "Sun", rate: 7.8 },
+const ReportsPage = () => {
+  const { useGetPlatformStats, useGetGrowthData, useGetWorkoutTrends, handleExport } = useAnalytics();
+
+  const { data: platformStats, isLoading: statsLoading } = useGetPlatformStats();
+  const { data: growthData, isLoading: growthLoading } = useGetGrowthData();
+  const { data: workoutTrends, isLoading: trendsLoading } = useGetWorkoutTrends();
+
+  const isLoading = statsLoading || growthLoading || trendsLoading;
+
+  if (isLoading) {
+    return (
+      <div className="h-[70vh] flex flex-col items-center justify-center gap-4">
+        <Loader />
+        <p className="text-muted-foreground font-black uppercase text-xs tracking-widest animate-pulse">
+          Synthesizing Intelligence...
+        </p>
+      </div>
+    );
+  }
+
+  const metrics = [
+    {
+      label: "User Retention",
+      value: platformStats?.retentionRate || "82.4%",
+      trend: "+2.1%",
+      positive: true,
+      icon: Users,
+    },
+    {
+      label: "Platform Value",
+      value: platformStats?.totalRevenue || "$42,850",
+      trend: "+12.5%",
+      positive: true,
+      icon: Zap,
+    },
+    {
+      label: "Session Completion",
+      value: platformStats?.completionRate || "76.2%",
+      trend: "-0.5%",
+      positive: false,
+      icon: BarChart3,
+    },
+    {
+      label: "Conversion Rate",
+      value: platformStats?.conversionRate || "6.8%",
+      trend: "+0.4%",
+      positive: true,
+      icon: MousePointer2,
+    },
   ];
 
   return (
@@ -69,42 +102,15 @@ const ReportsPage = () => {
           <Button variant="outline" icon={<Calendar className="w-4 h-4" />}>
             Quarterly View
           </Button>
-          <Button icon={<Download className="w-4 h-4" />}>Export PDF</Button>
+          <Button icon={<Download className="w-4 h-4" />} onClick={() => handleExport("users")}>
+            Export CSV
+          </Button>
         </div>
       </div>
 
       {/* Core Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {[
-          {
-            label: "User Retention",
-            value: "82.4%",
-            trend: "+2.1%",
-            positive: true,
-            icon: Users,
-          },
-          {
-            label: "Total Revenue",
-            value: "$42,850",
-            trend: "+12.5%",
-            positive: true,
-            icon: Zap,
-          },
-          {
-            label: "Session Completion",
-            value: "76.2%",
-            trend: "-0.5%",
-            positive: false,
-            icon: BarChart3,
-          },
-          {
-            label: "Conversion Rate",
-            value: "6.8%",
-            trend: "+0.4%",
-            positive: true,
-            icon: MousePointer2,
-          },
-        ].map((metric, i) => (
+        {metrics.map((metric, i) => (
           <Card key={i} className="border-border/50 bg-card/60 rounded-2xl p-6">
             <div className="flex justify-between items-start mb-4">
               <div className="p-2.5 rounded-xl bg-primary/10 text-primary">
@@ -133,15 +139,15 @@ const ReportsPage = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Platform Growth */}
         <Card className="p-8 border-border/50 bg-card/50 rounded-2xl shadow-xl shadow-primary/5">
-          <h3 className="text-lg font-black tracking-tight mb-8 flex items-center gap-3">
-            Platform Growth
+          <h3 className="text-base font-black tracking-tight mb-8 flex items-center gap-3 uppercase">
+            Platform Growth (6M)
             <div className="px-2 py-0.5 rounded bg-secondary text-[8px] font-black text-muted-foreground uppercase tracking-wider">
-              Historical
+              Real-time
             </div>
           </h3>
           <div className="h-75 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={growthData}>
+              <AreaChart data={growthData || []}>
                 <defs>
                   <linearGradient id="colorUsers" x1="0" y1="0" x2="0" y2="1">
                     <stop
@@ -187,31 +193,32 @@ const ReportsPage = () => {
                 />
                 <Area
                   type="monotone"
-                  dataKey="trainers"
+                  dataKey="engagement"
                   stroke="#3b82f6"
-                  strokeWidth={3}
+                  strokeWidth={2}
                   fill="transparent"
+                  strokeDasharray="5 5"
                 />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </Card>
 
-        {/* Conversion Trends */}
+        {/* Workout Trends */}
         <Card className="p-8 border-border/50 bg-card/50 rounded-2xl shadow-xl shadow-primary/5">
-          <h3 className="text-lg font-black tracking-tight mb-8">
-            Conversion Pulse (7D)
+          <h3 className="text-base font-black tracking-tight mb-8 uppercase">
+            Most Popular Categories
           </h3>
           <div className="h-75 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={conversionData}>
+              <BarChart data={workoutTrends || []}>
                 <CartesianGrid
                   strokeDasharray="3 3"
                   vertical={false}
                   stroke="rgba(255,255,255,0.03)"
                 />
                 <XAxis
-                  dataKey="name"
+                  dataKey="_id"
                   stroke="#888"
                   fontSize={10}
                   axisLine={false}
@@ -233,12 +240,12 @@ const ReportsPage = () => {
                     fontWeight: "bold",
                   }}
                 />
-                <Bar dataKey="rate" radius={[6, 6, 0, 0]}>
-                  {conversionData.map((entry, index) => (
+                <Bar dataKey="count" radius={[6, 6, 0, 0]}>
+                  {(workoutTrends || []).map((entry, index) => (
                     <Cell
                       key={`cell-${index}`}
                       fill={
-                        entry.rate > 6
+                        index === 0
                           ? "hsl(var(--primary))"
                           : "rgba(120,120,120,0.2)"
                       }
@@ -255,31 +262,25 @@ const ReportsPage = () => {
       <Card className="border-border/50 bg-card/40 rounded-2xl overflow-hidden">
         <CardHeader className="p-6 border-b border-border/50 bg-secondary/10 flex flex-row items-center justify-between">
           <CardTitle className="text-sm font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-            <FileText className="h-4 w-4" /> Available Reports
+            <FileText className="h-4 w-4" /> Available Database Audits
           </CardTitle>
-          <span className="text-[10px] text-muted-foreground italic font-medium">
-            Auto-generated monthly
+          <span className="text-[10px] text-muted-foreground italic font-medium uppercase">
+            Export directly to CSV
           </span>
         </CardHeader>
         <div className="divide-y divide-border/50">
           {[
             {
-              title: "Engagement Audit - Feb 2026",
-              size: "2.4 MB",
-              type: "PDF",
-              date: "2026-03-01",
+              title: "Full User Directory",
+              description: "Comprehensive list of all registered users and their roles.",
+              type: "users",
+              icon: Users,
             },
             {
-              title: "Trainer Performance Index Q1",
-              size: "1.8 MB",
-              type: "XLSX",
-              date: "2026-02-15",
-            },
-            {
-              title: "User Migration & Retention Analysis",
-              size: "4.1 MB",
-              type: "PDF",
-              date: "2026-02-01",
+              title: "Workout Activity Log",
+              description: "Detailed history of workout sessions and category distributions.",
+              type: "workouts",
+              icon: Zap,
             },
           ].map((report, i) => (
             <div
@@ -288,30 +289,26 @@ const ReportsPage = () => {
             >
               <div className="flex items-center gap-4">
                 <div className="p-2 rounded-lg bg-secondary group-hover:bg-primary/10 group-hover:text-primary transition-colors">
-                  <FileText className="h-5 w-5" />
+                  <report.icon className="h-5 w-5" />
                 </div>
                 <div>
                   <p className="font-bold text-sm tracking-tight">
                     {report.title}
                   </p>
                   <p className="text-[10px] text-muted-foreground font-medium uppercase mt-1">
-                    {report.date} • {report.size}
+                    {report.description}
                   </p>
                 </div>
               </div>
               <div className="flex gap-2">
-                <button
-                  className="p-2 hover:bg-secondary rounded-lg transition-all text-muted-foreground"
-                  title="Share"
+                <Button
+                  size="sm"
+                  variant="outline"
+                  icon={<Download className="h-4 w-4" />}
+                  onClick={() => handleExport(report.type)}
                 >
-                  <Share2 className="h-4 w-4" />
-                </button>
-                <button
-                  className="p-2 hover:bg-primary hover:text-white rounded-lg transition-all"
-                  title="Download"
-                >
-                  <Download className="h-4 w-4" />
-                </button>
+                  Generate CSV
+                </Button>
               </div>
             </div>
           ))}
