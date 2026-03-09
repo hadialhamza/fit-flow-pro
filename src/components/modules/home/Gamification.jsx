@@ -53,7 +53,7 @@ export default function Gamification() {
 
   return (
     <section
-      className="py-24 relative overflow-hidden bg-fixed bg-center bg-cover bg-no-repeat text-white"
+      className="py-20 relative overflow-hidden bg-fixed bg-center bg-cover bg-no-repeat text-white"
       id="gamification"
       style={{
         backgroundImage:
@@ -61,27 +61,23 @@ export default function Gamification() {
       }}
     >
       {/* Dark Overlay for better text readability */}
-      <div className="absolute inset-0 bg-black/70 z-0" />
+      <div className="absolute inset-0 bg-black/10 z-0" />
 
       <Container className="relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Text & Weekly Challenge */}
           <div className="lg:col-span-5 space-y-8">
             <SectionTitle
-              title={
-                <>
-                  Streaks & <span className="text-primary">Badges</span>
-                </>
-              }
+              tag="ACHIEVEMENTS"
+              title="Gamification & Rewards"
               titleClassName="text-white"
               subtitleClassName="text-gray-300"
               subtitle="Stay motivated with our gamified ecosystem. Unlock exclusive digital collectibles as you hit your milestones."
               align="left"
-              className="mb-0 w-full max-w-full"
             />
 
             <ScrollAnimation delay={0.2} direction="up">
-              <div className="p-8 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3)] hover:border-primary/30 transition-colors duration-300">
+              <div className="p-8 rounded-2xl bg-gray/90 backdrop-blur-sm border border-white/10">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center shrink-0 shadow-[0_0_15px_var(--color-primary)]">
                     <Medal
@@ -99,7 +95,7 @@ export default function Gamification() {
 
                 <div className="w-full bg-white/10 h-2.5 rounded-full mb-5 overflow-hidden relative border border-white/5">
                   {/* Progress Bar with glow effect */}
-                  <div className="bg-primary h-full w-[65%] shadow-[0_0_15px_var(--color-primary)] absolute left-0 top-0 rounded-full"></div>
+                  <div className="bg-primary h-full w-[65%] absolute left-0 top-0 rounded-full"></div>
                 </div>
 
                 <div className="flex justify-between text-xs font-bold uppercase tracking-wider">
@@ -123,10 +119,10 @@ export default function Gamification() {
               >
                 <div
                   className={cn(
-                    "flex flex-col items-center justify-center p-4 rounded-2xl border transition-all duration-300 relative overflow-hidden group cursor-pointer aspect-square",
+                    "flex flex-col items-center justify-center rounded-2xl border transition-all duration-300 relative overflow-hidden group cursor-pointer aspect-square",
                     badge.active
-                      ? "bg-white/5 backdrop-blur-xl border-primary/30 hover:bg-white/10 hover:border-primary/50 shadow-sm"
-                      : "bg-white/5 backdrop-blur-md border-white/10 opacity-60 grayscale hover:grayscale-0 hover:opacity-100",
+                      ? "bg-black/70 backdrop-blur-sm border-primary/30 hover:border-primary/50 shadow-sm"
+                      : "bg-black/70 backdrop-blur-sm border-white/40 opacity-70 grayscale hover:grayscale-0 hover:opacity-100",
                   )}
                 >
                   {!badge.active && (
@@ -137,12 +133,12 @@ export default function Gamification() {
 
                   {/* Visual Glow Effect for unlocked */}
                   {badge.active && (
-                    <div className="absolute inset-0 bg-primary/10 blur-xl group-hover:bg-primary/20 transition-colors pointer-events-none" />
+                    <div className="absolute inset-0 bg-primary/10 blur-sm group-hover:bg-primary/20 transition-colors pointer-events-none" />
                   )}
 
                   <div
                     className={cn(
-                      "w-14 h-14 rounded-full flex items-center justify-center mb-3 relative z-10 transition-transform duration-300 shadow-inner group-hover:scale-110",
+                      "w-18 h-18 rounded-full flex items-center justify-center mb-3 relative z-10 transition-transform duration-300 shadow-inner group-hover:scale-110",
                       badge.active
                         ? "bg-linear-to-br from-primary/30 to-white/10 text-primary border border-primary/30"
                         : "bg-white/10 text-white/50 border border-white/10",
@@ -150,7 +146,7 @@ export default function Gamification() {
                   >
                     <badge.icon
                       className={cn(
-                        "w-7 h-7",
+                        "w-10 h-10",
                         badge.active ? "drop-shadow-sm" : "",
                       )}
                     />
@@ -158,14 +154,14 @@ export default function Gamification() {
 
                   <h4
                     className={cn(
-                      "text-sm font-bold text-center mb-1 relative z-10",
+                      "text-lg font-bold text-center mb-1 relative z-10",
                       badge.active ? "text-white" : "text-gray-400",
                     )}
                   >
                     {badge.label}
                   </h4>
 
-                  <p className="text-[10px] text-center text-gray-400 font-medium leading-tight relative z-10">
+                  <p className="text-xs text-center text-gray-400 font-medium leading-tight relative z-10">
                     {badge.desc}
                   </p>
                 </div>

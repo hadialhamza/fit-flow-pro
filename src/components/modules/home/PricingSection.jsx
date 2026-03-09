@@ -2,118 +2,138 @@ import Container from "@/components/ui/Container";
 import SectionTitle from "@/components/ui/SectionTitle";
 import ScrollAnimation from "@/components/ui/ScrollAnimation";
 import DecorativeElements from "@/components/ui/DecorativeElements";
+import { CheckCircle2, XCircle } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 
 const PricingSection = () => {
   return (
-    <section className="py-24 relative overflow-hidden" id="pricing">
+    <section
+      className="py-20 relative overflow-hidden bg-background"
+      id="pricing"
+    >
       {/* Background Decorative Text */}
-      <DecorativeElements text="MEMBERSHIP" align={{ text: "left" }} />
+      <DecorativeElements
+        text="PRICING"
+        align={{ text: "left" }}
+        textClassName="-left-20"
+      />
 
       <Container className="relative z-10">
         <SectionTitle
-          title={
-            <>
-              Choose Your <span className="text-primary">Flow</span>
-            </>
-          }
+          tag="PRICING"
+          title="Choose Your Flow"
           subtitle="Flexible plans for every stage of your fitness journey."
           align="center"
-          className="mb-16"
-          titleClassName="text-4xl font-black tracking-tight mb-4"
-          subtitleClassName="text-slate-400"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {/* Standard Plan */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {/* Starter Plan */}
           <ScrollAnimation direction="up" delay={0.1}>
-            <div className="glass p-10 rounded-3xl flex flex-col justify-between border-slate-800 h-full">
-              <div>
+            <div className="bg-primary/5 backdrop-blur-md border border-primary/40 p-8 rounded-3xl flex flex-col h-full hover:border-primary/30 transition-colors shadow-sm relative group">
+              <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity rounded-3xl pointer-events-none" />
+              <div className="mb-8 items-center">
+                <h4 className="text-xl font-bold mb-2">Starter</h4>
+                <p className="text-muted-foreground text-sm">
+                  Kickstart your fitness tracking.
+                </p>
+              </div>
+              <div className="flex items-baseline gap-1 mb-8">
+                <span className="text-4xl font-black">$0</span>
+                <span className="text-muted-foreground font-bold">/mo</span>
+              </div>
+              <ul className="space-y-4 text-sm font-medium mb-10 flex-1">
+                <li className="flex items-center gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
+                  Basic Activity Tracking
+                </li>
+                <li className="flex items-center gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />5
+                  Badges Unlockable
+                </li>
+                <li className="flex items-center gap-3 text-muted-foreground">
+                  <XCircle className="w-5 h-5 opacity-40 shrink-0" />
+                  Weekly Email Reports
+                </li>
+                <li className="flex items-center gap-3 text-muted-foreground">
+                  <XCircle className="w-5 h-5 opacity-40 shrink-0" />
+                  Advanced AI Analytics
+                </li>
+              </ul>
+              <Button variant="outline">Start Free</Button>
+            </div>
+          </ScrollAnimation>
+
+          {/* Standard Plan */}
+          <ScrollAnimation direction="up" delay={0.2}>
+            <div className="bg-primary/10 backdrop-blur-md border-2 border-primary/50 relative p-8 rounded-3xl flex flex-col h-full shadow-lg shadow-primary/5 transform">
+              <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider whitespace-nowrap shadow-md">
+                Most Popular
+              </div>
+              <div className="mb-8 mt-2">
                 <h4 className="text-xl font-bold mb-2">Standard</h4>
-                <p className="text-slate-400 text-sm mb-8">
+                <p className="text-muted-foreground text-sm">
                   Essential tools for health tracking.
                 </p>
-                <div className="flex items-baseline gap-1 mb-8">
-                  <span className="text-4xl font-black">$0</span>
-                  <span className="text-slate-500 font-bold">/mo</span>
-                </div>
-                <ul className="space-y-4 text-sm font-medium mb-12">
-                  <li className="flex items-center gap-3">
-                    <span className="material-symbols-outlined text-primary text-lg">
-                      check_circle
-                    </span>{" "}
-                    Basic Activity Tracking
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <span className="material-symbols-outlined text-primary text-lg">
-                      check_circle
-                    </span>{" "}
-                    Weekly Email Reports
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <span className="material-symbols-outlined text-primary text-lg">
-                      check_circle
-                    </span>{" "}
-                    5 Badges Unlockable
-                  </li>
-                  <li className="flex items-center gap-3 text-slate-500">
-                    <span className="material-symbols-outlined text-lg">
-                      cancel
-                    </span>{" "}
-                    Advanced AI Analytics
-                  </li>
-                </ul>
               </div>
-              <button className="w-full py-4 border-2 border-primary/20 text-primary font-bold rounded-xl hover:bg-primary/10 transition-colors">
-                Start Free
-              </button>
+              <div className="flex items-baseline gap-1 mb-8">
+                <span className="text-4xl font-black text-primary">$9</span>
+                <span className="text-muted-foreground font-bold">/mo</span>
+              </div>
+              <ul className="space-y-4 text-sm font-medium mb-10 flex-1">
+                <li className="flex items-center gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
+                  Advanced Activity Tracking
+                </li>
+                <li className="flex items-center gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
+                  Weekly Email Reports
+                </li>
+                <li className="flex items-center gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
+                  20 Badges Unlockable
+                </li>
+                <li className="flex items-center gap-3 text-muted-foreground">
+                  <XCircle className="w-5 h-5 opacity-40 shrink-0" />
+                  Real-time AI Coaching
+                </li>
+              </ul>
+              <Button>Get Standard</Button>
             </div>
           </ScrollAnimation>
 
           {/* Pro Plan */}
-          <ScrollAnimation direction="up" delay={0.2}>
-            <div className="glass-pro p-10 rounded-3xl flex flex-col justify-between relative overflow-hidden ring-2 ring-primary h-full">
-              <div className="absolute top-6 right-6 bg-primary text-background-dark text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-tighter">
-                Recommended
-              </div>
-              <div>
+          <ScrollAnimation direction="up" delay={0.3}>
+            <div className="bg-primary/5 backdrop-blur-md border border-primary/40 p-8 rounded-3xl flex flex-col h-full hover:border-primary/30 transition-colors shadow-sm relative group">
+              <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity rounded-3xl pointer-events-none" />
+              <div className="mb-8">
                 <h4 className="text-xl font-bold mb-2">Pro Elite</h4>
-                <p className="text-slate-200 text-sm mb-8">
+                <p className="text-muted-foreground text-sm">
                   The complete high-performance suite.
                 </p>
-                <div className="flex items-baseline gap-1 mb-8">
-                  <span className="text-4xl font-black text-primary">$19</span>
-                  <span className="text-slate-400 font-bold">/mo</span>
-                </div>
-                <ul className="space-y-4 text-sm font-medium mb-12">
-                  <li className="flex items-center gap-3">
-                    <span className="material-symbols-outlined text-primary text-lg">
-                      check_circle
-                    </span>{" "}
-                    Full Biometric Integration
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <span className="material-symbols-outlined text-primary text-lg">
-                      check_circle
-                    </span>{" "}
-                    Real-time AI Coaching
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <span className="material-symbols-outlined text-primary text-lg">
-                      check_circle
-                    </span>{" "}
-                    Infinite Badge Progression
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <span className="material-symbols-outlined text-primary text-lg">
-                      check_circle
-                    </span>{" "}
-                    Priority Support
-                  </li>
-                </ul>
               </div>
-              <button className="w-full py-4 bg-primary text-background-dark font-bold rounded-xl hover:shadow-[0_0_30px_rgba(37,226,244,0.4)] transition-shadow">
-                Go Pro Now
-              </button>
+              <div className="flex items-baseline gap-1 mb-8">
+                <span className="text-4xl font-black">$19</span>
+                <span className="text-muted-foreground font-bold">/mo</span>
+              </div>
+              <ul className="space-y-4 text-sm font-medium mb-10 flex-1">
+                <li className="flex items-center gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
+                  Full Biometric Integration
+                </li>
+                <li className="flex items-center gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
+                  Real-time AI Coaching
+                </li>
+                <li className="flex items-center gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
+                  Infinite Badge Progression
+                </li>
+                <li className="flex items-center gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
+                  Priority Support
+                </li>
+              </ul>
+              <Button variant="outline">Go Pro Now</Button>
             </div>
           </ScrollAnimation>
         </div>
