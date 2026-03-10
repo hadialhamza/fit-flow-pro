@@ -31,7 +31,7 @@ import {
   Bar,
   Cell,
 } from "recharts";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 import { useAnalytics } from "@/hooks/useAnalytics";
 import Loader from "@/components/ui/Loader";

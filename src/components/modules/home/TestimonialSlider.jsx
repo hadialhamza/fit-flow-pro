@@ -2,7 +2,7 @@
 import React from "react";
 import { Card, CardContent } from "@/components/ui/Card";
 import { Star } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 export default function TestimonialSlider({ testimonials }) {
   // Duplicate tracks for infinite seamless loop

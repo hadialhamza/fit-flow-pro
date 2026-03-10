@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import Loader from "@/components/ui/Loader";
 import { cn } from "@/lib/utils";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 
 export default function AdminUserManagementPage() {
     const [page, setPage] = useState(1);

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { Plus, Image as ImageIcon, X, Send, LogIn } from "lucide-react";
 import StoryCard from "./StoryCard";
 import { useCommunity } from "@/hooks/useCommunity";

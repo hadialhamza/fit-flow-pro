@@ -16,7 +16,7 @@ import { Card, CardContent } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import InputGroup from "@/components/ui/InputGroup";
 import Loader from "@/components/ui/Loader";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useExercise } from "@/hooks/useExercise";

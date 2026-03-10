@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import {
     Heart, Flame, Share2, BadgeCheck,
     MoreHorizontal, Pencil, Trash2, MessageCircle,

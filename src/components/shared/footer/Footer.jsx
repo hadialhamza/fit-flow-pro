@@ -27,12 +27,12 @@ import { Button } from "@/components/ui/Button";
 import InputGroup from "@/components/ui/InputGroup";
 
 const Footer = () => {
-  const [currentYear, setCurrentYear] = React.useState(new Date().getFullYear());
-  const [mounted, setMounted] = React.useState(false);
+  const [currentYear, setCurrentYear] = React.useState(
+    new Date().getFullYear(),
+  );
 
   React.useEffect(() => {
     setCurrentYear(new Date().getFullYear());
-    setMounted(true);
   }, []);
 
   return (
@@ -118,40 +118,16 @@ const Footer = () => {
                 your inbox.
               </p>
 
-              {/* Newsletter Form rendered only after client mount to prevent extension-driven hydration errors */}
-              {mounted ? (
-                <form className="space-y-3 max-w-xs mx-auto md:mx-0">
-                  <InputGroup
-                    type="email"
-                    placeholder="you@example.com"
-                    icon={<Mail className="w-4 h-4" />}
-                    iconPlacement="right"
-                    containerClassName="mb-3"
-                  />
-                  <Button
-                    size="sm"
-                    className="w-full font-bold h-11 text-sm"
-                    icon={<Send className="w-4 h-4" />}
-                  >
-                    Subscribe
-                  </Button>
-                </form>
-              ) : (
-                <div className="h-28 animate-pulse bg-zinc-100 dark:bg-zinc-800/50 rounded-xl" />
-              )}
+              {/* Newsletter Form */}
               <div className="space-y-3 max-w-xs mx-auto md:mx-0">
                 <InputGroup
                   type="email"
                   placeholder="you@example.com"
                   icon={<Mail className="w-4 h-4" />}
                   iconPlacement="right"
-                  containerClassName="mb-3"
+                  containerClassName="mb-4"
                 />
-                <Button
-                  size="sm"
-                  className="w-full font-bold h-11 text-sm"
-                  icon={<Send className="w-4 h-4" />}
-                >
+                <Button className="w-full" icon={<Send className="w-4 h-4" />}>
                   Subscribe
                 </Button>
               </div>

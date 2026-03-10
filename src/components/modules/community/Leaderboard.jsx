@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { Trophy, Flame, Crown, Star } from "lucide-react";
 import { useGamification } from "@/hooks/useGamification";
 import { useUser } from "@/hooks/useAuth";
