@@ -163,7 +163,7 @@ export const customToast = {
           </div>
         </div>
       ),
-      { duration: 10000 }
+      { duration: 10000, position: "top-center" }
     );
   },
   dismiss: (id) => toast.dismiss(id),

@@ -186,8 +186,10 @@ export default function AdminUserManagementPage() {
                                                     onClick={() => handleSuspend(user._id, user.role)}
                                                     disabled={isUpdating}
                                                     className={cn(
-                                                        "p-2 rounded-lg transition-all border border-border/50",
-                                                        user.role === 'suspended' ? "bg-orange-500/20 text-orange-500 border-orange-500/50" : "bg-card hover:bg-orange-500/10 hover:text-orange-500"
+                                                        "p-2 rounded-lg transition-all border border-border/50 shadow-md transform active:scale-95",
+                                                        user.role === 'suspended'
+                                                            ? "bg-orange-500 text-white border-orange-500 shadow-lg shadow-orange-500/20 hover:bg-orange-600"
+                                                            : "bg-card hover:bg-orange-500/10 hover:text-orange-500 hover:border-orange-500/30 hover:scale-110"
                                                     )}
                                                     title={user.role === 'suspended' ? "Unsuspend Account" : "Suspend Account"}
                                                 >
@@ -197,8 +199,10 @@ export default function AdminUserManagementPage() {
                                                     onClick={() => handleBan(user._id, user.role)}
                                                     disabled={isUpdating}
                                                     className={cn(
-                                                        "p-2 rounded-lg transition-all border border-border/50",
-                                                        user.role === 'banned' ? "bg-red-500/20 text-red-500 border-red-500/50" : "bg-card hover:bg-red-500/10 hover:text-red-500"
+                                                        "p-2 rounded-lg transition-all border border-border/50 shadow-md transform active:scale-95",
+                                                        user.role === 'banned'
+                                                            ? "bg-red-500 text-white border-red-500 shadow-lg shadow-red-500/20 hover:bg-red-600"
+                                                            : "bg-card hover:bg-red-500/10 hover:text-red-500 hover:border-red-500/30 hover:scale-110"
                                                     )}
                                                     title={user.role === 'banned' ? "Unban User" : "Ban User"}
                                                 >
@@ -208,12 +212,14 @@ export default function AdminUserManagementPage() {
                                                     onClick={() => handleRoleChange(user._id, user.role)}
                                                     disabled={isUpdating}
                                                     className={cn(
-                                                        "p-2 rounded-lg transition-all border border-border/50 shadow-md",
-                                                        user.role === 'admin' ? "bg-card hover:bg-destructive/10 hover:text-destructive" : "bg-card hover:bg-primary/10 hover:text-primary"
+                                                        "p-2 rounded-lg transition-all border border-border/50 shadow-md transform active:scale-95",
+                                                        user.role === 'admin'
+                                                            ? "bg-primary text-white border-primary shadow-lg shadow-primary/20 hover:bg-destructive hover:border-destructive hover:shadow-destructive/20"
+                                                            : "bg-card hover:bg-primary/10 hover:text-primary hover:border-primary/30 hover:scale-110"
                                                     )}
                                                     title={user.role === 'admin' ? "Revoke Admin" : "Make Admin"}
                                                 >
-                                                    {user.role === 'admin' ? <ShieldAlert className="h-3.5 w-3.5" /> : <ShieldCheck className="h-3.5 w-3.5" />}
+                                                    {user.role === 'admin' ? <ShieldAlert className="h-3.5 w-3.5 animate-pulse" /> : <ShieldCheck className="h-3.5 w-3.5" />}
                                                 </button>
                                             </div>
                                         </td>

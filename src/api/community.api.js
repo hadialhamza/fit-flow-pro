@@ -1,5 +1,11 @@
 import axiosInstance from "@/lib/axios";
 
+/** Fetch individual user stories by ID */
+export const fetchUserStories = async (userId) => {
+    const { data } = await axiosInstance.get(`/community/stories/user/${userId}`);
+    return data.data;
+};
+
 /** Fetch all stories */
 export const fetchStories = async () => {
     const { data } = await axiosInstance.get("/community/stories");
