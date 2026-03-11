@@ -6,11 +6,11 @@ import DecorativeElements from "@/components/ui/DecorativeElements";
 import ScrollAnimation from "@/components/ui/ScrollAnimation";
 import AboutUsImage from "@/assets/svg/about-us.svg";
 
-const AboutSection = () => {
+const AboutSection = ({ data }) => {
   return (
     <section className="py-20 relative">
       <DecorativeElements
-        text="ABOUT"
+        text={data?.tag || "ABOUT"}
         textClassName="lg:-right-32 -rotate-90"
         align={{ text: "right" }}
       />
@@ -27,20 +27,31 @@ const AboutSection = () => {
 
             {/* Main Image */}
             <div className="relative z-20 w-full h-full p-4 lg:p-0 flex justify-center lg:justify-end items-center drop-shadow-2xl">
-              <Image
-                src={AboutUsImage}
-                alt="Running Athlete"
-                className="max-h-full object-contain object-bottom w-auto transform hover:scale-103 transition-transform duration-300"
-              />
+              {data?.imageUrl ? (
+                <Image
+                  src={data.imageUrl}
+                  alt="About Section Image"
+                  width={600}
+                  height={600}
+                  className="max-h-full object-contain object-bottom w-auto transform hover:scale-103 transition-transform duration-300"
+                  unoptimized
+                />
+              ) : (
+                <Image
+                  src={AboutUsImage}
+                  alt="Running Athlete"
+                  className="max-h-full object-contain object-bottom w-auto transform hover:scale-103 transition-transform duration-300"
+                />
+              )}
             </div>
           </ScrollAnimation>
 
           {/* Right Column: Content */}
           <div className="relative z-20 space-y-8 pl-0 lg:pl-10">
             <SectionTitle
-              tag="ABOUT FITFLOW PRO"
-              title="Empower Your Fitness Journey With Us"
-              subtitle="FitFlow Pro is more than just a tracking app. We provide the tools, insights, and community you need to sculpt the body you want and achieve your ultimate health goals."
+              tag={data?.tag || "ABOUT FITFLOW PRO"}
+              title={data?.title || "Empower Your Fitness Journey With Us"}
+              subtitle={data?.subtitle || "FitFlow Pro is more than just a tracking app. We provide the tools, insights, and community you need to sculpt the body you want and achieve your ultimate health goals."}
               align="left"
               className="max-w-xl mb-4"
             />
