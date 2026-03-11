@@ -119,26 +119,22 @@ const Footer = () => {
               </p>
 
               {/* Newsletter Form rendered only after client mount to prevent extension-driven hydration errors */}
-              {mounted ? (
-                <form className="space-y-3 max-w-xs mx-auto md:mx-0">
-                  <InputGroup
-                    type="email"
-                    placeholder="you@example.com"
-                    icon={<Mail className="w-4 h-4" />}
-                    iconPlacement="right"
-                    containerClassName="mb-3"
-                  />
-                  <Button
-                    size="sm"
-                    className="w-full font-bold h-11 text-sm"
-                    icon={<Send className="w-4 h-4" />}
-                  >
-                    Subscribe
-                  </Button>
-                </form>
-              ) : (
-                <div className="h-28 animate-pulse bg-zinc-100 dark:bg-zinc-800/50 rounded-xl" />
-              )}
+              <div className="space-y-3 max-w-xs mx-auto md:mx-0">
+                <InputGroup
+                  type="email"
+                  placeholder="you@example.com"
+                  icon={<Mail className="w-4 h-4" />}
+                  iconPlacement="right"
+                  containerClassName="mb-3"
+                />
+                <Button
+                  size="sm"
+                  className="w-full font-bold h-11 text-sm"
+                  icon={<Send className="w-4 h-4" />}
+                >
+                  Subscribe
+                </Button>
+              </div>
             </div>
           </div>
         </Container>
