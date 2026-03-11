@@ -1,12 +1,15 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
+import { useForm } from "react-hook-form";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import axiosInstance from "@/lib/axios";
 import { customToast } from "@/components/ui/customToast";
 import { CldUploadWidget } from "next-cloudinary";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import InputGroup from "@/components/ui/InputGroup";
+import TextareaGroup from "@/components/ui/TextareaGroup";
 import Loader from "@/components/ui/Loader";
 import { Image as ImageIcon, Video, Save, UploadCloud } from "lucide-react";
 
@@ -38,58 +41,52 @@ function ContentFormInner({ initialData }) {
     },
   });
 
-  const [formData, setFormData] = useState({
-    heroSection: initialData?.heroSection || {
-      title: "",
-      subtitle: "",
-      mediaUrl: "",
-      mediaType: "image",
-    },
-    aboutSection: initialData?.aboutSection || {
-      tag: "ABOUT FITFLOW PRO",
-      title: "Empower Your Fitness Journey With Us",
-      subtitle: "FitFlow Pro is more than just a tracking app. We provide the tools, insights, and community you need to sculpt the body you want and achieve your ultimate health goals.",
-      imageUrl: "",
-    },
-    statsSection: initialData?.statsSection || {
-      tag: "Global Reach",
-      title: "Numbers speaking for themselves",
-      subtitle: "Gymat has built a strong community over the years. Join thousands of users transforming their lives with our intelligent fitness ecosystem, modern equipment, and expert trainers.",
-      backgroundImageUrl: "",
+  const { register, handleSubmit, setValue, watch, formState: { errors } } = useForm({
+    defaultValues: {
+      heroSection: initialData?.heroSection || {
+        title: "",
+        subtitle: "",
+        mediaUrl: "",
+        mediaType: "image",
+      },
+      aboutSection: initialData?.aboutSection || {
+        tag: "ABOUT FITFLOW PRO",
+        title: "Empower Your Fitness Journey With Us",
+        subtitle: "FitFlow Pro is more than just a tracking app. We provide the tools, insights, and community you need to sculpt the body you want and achieve your ultimate health goals.",
+        imageUrl: "",
+      },
+      statsSection: initialData?.statsSection || {
+        tag: "Global Reach",
+        title: "Numbers speaking for themselves",
+        subtitle: "Gymat has built a strong community over the years. Join thousands of users transforming their lives with our intelligent fitness ecosystem, modern equipment, and expert trainers.",
+        backgroundImageUrl: "",
+      }
     }
   });
 
-  const handleChange = (section, field, value) => {
-    setFormData((prev) => ({
-      ...prev,
-      [section]: {
-        ...prev[section],
-        [field]: value,
-      },
-    }));
-  };
+  const watchHeroMediaUrl = watch("heroSection.mediaUrl");
+  const watchHeroMediaType = watch("heroSection.mediaType");
+  const watchAboutImageUrl = watch("aboutSection.imageUrl");
+  const watchStatsBackgroundImageUrl = watch("statsSection.backgroundImageUrl");
 
   const handleUploadSuccess = (section, field, typeField = null) => (result) => {
     if (result.event === "success") {
       const isVideo = result.info.resource_type === "video";
-      setFormData((prev) => ({
-        ...prev,
-        [section]: {
-          ...prev[section],
-          [field]: result.info.secure_url,
-          ...(typeField ? { [typeField]: isVideo ? "video" : "image" } : {}),
-        },
-      }));
+      setValue(`${section}.${field}`, result.info.secure_url, { shouldValidate: true, shouldDirty: true });
+      if (typeField) {
+        setValue(`${section}.${typeField}`, isVideo ? "video" : "image", { shouldValidate: true, shouldDirty: true });
+      }
       customToast.success("Media uploaded successfully. Save to apply.");
     }
   };
 
+  const onSubmit = (data) => {
+    mutation.mutate(data);
+  };
+
   return (
     <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        mutation.mutate(formData);
-      }}
+      onSubmit={handleSubmit(onSubmit)}
       className="space-y-8"
     >
       {/* --- HERO SECTION --- */}
@@ -99,39 +96,34 @@ function ContentFormInner({ initialData }) {
         </CardHeader>
         <CardContent className="space-y-6 pt-6">
           <div className="grid gap-4">
-            <div className="space-y-2">
-              <label className="text-sm font-bold text-foreground">Main Title</label>
-              <input
-                type="text"
-                value={formData.heroSection.title}
-                onChange={(e) => handleChange("heroSection", "title", e.target.value)}
+            <div className="space-y-4">
+              <InputGroup
+                label="Main Title"
+                {...register("heroSection.title", { required: "Title is required" })}
                 placeholder="Enter hero title..."
-                className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                required
+                error={errors.heroSection?.title?.message}
               />
             </div>
-            <div className="space-y-2">
-              <label className="text-sm font-bold text-foreground">Subtitle</label>
-              <textarea
-                value={formData.heroSection.subtitle}
-                onChange={(e) => handleChange("heroSection", "subtitle", e.target.value)}
+            <div className="space-y-4">
+              <TextareaGroup
+                label="Subtitle"
+                {...register("heroSection.subtitle", { required: "Subtitle is required" })}
                 placeholder="Enter hero subtitle..."
-                className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring min-h-[80px]"
-                required
+                error={errors.heroSection?.subtitle?.message}
               />
             </div>
             <div className="space-y-4 pt-4 border-t border-border/50">
               <label className="text-sm font-bold text-foreground">Background Media</label>
-              {formData.heroSection.mediaUrl && (
+              {watchHeroMediaUrl && (
                 <div className="relative w-full max-w-md aspect-video rounded-xl overflow-hidden border border-border/50 bg-muted/30">
-                  {formData.heroSection.mediaType === "video" ? (
-                    <video src={formData.heroSection.mediaUrl} className="w-full h-full object-cover" muted loop autoPlay playsInline />
+                  {watchHeroMediaType === "video" ? (
+                    <video src={watchHeroMediaUrl} className="w-full h-full object-cover" muted loop autoPlay playsInline />
                   ) : (
-                    <Image src={formData.heroSection.mediaUrl} alt="Hero Media" fill className="object-cover" unoptimized />
+                    <Image src={watchHeroMediaUrl} alt="Hero Media" fill className="object-cover" unoptimized />
                   )}
                   <div className="absolute top-2 right-2 bg-background/80 backdrop-blur px-2 py-1 rounded-md text-xs font-bold uppercase tracking-widest flex items-center gap-1 border border-border/50 shadow-sm">
-                    {formData.heroSection.mediaType === "video" ? <Video className="w-3 h-3 text-primary" /> : <ImageIcon className="w-3 h-3 text-primary" />}
-                    {formData.heroSection.mediaType}
+                    {watchHeroMediaType === "video" ? <Video className="w-3 h-3 text-primary" /> : <ImageIcon className="w-3 h-3 text-primary" />}
+                    {watchHeroMediaType}
                   </div>
                 </div>
               )}
@@ -158,23 +150,35 @@ function ContentFormInner({ initialData }) {
         </CardHeader>
         <CardContent className="space-y-6 pt-6">
           <div className="grid gap-4">
-            <div className="space-y-2">
-              <label className="text-sm font-bold text-foreground">Tag / Badge</label>
-              <input type="text" value={formData.aboutSection.tag} onChange={(e) => handleChange("aboutSection", "tag", e.target.value)} className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+            <div className="space-y-4">
+              <InputGroup
+                label="Tag / Badge"
+                {...register("aboutSection.tag", { required: "Tag is required" })}
+                placeholder="Enter section badge..."
+                error={errors.aboutSection?.tag?.message}
+              />
             </div>
-            <div className="space-y-2">
-              <label className="text-sm font-bold text-foreground">Title</label>
-              <input type="text" value={formData.aboutSection.title} onChange={(e) => handleChange("aboutSection", "title", e.target.value)} className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+            <div className="space-y-4">
+              <InputGroup
+                label="Title"
+                {...register("aboutSection.title", { required: "Title is required" })}
+                placeholder="Enter section title..."
+                error={errors.aboutSection?.title?.message}
+              />
             </div>
-            <div className="space-y-2">
-              <label className="text-sm font-bold text-foreground">Description / Subtitle</label>
-              <textarea value={formData.aboutSection.subtitle} onChange={(e) => handleChange("aboutSection", "subtitle", e.target.value)} className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring min-h-[80px]" />
+            <div className="space-y-4">
+              <TextareaGroup
+                label="Description / Subtitle"
+                {...register("aboutSection.subtitle", { required: "Subtitle is required" })}
+                placeholder="Enter detailed description..."
+                error={errors.aboutSection?.subtitle?.message}
+              />
             </div>
             <div className="space-y-4 pt-4 border-t border-border/50">
               <label className="text-sm font-bold text-foreground">Side Image</label>
-              {formData.aboutSection.imageUrl && (
+              {watchAboutImageUrl && (
                 <div className="relative w-full max-w-[200px] aspect-square rounded-xl overflow-hidden border border-border/50 bg-muted/30">
-                  <Image src={formData.aboutSection.imageUrl} alt="About Media" fill className="object-cover" unoptimized />
+                  <Image src={watchAboutImageUrl} alt="About Media" fill className="object-cover" unoptimized />
                 </div>
               )}
               <CldUploadWidget 
@@ -200,23 +204,35 @@ function ContentFormInner({ initialData }) {
         </CardHeader>
         <CardContent className="space-y-6 pt-6">
           <div className="grid gap-4">
-            <div className="space-y-2">
-              <label className="text-sm font-bold text-foreground">Tag / Badge</label>
-              <input type="text" value={formData.statsSection.tag} onChange={(e) => handleChange("statsSection", "tag", e.target.value)} className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+            <div className="space-y-4">
+              <InputGroup
+                label="Tag / Badge"
+                {...register("statsSection.tag", { required: "Tag is required" })}
+                placeholder="Enter section badge..."
+                error={errors.statsSection?.tag?.message}
+              />
             </div>
-            <div className="space-y-2">
-              <label className="text-sm font-bold text-foreground">Title</label>
-              <input type="text" value={formData.statsSection.title} onChange={(e) => handleChange("statsSection", "title", e.target.value)} className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+            <div className="space-y-4">
+              <InputGroup
+                label="Title"
+                {...register("statsSection.title", { required: "Title is required" })}
+                placeholder="Enter section title..."
+                error={errors.statsSection?.title?.message}
+              />
             </div>
-            <div className="space-y-2">
-              <label className="text-sm font-bold text-foreground">Subtitle</label>
-              <textarea value={formData.statsSection.subtitle} onChange={(e) => handleChange("statsSection", "subtitle", e.target.value)} className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring min-h-[80px]" />
+            <div className="space-y-4">
+              <TextareaGroup
+                label="Subtitle"
+                {...register("statsSection.subtitle", { required: "Subtitle is required" })}
+                placeholder="Enter subtitle..."
+                error={errors.statsSection?.subtitle?.message}
+              />
             </div>
             <div className="space-y-4 pt-4 border-t border-border/50">
               <label className="text-sm font-bold text-foreground">Background Image</label>
-              {formData.statsSection.backgroundImageUrl && (
+              {watchStatsBackgroundImageUrl && (
                 <div className="relative w-full max-w-md aspect-video rounded-xl overflow-hidden border border-border/50 bg-muted/30">
-                  <Image src={formData.statsSection.backgroundImageUrl} alt="Stats Background" fill className="object-cover" unoptimized />
+                  <Image src={watchStatsBackgroundImageUrl} alt="Stats Background" fill className="object-cover" unoptimized />
                 </div>
               )}
               <CldUploadWidget 

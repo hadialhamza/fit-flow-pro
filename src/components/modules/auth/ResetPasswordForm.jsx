@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useForm } from "react-hook-form";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Lock, ArrowRight, CheckCircle2 } from "lucide-react";
@@ -19,49 +20,20 @@ const ResetPasswordForm = () => {
   const { mutateAsync: resetPasswordMutation, isPending: isLoading } =
     useResetPassword();
 
-  const [formData, setFormData] = useState({
-    password: "",
-    confirmPassword: "",
+  const { register, handleSubmit, watch, formState: { errors } } = useForm({
+    defaultValues: { password: "", confirmPassword: "" }
   });
-  const [errors, setErrors] = useState({});
+
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: "" }));
-    }
-  };
-
-  const validate = () => {
-    const newErrors = {};
-
+  const onSubmit = async (data) => {
     if (!token) {
       customToast.error("Invalid Token", "Invalid or missing reset token.");
-      return false;
+      return;
     }
-
-    if (!formData.password) {
-      newErrors.password = "Password is required";
-    } else if (formData.password.length < 6) {
-      newErrors.password = "Password must be at least 6 characters";
-    }
-
-    if (formData.password !== formData.confirmPassword) {
-      newErrors.confirmPassword = "Passwords do not match";
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!validate()) return;
 
     try {
-      await resetPasswordMutation({ token, newPassword: formData.password });
+      await resetPasswordMutation({ token, newPassword: data.password });
       setIsSuccess(true);
       customToast.success("Password Reset!", "Your password has been updated.");
 
@@ -124,7 +96,7 @@ const ResetPasswordForm = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div className="space-y-1 mb-4 text-center">
         <p className="text-sm text-muted-foreground">
           Enter your new password below. Make sure it have at least 6 characters
@@ -134,25 +106,26 @@ const ResetPasswordForm = () => {
 
       <InputGroup
         label="New Password"
-        name="password"
         type="password"
         placeholder="••••••••"
         icon={Lock}
-        value={formData.password}
-        onChange={handleChange}
-        error={errors.password}
+        {...register("password", { 
+          required: "Password is required",
+          minLength: { value: 6, message: "Password must be at least 6 characters" }
+        })}
+        error={errors.password?.message}
         disabled={isLoading}
       />
 
       <InputGroup
         label="Confirm New Password"
-        name="confirmPassword"
         type="password"
         placeholder="••••••••"
         icon={Lock}
-        value={formData.confirmPassword}
-        onChange={handleChange}
-        error={errors.confirmPassword}
+        {...register("confirmPassword", { 
+          validate: (val) => val === watch("password") || "Passwords do not match" 
+        })}
+        error={errors.confirmPassword?.message}
         disabled={isLoading}
       />
 
