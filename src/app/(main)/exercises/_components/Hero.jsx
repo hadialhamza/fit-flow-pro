@@ -1,12 +1,12 @@
-import { Activity, Award, BicepsFlexed, Dumbbell, HandFist, Target } from "lucide-react";
+import { Activity, Award, BicepsFlexed, CheckCircle, Dumbbell, HandFist, Target, TrendingUp } from "lucide-react";
 import React from "react";
 
 export default function Hero() {
 
   const stats = [
-    { icon: Dumbbell, label: "1000+ Exercises", color: "primary" },
-    { icon: Target, label: "20+ Muscle Groups", color: "accent" },
-    { icon: Award, label: "All Levels", color: "secondary" },
+    { icon: CheckCircle, label: "150+ Exercises", color: "text-primary" },
+    { icon: TrendingUp, label: "Beginner to advanced", color: "text-accent" },
+    { icon: Dumbbell, label: "Bodyweight and equipment workouts", color: "text-purple-500" },
   ];
 
   const exercises = [
@@ -18,7 +18,7 @@ export default function Hero() {
 
   return (
     <section className="bg-background pt-26 md:pt-32">
-      <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="grid lg:grid-cols-2 gap-12">
 
         {/* LEFT CONTENT */}
         <div>
@@ -37,23 +37,11 @@ export default function Hero() {
           </p>
 
           {/* STATS */}
-          <div className="flex flex-wrap gap-6">
+          <div className="flex flex-wrap items-center gap-4">
             {stats.map((stat, index) => {
-              const Icon = stat.icon;
-
-              const colorClasses = {
-                primary: "bg-primary/80",
-                accent: "bg-accent/80",
-                secondary: "bg-purple-500/80",
-              };
-
               return (
-                <div key={index} className="flex items-center gap-3">
-                  <div
-                    className={`w-8 h-8 rounded-xl shadow-xl ${colorClasses[stat.color]} flex items-center justify-center`}
-                  >
-                    <Icon className="w-4 h-4 text-white" />
-                  </div>
+                <div key={index} className="flex items-center gap-2">
+                  <stat.icon className={`w-5 h-5 ${stat.color}`} />
 
                   <span className="text-sm font-semibold text-foreground">
                     {stat.label}

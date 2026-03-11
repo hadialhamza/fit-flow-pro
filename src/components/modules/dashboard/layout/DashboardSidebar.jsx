@@ -63,6 +63,12 @@ const navigation = [
     icon: Trophy,
     active: true,
   },
+  {
+    name: "Performance",
+    href: "/dashboard/performance",
+    icon: BarChart3,
+    active: true,
+  },
 ];
 
 const DashboardSidebar = ({ className }) => {
