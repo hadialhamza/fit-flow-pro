@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { Send, Trash2, MessageCircle, Reply, CornerDownRight } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { useCommunity } from "@/hooks/useCommunity";

@@ -5,7 +5,7 @@ import TransformationFeed from "@/components/modules/community/TransformationFee
 import Leaderboard from "@/components/modules/community/Leaderboard";
 import PublicStreaks from "@/components/modules/community/PublicStreaks";
 import { Users, Shield, Zap } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import ProtectedRoute from "@/components/modules/auth/ProtectedRoute";
 
 export default function CommunityPage() {

@@ -27,12 +27,12 @@ import { Button } from "@/components/ui/Button";
 import InputGroup from "@/components/ui/InputGroup";
 
 const Footer = () => {
-  const [currentYear, setCurrentYear] = React.useState(new Date().getFullYear());
-  const [mounted, setMounted] = React.useState(false);
+  const [currentYear, setCurrentYear] = React.useState(
+    new Date().getFullYear(),
+  );
 
   React.useEffect(() => {
     setCurrentYear(new Date().getFullYear());
-    setMounted(true);
   }, []);
 
   return (

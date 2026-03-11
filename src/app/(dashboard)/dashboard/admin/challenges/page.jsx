@@ -22,7 +22,7 @@ import { Button } from "@/components/ui/Button";
 import InputGroup from "@/components/ui/InputGroup";
 import Loader from "@/components/ui/Loader";
 import Modal from "@/components/ui/Modal";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
 import { useChallenge } from "@/hooks/useChallenge";
 import { useBadge } from "@/hooks/useBadge";
