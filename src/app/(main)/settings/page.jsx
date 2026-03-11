@@ -21,9 +21,12 @@ import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import InputGroup from "@/components/ui/InputGroup";
-import { useUser } from "@/hooks/useAuth";
+import { useUser, useLogout, useUpdateProfile } from "@/hooks/useAuth";
 import ProtectedRoute from "@/components/modules/auth/ProtectedRoute";
 import Container from "@/components/ui/Container";
+import axiosInstance from "@/lib/axios";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 const SettingsPage = () => {
     const { data: user } = useUser();
@@ -34,6 +37,7 @@ const SettingsPage = () => {
         { id: "security", label: "Security", icon: Lock },
         { id: "notifications", label: "Notifications", icon: Bell },
         { id: "preferences", label: "Preferences", icon: Smartphone },
+        { id: "management", label: "Management", icon: Shield },
     ];
 
     const renderTabContent = () => {
@@ -46,6 +50,8 @@ const SettingsPage = () => {
                 return <NotificationSettings />;
             case "preferences":
                 return <PreferenceSettings />;
+            case "management":
+                return <ManagementSettings />;
             default:
                 return null;
         }
@@ -115,12 +121,32 @@ const SettingsPage = () => {
 };
 
 /* --- Profile Settings Sub-component --- */
-const ProfileSettings = ({ user }) => {
+const ProfileSettings = ({ user: initialUser }) => {
+    const { data: user, refetch } = useUser();
+    const { mutate: updateProfile, isPending: loading } = useUpdateProfile();
+    const [formData, setFormData] = useState({
+        name: user?.name || "",
+        bio: user?.bio || "",
+        profilePicture: user?.profilePicture || ""
+    });
+
+    const handleUpdate = () => {
+        updateProfile(formData, {
+            onSuccess: () => {
+                toast.success("Profile updated successfully");
+                refetch();
+            },
+            onError: (error) => {
+                toast.error(error.response?.data?.message || "Failed to update profile");
+            }
+        });
+    };
+
     return (
         <Card className="border-border/50 bg-card/50 backdrop-blur-xl rounded-3xl overflow-hidden shadow-2xl shadow-primary/5">
             <CardHeader className="border-b border-border/50 pb-6">
-                <CardTitle className="text-xl font-black tracking-tight">Public Profile</CardTitle>
-                <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest mt-1">Personal information visible to the community</p>
+                <CardTitle className="text-xl font-black tracking-tight uppercase">Public Profile</CardTitle>
+                <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest mt-1">Data transmission identity parameters</p>
             </CardHeader>
             <CardContent className="pt-8 space-y-8">
                 {/* Avatar Section */}
@@ -138,26 +164,51 @@ const ProfileSettings = ({ user }) => {
                         </div>
                     </div>
                     <div className="text-center md:text-left space-y-2">
-                        <h4 className="text-lg font-bold">Profile Picture</h4>
-                        <p className="text-sm text-muted-foreground">Upload a new photo. Recommended size: 400x400px.</p>
+                        <h4 className="text-lg font-bold uppercase tracking-tight">Identity Visual</h4>
+                        <p className="text-sm text-muted-foreground font-medium">Remote resource URL or local upload override.</p>
                         <div className="flex gap-2 justify-center md:justify-start">
-                            <Button size="sm" variant="primary">Change Photo</Button>
-                            <Button size="sm" variant="outline">Remove</Button>
+                            <InputGroup
+                                className="h-9 text-[10px]"
+                                placeholder="Image URL"
+                                value={formData.profilePicture}
+                                onChange={(e) => setFormData({ ...formData, profilePicture: e.target.value })}
+                            />
                         </div>
                     </div>
                 </div>
 
                 {/* Info Form */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <InputGroup label="Full Name" placeholder="Alex Johnson" defaultValue={user?.name} />
-                    <InputGroup label="Display Name" placeholder="alex_trains" defaultValue={user?.name?.split(' ')[0].toLowerCase()} />
+                    <InputGroup
+                        label="Full Handle"
+                        placeholder="Saifur Rahman"
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    />
+                    <InputGroup
+                        label="Account Type"
+                        disabled
+                        defaultValue={user?.role?.toUpperCase() || "USER"}
+                        helperText="Role permissions are managed by central command"
+                    />
                     <div className="md:col-span-2">
-                        <InputGroup label="Bio" placeholder="Tell us about yourself..." />
+                        <InputGroup
+                            label="Biographical Log"
+                            placeholder="Tactical fitness specialist..."
+                            value={formData.bio}
+                            onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
+                        />
                     </div>
                 </div>
 
                 <div className="pt-6 border-t border-border/50 flex justify-end">
-                    <Button icon={<Save className="w-4 h-4" />}>Save Changes</Button>
+                    <Button
+                        onClick={handleUpdate}
+                        disabled={loading}
+                        icon={<Save className="w-4 h-4" />}
+                    >
+                        {loading ? "Syncing..." : "Sync Profile"}
+                    </Button>
                 </div>
             </CardContent>
         </Card>
@@ -166,39 +217,133 @@ const ProfileSettings = ({ user }) => {
 
 /* --- Security Settings Sub-component --- */
 const SecuritySettings = () => {
+    const [loading, setLoading] = useState(false);
+    const [passwords, setPasswords] = useState({
+        currentPassword: "",
+        newPassword: "",
+        confirmPassword: ""
+    });
+
+    const handleUpdatePassword = async () => {
+        if (passwords.newPassword !== passwords.confirmPassword) {
+            return toast.error("New passwords do not match");
+        }
+        if (passwords.newPassword.length < 6) {
+            return toast.error("Password must be at least 6 characters");
+        }
+
+        try {
+            setLoading(true);
+            const res = await axiosInstance.patch("/users/change-password", {
+                currentPassword: passwords.currentPassword,
+                newPassword: passwords.newPassword
+            });
+
+            if (res.data.success) {
+                toast.success("Security credentials updated");
+                setPasswords({ currentPassword: "", newPassword: "", confirmPassword: "" });
+            }
+        } catch (error) {
+            toast.error(error.response?.data?.message || "Flash memory write error");
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
         <div className="space-y-6">
             <Card className="border-border/50 bg-card/50 backdrop-blur-xl rounded-3xl shadow-xl shadow-primary/5">
                 <CardHeader className="border-b border-border/50 pb-6">
-                    <CardTitle className="text-xl font-black tracking-tight">Security & Password</CardTitle>
+                    <CardTitle className="text-xl font-black tracking-tight uppercase">Encryption Keys</CardTitle>
+                    <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest mt-1">Rotate access credentials</p>
                 </CardHeader>
                 <CardContent className="pt-8 space-y-6">
                     <div className="space-y-4">
-                        <InputGroup label="Current Password" type="password" placeholder="••••••••" />
+                        <InputGroup
+                            label="Legacy Key"
+                            type="password"
+                            placeholder="••••••••"
+                            value={passwords.currentPassword}
+                            onChange={(e) => setPasswords({ ...passwords, currentPassword: e.target.value })}
+                        />
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <InputGroup label="New Password" type="password" placeholder="••••••••" />
-                            <InputGroup label="Confirm New Password" type="password" placeholder="••••••••" />
+                            <InputGroup
+                                label="New Vector"
+                                type="password"
+                                placeholder="••••••••"
+                                value={passwords.newPassword}
+                                onChange={(e) => setPasswords({ ...passwords, newPassword: e.target.value })}
+                            />
+                            <InputGroup
+                                label="Confirm Vector"
+                                type="password"
+                                placeholder="••••••••"
+                                value={passwords.confirmPassword}
+                                onChange={(e) => setPasswords({ ...passwords, confirmPassword: e.target.value })}
+                            />
                         </div>
                     </div>
                     <div className="pt-4 border-t border-border/50 flex justify-end">
-                        <Button variant="primary">Update Password</Button>
+                        <Button
+                            variant="primary"
+                            onClick={handleUpdatePassword}
+                            disabled={loading}
+                        >
+                            {loading ? "Encrypting..." : "Update Security"}
+                        </Button>
                     </div>
-                </CardContent>
-            </Card>
-
-            <Card className="border-red-500/20 bg-red-500/5 rounded-3xl overflow-hidden">
-                <CardContent className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                    <div className="space-y-1">
-                        <h4 className="text-red-500 font-bold flex items-center gap-2 text-lg">
-                            <AlertCircle className="w-5 h-5" />
-                            Danger Zone
-                        </h4>
-                        <p className="text-sm text-muted-foreground">Permanently delete your account and all associated data.</p>
-                    </div>
-                    <Button variant="danger" icon={<Trash2 className="w-4 h-4" />}>Delete Account</Button>
                 </CardContent>
             </Card>
         </div>
+    );
+};
+
+/* --- Management Settings Sub-component --- */
+const ManagementSettings = () => {
+    const router = useRouter();
+    const { mutate: logout } = useLogout();
+    const [loading, setLoading] = useState(false);
+
+    const handleDeleteAccount = async () => {
+        if (!confirm("CRITICAL WARNING: This operation will permanently purge all tactical data, workout logs, and community transmissions. This cannot be reversed. Proceed?")) return;
+
+        try {
+            setLoading(true);
+            const res = await axiosInstance.delete("/users/delete-account");
+            if (res.data.success) {
+                toast.success("Account Purged Successfully");
+                logout();
+                router.push("/");
+            }
+        } catch (error) {
+            toast.error(error.response?.data?.message || "Purge operation failed");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <Card className="border-red-500/20 bg-red-500/5 rounded-3xl overflow-hidden border">
+            <CardHeader className="border-b border-red-500/10">
+                <CardTitle className="text-xl font-black text-red-500 uppercase flex items-center gap-2">
+                    <AlertCircle className="w-5 h-5" /> Danger Zone
+                </CardTitle>
+            </CardHeader>
+            <CardContent className="p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="space-y-1">
+                    <h4 className="text-red-500 font-bold text-lg">Purge Account</h4>
+                    <p className="text-sm text-muted-foreground font-medium">Permanently delete your account and all associated biological and kinetic data from central servers.</p>
+                </div>
+                <Button
+                    variant="danger"
+                    icon={<Trash2 className="w-4 h-4" />}
+                    onClick={handleDeleteAccount}
+                    disabled={loading}
+                >
+                    {loading ? "Purging..." : "Execute Purge"}
+                </Button>
+            </CardContent>
+        </Card>
     );
 };
 

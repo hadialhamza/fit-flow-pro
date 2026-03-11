@@ -7,6 +7,14 @@ export const useCommunity = () => {
     const invalidateStories = () =>
         queryClient.invalidateQueries({ queryKey: ["community", "stories"] });
 
+    /** Fetch individual user stories */
+    const useUserStories = (userId) =>
+        useQuery({
+            queryKey: ["community", "stories", "user", userId],
+            queryFn: () => communityApi.fetchUserStories(userId),
+            enabled: !!userId,
+        });
+
     /** Fetch all stories */
     const useStories = () =>
         useQuery({
@@ -71,6 +79,7 @@ export const useCommunity = () => {
         });
 
     return {
+        useUserStories,
         useStories,
         useCreateStory,
         useUpdateStory,

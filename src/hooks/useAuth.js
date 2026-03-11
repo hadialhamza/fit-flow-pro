@@ -112,3 +112,14 @@ export const useUpdateProfile = () => {
     },
   });
 };
+// 9. Get Full Profile with Stats
+export const useFullProfile = () => {
+  return useQuery({
+    queryKey: ["userFullProfile"],
+    queryFn: async () => {
+      const { fetchFullProfile } = await import("@/api/user.api.js");
+      return await fetchFullProfile();
+    },
+    staleTime: 2 * 60 * 1000,
+  });
+};
