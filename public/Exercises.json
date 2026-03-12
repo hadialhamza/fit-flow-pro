@@ -1,0 +1,1426 @@
+[
+    {
+        "id": "ex_001",
+        "name": "Push Up",
+        "slug": "push-up",
+        "images": [
+            "/exercises/push-up-1.jpg",
+            "/exercises/push-up-2.jpg"
+        ],
+        "videoUrl": "/exercises/push-up.mp4",
+        "types": [
+            "Strength",
+            "Functional"
+        ],
+        "bodyParts": [
+            "Chest"
+        ],
+        "equipment": [
+            "Bodyweight"
+        ],
+        "difficulty": "Beginner",
+        "primaryMuscles": [
+            "Chest"
+        ],
+        "secondaryMuscles": [
+            "Triceps",
+            "Shoulders",
+            "Core"
+        ],
+        "description": "Push ups build upper body strength while improving core stability and shoulder endurance.",
+        "instructions": [
+            "Start in a high plank position with hands slightly wider than shoulders",
+            "Keep your body in a straight line from head to heels",
+            "Engage your core and glutes before starting the movement",
+            "Lower your chest toward the floor slowly",
+            "Keep elbows at roughly 45 degrees from your body",
+            "Lower until your chest is close to the ground",
+            "Pause briefly at the bottom",
+            "Push through your palms to raise your body",
+            "Return to the starting plank position",
+            "Maintain controlled breathing throughout the movement",
+            "Repeat for the desired number of repetitions"
+        ],
+        "tips": [
+            "Keep your neck neutral and eyes slightly forward",
+            "Do not let your hips sag",
+            "Do not flare your elbows too wide",
+            "Keep your core tight during the movement",
+            "Focus on slow controlled reps",
+            "If it feels too difficult perform push ups on knees",
+            "Keep your shoulders away from your ears",
+            "Breathe out while pushing upward",
+            "Warm up wrists and shoulders beforehand",
+            "Stop immediately if you feel shoulder pain"
+        ],
+        "sets": {
+            "beginner": "3 × 12",
+            "intermediate": "4 × 15",
+            "expert": "5 × 20"
+        }
+    },
+    {
+        "id": "ex_002",
+        "name": "Squat",
+        "slug": "squat",
+        "images": [
+            "/exercises/squat-1.jpg",
+            "/exercises/squat-2.jpg"
+        ],
+        "videoUrl": "/exercises/squat.mp4",
+        "types": [
+            "Strength",
+            "Functional"
+        ],
+        "bodyParts": [
+            "Legs"
+        ],
+        "equipment": [
+            "Bodyweight",
+            "Barbell"
+        ],
+        "difficulty": "Beginner",
+        "primaryMuscles": [
+            "Quadriceps",
+            "Glutes"
+        ],
+        "secondaryMuscles": [
+            "Hamstrings",
+            "Core",
+            "Calves"
+        ],
+        "description": "Squats strengthen the lower body while improving balance, mobility and overall functional strength.",
+        "instructions": [
+            "Stand with feet shoulder width apart",
+            "Point toes slightly outward",
+            "Keep chest lifted and back straight",
+            "Engage your core before descending",
+            "Push hips back as if sitting on a chair",
+            "Bend your knees while lowering your body",
+            "Lower until thighs are parallel to the floor",
+            "Keep knees aligned with your toes",
+            "Pause briefly at the bottom",
+            "Push through your heels to stand up",
+            "Return to the starting position"
+        ],
+        "tips": [
+            "Keep weight on your heels",
+            "Avoid letting knees collapse inward",
+            "Maintain neutral spine throughout",
+            "Look straight ahead not down",
+            "Start with bodyweight before adding load",
+            "Warm up hips and ankles",
+            "Move slowly and under control",
+            "Engage glutes when standing up",
+            "Avoid bouncing at the bottom",
+            "Stop if you feel knee pain"
+        ],
+        "sets": {
+            "beginner": "3 × 12",
+            "intermediate": "4 × 10",
+            "expert": "5 × 8"
+        }
+    },
+    {
+        "id": "ex_003",
+        "name": "Pull Up",
+        "slug": "pull-up",
+        "images": [
+            "/exercises/pullup-1.jpg",
+            "/exercises/pullup-2.jpg"
+        ],
+        "videoUrl": "/exercises/pullup.mp4",
+        "types": [
+            "Strength"
+        ],
+        "bodyParts": [
+            "Back"
+        ],
+        "equipment": [
+            "Pull-up Bar"
+        ],
+        "difficulty": "Intermediate",
+        "primaryMuscles": [
+            "Latissimus Dorsi"
+        ],
+        "secondaryMuscles": [
+            "Biceps",
+            "Forearms",
+            "Shoulders",
+            "Core"
+        ],
+        "description": "Pull ups develop strong back muscles and improve upper body pulling strength.",
+        "instructions": [
+            "Grip the pull-up bar slightly wider than shoulder width",
+            "Hang with arms fully extended",
+            "Engage your core and shoulders",
+            "Pull your shoulder blades down and back",
+            "Begin pulling your body upward",
+            "Lead the movement with your chest",
+            "Pull until your chin passes the bar",
+            "Pause briefly at the top",
+            "Lower yourself slowly with control",
+            "Return to a full hang",
+            "Repeat for desired reps"
+        ],
+        "tips": [
+            "Avoid swinging your body",
+            "Keep legs slightly bent behind you",
+            "Engage lats before pulling",
+            "Focus on controlled descent",
+            "Use resistance bands if needed",
+            "Avoid jerking motions",
+            "Breathe out while pulling up",
+            "Warm up shoulders beforehand",
+            "Do not strain your neck",
+            "Build strength gradually"
+        ],
+        "sets": {
+            "beginner": "3 × 6",
+            "intermediate": "4 × 8",
+            "expert": "5 × 10"
+        }
+    },
+    {
+        "id": "ex_004",
+        "name": "Plank",
+        "slug": "plank",
+        "images": [
+            "/exercises/plank-1.jpg",
+            "/exercises/plank-2.jpg"
+        ],
+        "videoUrl": "/exercises/plank.mp4",
+        "types": [
+            "Core",
+            "Functional"
+        ],
+        "bodyParts": [
+            "Core"
+        ],
+        "equipment": [
+            "Bodyweight"
+        ],
+        "difficulty": "Beginner",
+        "primaryMuscles": [
+            "Core"
+        ],
+        "secondaryMuscles": [
+            "Shoulders",
+            "Glutes"
+        ],
+        "description": "Planks strengthen the core while improving stability and posture.",
+        "instructions": [
+            "Start in a forearm plank position",
+            "Place elbows under shoulders",
+            "Extend legs behind you",
+            "Keep body in straight line",
+            "Engage core and glutes",
+            "Avoid arching your lower back",
+            "Hold the position steadily",
+            "Keep breathing normally",
+            "Maintain shoulder stability",
+            "Continue holding for desired time"
+        ],
+        "tips": [
+            "Keep your hips level",
+            "Do not hold your breath",
+            "Engage glutes to support spine",
+            "Look slightly forward",
+            "Start with shorter durations",
+            "Increase time gradually",
+            "Keep shoulders stable",
+            "Avoid letting hips drop",
+            "Focus on full body tension",
+            "Stop if lower back pain occurs"
+        ],
+        "sets": {
+            "beginner": "3 × 30 sec",
+            "intermediate": "4 × 45 sec",
+            "expert": "5 × 60 sec"
+        }
+    },
+    {
+        "id": "ex_005",
+        "name": "Bench Press",
+        "slug": "bench-press",
+        "images": [
+            "/exercises/bench-press-1.jpg",
+            "/exercises/bench-press-2.jpg"
+        ],
+        "videoUrl": "/exercises/bench-press.mp4",
+        "types": [
+            "Strength"
+        ],
+        "bodyParts": [
+            "Chest"
+        ],
+        "equipment": [
+            "Barbell",
+            "Bench"
+        ],
+        "difficulty": "Intermediate",
+        "primaryMuscles": [
+            "Chest"
+        ],
+        "secondaryMuscles": [
+            "Triceps",
+            "Shoulders"
+        ],
+        "description": "Bench press is a compound exercise that builds upper body strength and muscle mass.",
+        "instructions": [
+            "Lie flat on a bench with feet planted on the floor",
+            "Grip the bar slightly wider than shoulder width",
+            "Unrack the bar and hold it above your chest",
+            "Keep wrists straight and elbows slightly tucked",
+            "Lower the bar slowly toward your chest",
+            "Touch the bar lightly on your chest",
+            "Pause briefly at the bottom",
+            "Press the bar upward using chest strength",
+            "Extend arms without locking elbows harshly",
+            "Keep shoulder blades retracted",
+            "Return to starting position"
+        ],
+        "tips": [
+            "Keep your feet firmly planted",
+            "Avoid bouncing the bar off your chest",
+            "Use a spotter when lifting heavy",
+            "Maintain tight core throughout",
+            "Do not flare elbows too wide",
+            "Control the bar path",
+            "Warm up shoulders properly",
+            "Start with lighter weight",
+            "Breathe out when pushing",
+            "Stop if shoulder pain occurs"
+        ],
+        "sets": {
+            "beginner": "3 × 10",
+            "intermediate": "4 × 8",
+            "expert": "5 × 6"
+        }
+    },
+    {
+        "id": "ex_006",
+        "name": "Deadlift",
+        "slug": "deadlift",
+        "images": [
+            "/exercises/deadlift-1.jpg",
+            "/exercises/deadlift-2.jpg"
+        ],
+        "videoUrl": "/exercises/deadlift.mp4",
+        "types": [
+            "Strength",
+            "Functional"
+        ],
+        "bodyParts": [
+            "Back"
+        ],
+        "equipment": [
+            "Barbell"
+        ],
+        "difficulty": "Intermediate",
+        "primaryMuscles": [
+            "Glutes",
+            "Hamstrings"
+        ],
+        "secondaryMuscles": [
+            "Lower Back",
+            "Core",
+            "Forearms"
+        ],
+        "description": "Deadlifts build total body strength and are one of the most effective compound movements.",
+        "instructions": [
+            "Stand with feet hip width apart",
+            "Position the barbell over mid foot",
+            "Bend at hips and knees to grab the bar",
+            "Keep your back straight",
+            "Engage your core and lats",
+            "Push through your heels",
+            "Lift the bar while extending hips",
+            "Keep the bar close to your body",
+            "Stand fully upright at the top",
+            "Lower the bar slowly with control",
+            "Return the bar to the floor"
+        ],
+        "tips": [
+            "Maintain neutral spine",
+            "Do not round your back",
+            "Keep the bar close to legs",
+            "Engage glutes at the top",
+            "Warm up hamstrings first",
+            "Lift with legs not lower back",
+            "Use proper grip strength",
+            "Focus on controlled movement",
+            "Avoid jerking the bar",
+            "Stop if lower back pain occurs"
+        ],
+        "sets": {
+            "beginner": "3 × 8",
+            "intermediate": "4 × 6",
+            "expert": "5 × 5"
+        }
+    },
+    {
+        "id": "ex_007",
+        "name": "Lunges",
+        "slug": "lunges",
+        "images": [
+            "/exercises/lunges-1.jpg",
+            "/exercises/lunges-2.jpg"
+        ],
+        "videoUrl": "/exercises/lunges.mp4",
+        "types": [
+            "Strength",
+            "Functional"
+        ],
+        "bodyParts": [
+            "Legs"
+        ],
+        "equipment": [
+            "Bodyweight",
+            "Dumbbell"
+        ],
+        "difficulty": "Beginner",
+        "primaryMuscles": [
+            "Quadriceps",
+            "Glutes"
+        ],
+        "secondaryMuscles": [
+            "Hamstrings",
+            "Calves",
+            "Core"
+        ],
+        "description": "Lunges improve lower body strength, balance and coordination.",
+        "instructions": [
+            "Stand upright with feet hip width apart",
+            "Step forward with one leg",
+            "Lower hips until both knees bend",
+            "Keep front knee above ankle",
+            "Lower back knee toward floor",
+            "Keep torso upright",
+            "Pause briefly at the bottom",
+            "Push through the front heel",
+            "Return to starting position",
+            "Repeat on opposite leg",
+            "Continue alternating legs"
+        ],
+        "tips": [
+            "Keep core engaged",
+            "Maintain upright posture",
+            "Avoid leaning forward",
+            "Do not let knee collapse inward",
+            "Take controlled steps",
+            "Use dumbbells for progression",
+            "Warm up hips beforehand",
+            "Move slowly and steadily",
+            "Breathe consistently",
+            "Focus on balance"
+        ],
+        "sets": {
+            "beginner": "3 × 12 each leg",
+            "intermediate": "4 × 12",
+            "expert": "5 × 15"
+        }
+    },
+    {
+        "id": "ex_008",
+        "name": "Burpees",
+        "slug": "burpees",
+        "images": [
+            "/exercises/burpees-1.jpg",
+            "/exercises/burpees-2.jpg"
+        ],
+        "videoUrl": "/exercises/burpees.mp4",
+        "types": [
+            "Cardio",
+            "HIIT",
+            "Functional"
+        ],
+        "bodyParts": [
+            "Full Body"
+        ],
+        "equipment": [
+            "Bodyweight"
+        ],
+        "difficulty": "Intermediate",
+        "primaryMuscles": [
+            "Full Body"
+        ],
+        "secondaryMuscles": [
+            "Core",
+            "Legs",
+            "Chest"
+        ],
+        "description": "Burpees are a full body movement that builds endurance and cardiovascular fitness.",
+        "instructions": [
+            "Start standing upright",
+            "Lower into a squat position",
+            "Place hands on the floor",
+            "Jump feet back into plank",
+            "Perform a push up",
+            "Jump feet back toward hands",
+            "Explode upward into a jump",
+            "Reach arms overhead",
+            "Land softly with bent knees",
+            "Return to standing",
+            "Repeat rapidly"
+        ],
+        "tips": [
+            "Keep movement smooth",
+            "Land softly to protect joints",
+            "Maintain breathing rhythm",
+            "Engage your core",
+            "Do not rush sloppy reps",
+            "Warm up knees and ankles",
+            "Start slow then increase speed",
+            "Stay hydrated",
+            "Focus on full range of motion",
+            "Stop if dizziness occurs"
+        ],
+        "sets": {
+            "beginner": "3 × 10",
+            "intermediate": "4 × 15",
+            "expert": "5 × 20"
+        }
+    },
+    {
+        "id": "ex_009",
+        "name": "Mountain Climbers",
+        "slug": "mountain-climbers",
+        "images": [
+            "/exercises/mountain-climbers-1.jpg",
+            "/exercises/mountain-climbers-2.jpg"
+        ],
+        "videoUrl": "/exercises/mountain-climbers.mp4",
+        "types": [
+            "Cardio",
+            "HIIT"
+        ],
+        "bodyParts": [
+            "Core"
+        ],
+        "equipment": [
+            "Bodyweight"
+        ],
+        "difficulty": "Intermediate",
+        "primaryMuscles": [
+            "Core"
+        ],
+        "secondaryMuscles": [
+            "Shoulders",
+            "Legs"
+        ],
+        "description": "Mountain climbers increase heart rate while strengthening the core and shoulders.",
+        "instructions": [
+            "Start in a high plank position",
+            "Keep hands directly under shoulders",
+            "Engage your core",
+            "Drive one knee toward your chest",
+            "Quickly switch legs",
+            "Keep hips level",
+            "Maintain steady pace",
+            "Keep shoulders stable",
+            "Continue alternating legs",
+            "Maintain breathing rhythm",
+            "Repeat for duration"
+        ],
+        "tips": [
+            "Do not bounce excessively",
+            "Keep your back flat",
+            "Engage core muscles",
+            "Focus on fast but controlled movement",
+            "Warm up wrists first",
+            "Maintain plank posture",
+            "Avoid letting hips rise too high",
+            "Increase speed gradually",
+            "Breathe steadily",
+            "Stop if wrists hurt"
+        ],
+        "sets": {
+            "beginner": "3 × 30 sec",
+            "intermediate": "4 × 40 sec",
+            "expert": "5 × 60 sec"
+        }
+    },
+    {
+        "id": "ex_010",
+        "name": "Shoulder Press",
+        "slug": "shoulder-press",
+        "images": [
+            "/exercises/shoulder-press-1.jpg",
+            "/exercises/shoulder-press-2.jpg"
+        ],
+        "videoUrl": "/exercises/shoulder-press.mp4",
+        "types": [
+            "Strength"
+        ],
+        "bodyParts": [
+            "Shoulders"
+        ],
+        "equipment": [
+            "Dumbbell",
+            "Barbell"
+        ],
+        "difficulty": "Intermediate",
+        "primaryMuscles": [
+            "Deltoids"
+        ],
+        "secondaryMuscles": [
+            "Triceps",
+            "Upper Chest"
+        ],
+        "description": "Shoulder press strengthens the shoulders and improves upper body pressing power.",
+        "instructions": [
+            "Hold dumbbells at shoulder height",
+            "Stand with feet shoulder width apart",
+            "Engage your core",
+            "Press weights upward",
+            "Extend arms overhead",
+            "Do not lock elbows harshly",
+            "Lower weights slowly",
+            "Return to shoulder level",
+            "Maintain upright posture",
+            "Control breathing",
+            "Repeat movement"
+        ],
+        "tips": [
+            "Keep core tight",
+            "Avoid arching lower back",
+            "Use lighter weights first",
+            "Move through full range",
+            "Warm up shoulders beforehand",
+            "Keep wrists straight",
+            "Control both upward and downward motion",
+            "Breathe out when pressing",
+            "Avoid swinging weights",
+            "Stop if shoulder pain occurs"
+        ],
+        "sets": {
+            "beginner": "3 × 10",
+            "intermediate": "4 × 8",
+            "expert": "5 × 6"
+        }
+    },
+    {
+        "id": "ex_011",
+        "name": "Bicep Curl",
+        "slug": "bicep-curl",
+        "images": [
+            "/exercises/bicep-curl-1.jpg",
+            "/exercises/bicep-curl-2.jpg"
+        ],
+        "videoUrl": "/exercises/bicep-curl.mp4",
+        "types": [
+            "Strength"
+        ],
+        "bodyParts": [
+            "Arms"
+        ],
+        "equipment": [
+            "Dumbbell",
+            "Barbell"
+        ],
+        "difficulty": "Beginner",
+        "primaryMuscles": [
+            "Biceps"
+        ],
+        "secondaryMuscles": [
+            "Forearms"
+        ],
+        "description": "Bicep curls isolate and strengthen the biceps muscles of the upper arm.",
+        "instructions": [
+            "Stand with dumbbells at your sides",
+            "Keep elbows close to your torso",
+            "Rotate palms forward",
+            "Curl the weights upward",
+            "Squeeze biceps at the top",
+            "Pause briefly",
+            "Lower weights slowly",
+            "Maintain control throughout",
+            "Keep elbows stationary",
+            "Return to starting position",
+            "Repeat"
+        ],
+        "tips": [
+            "Avoid swinging your body",
+            "Keep elbows fixed",
+            "Focus on muscle contraction",
+            "Use full range of motion",
+            "Breathe steadily",
+            "Start with lighter weights",
+            "Do not rush reps",
+            "Keep wrists neutral",
+            "Warm up arms before exercise",
+            "Stop if elbow pain occurs"
+        ],
+        "sets": {
+            "beginner": "3 × 12",
+            "intermediate": "4 × 10",
+            "expert": "5 × 8"
+        }
+    },
+    {
+        "id": "ex_012",
+        "name": "Tricep Dips",
+        "slug": "tricep-dips",
+        "images": [
+            "/exercises/tricep-dips-1.jpg",
+            "/exercises/tricep-dips-2.jpg"
+        ],
+        "videoUrl": "/exercises/tricep-dips.mp4",
+        "types": [
+            "Strength"
+        ],
+        "bodyParts": [
+            "Arms"
+        ],
+        "equipment": [
+            "Bench",
+            "Bodyweight"
+        ],
+        "difficulty": "Intermediate",
+        "primaryMuscles": [
+            "Triceps"
+        ],
+        "secondaryMuscles": [
+            "Shoulders",
+            "Chest"
+        ],
+        "description": "Tricep dips effectively target the triceps and improve arm strength.",
+        "instructions": [
+            "Sit on a bench with hands beside hips",
+            "Grip the edge of the bench",
+            "Extend legs forward",
+            "Lift hips off the bench",
+            "Bend elbows to lower body",
+            "Lower until elbows reach 90 degrees",
+            "Pause briefly",
+            "Push through palms to raise body",
+            "Extend arms again",
+            "Keep shoulders stable",
+            "Repeat movement"
+        ],
+        "tips": [
+            "Keep elbows pointing backward",
+            "Avoid locking elbows harshly",
+            "Keep shoulders down",
+            "Control descent",
+            "Warm up elbows beforehand",
+            "Keep back close to bench",
+            "Do not drop too low",
+            "Breathe steadily",
+            "Maintain stable posture",
+            "Stop if shoulder discomfort occurs"
+        ],
+        "sets": {
+            "beginner": "3 × 10",
+            "intermediate": "4 × 12",
+            "expert": "5 × 15"
+        }
+    },
+    {
+        "id": "ex_013",
+        "name": "Leg Press",
+        "slug": "leg-press",
+        "images": [
+            "/exercises/leg-press-1.jpg",
+            "/exercises/leg-press-2.jpg"
+        ],
+        "videoUrl": "/exercises/leg-press.mp4",
+        "types": [
+            "Strength"
+        ],
+        "bodyParts": [
+            "Legs"
+        ],
+        "equipment": [
+            "Machine"
+        ],
+        "difficulty": "Beginner",
+        "primaryMuscles": [
+            "Quadriceps"
+        ],
+        "secondaryMuscles": [
+            "Glutes",
+            "Hamstrings",
+            "Calves"
+        ],
+        "description": "Leg press is a machine-based exercise that develops strong quadriceps and lower body strength.",
+        "instructions": [
+            "Sit on the leg press machine",
+            "Place feet shoulder width on the platform",
+            "Grip the side handles",
+            "Unlock the safety handles",
+            "Lower the platform slowly",
+            "Keep knees aligned with toes",
+            "Lower until knees reach 90 degrees",
+            "Pause briefly",
+            "Push the platform away through heels",
+            "Extend legs without locking knees",
+            "Return to starting position"
+        ],
+        "tips": [
+            "Keep your lower back pressed against the seat",
+            "Avoid locking knees at the top",
+            "Use controlled movement",
+            "Start with lighter weight",
+            "Warm up knees beforehand",
+            "Do not place feet too low on the platform",
+            "Keep core engaged",
+            "Breathe steadily",
+            "Avoid bouncing the platform",
+            "Increase weight gradually"
+        ],
+        "sets": {
+            "beginner": "3 × 12",
+            "intermediate": "4 × 10",
+            "expert": "5 × 8"
+        }
+    },
+    {
+        "id": "ex_014",
+        "name": "Glute Bridge",
+        "slug": "glute-bridge",
+        "images": [
+            "/exercises/glute-bridge-1.jpg",
+            "/exercises/glute-bridge-2.jpg"
+        ],
+        "videoUrl": "/exercises/glute-bridge.mp4",
+        "types": [
+            "Strength",
+            "Functional"
+        ],
+        "bodyParts": [
+            "Glutes"
+        ],
+        "equipment": [
+            "Bodyweight",
+            "Barbell"
+        ],
+        "difficulty": "Beginner",
+        "primaryMuscles": [
+            "Glutes"
+        ],
+        "secondaryMuscles": [
+            "Hamstrings",
+            "Core"
+        ],
+        "description": "Glute bridges activate and strengthen the glutes while improving hip stability.",
+        "instructions": [
+            "Lie on your back with knees bent",
+            "Place feet flat on the floor",
+            "Keep arms by your sides",
+            "Engage your core",
+            "Press through your heels",
+            "Lift hips toward the ceiling",
+            "Squeeze glutes at the top",
+            "Pause briefly",
+            "Lower hips slowly",
+            "Return to the floor",
+            "Repeat movement"
+        ],
+        "tips": [
+            "Keep your spine neutral",
+            "Do not overarch your back",
+            "Drive through your heels",
+            "Squeeze glutes at the top",
+            "Warm up hips before starting",
+            "Move slowly and controlled",
+            "Keep knees aligned",
+            "Maintain steady breathing",
+            "Add weight for progression",
+            "Stop if lower back discomfort occurs"
+        ],
+        "sets": {
+            "beginner": "3 × 15",
+            "intermediate": "4 × 12",
+            "expert": "5 × 10"
+        }
+    },
+    {
+        "id": "ex_015",
+        "name": "Russian Twist",
+        "slug": "russian-twist",
+        "images": [
+            "/exercises/russian-twist-1.jpg",
+            "/exercises/russian-twist-2.jpg"
+        ],
+        "videoUrl": "/exercises/russian-twist.mp4",
+        "types": [
+            "Core",
+            "Functional"
+        ],
+        "bodyParts": [
+            "Core"
+        ],
+        "equipment": [
+            "Bodyweight",
+            "Medicine Ball"
+        ],
+        "difficulty": "Intermediate",
+        "primaryMuscles": [
+            "Obliques"
+        ],
+        "secondaryMuscles": [
+            "Abs",
+            "Hip Flexors"
+        ],
+        "description": "Russian twists strengthen the oblique muscles and improve rotational core stability.",
+        "instructions": [
+            "Sit on the floor with knees bent",
+            "Lean slightly backward",
+            "Lift feet slightly off the floor",
+            "Hold weight or medicine ball",
+            "Engage your core",
+            "Rotate torso to the right",
+            "Touch the floor beside your hip",
+            "Rotate to the left side",
+            "Keep movements controlled",
+            "Continue alternating sides",
+            "Maintain steady breathing"
+        ],
+        "tips": [
+            "Keep your core tight",
+            "Avoid rounding your back",
+            "Move slowly and controlled",
+            "Do not swing arms excessively",
+            "Start without weight if beginner",
+            "Keep shoulders relaxed",
+            "Breathe consistently",
+            "Focus on oblique contraction",
+            "Warm up your core first",
+            "Stop if lower back pain occurs"
+        ],
+        "sets": {
+            "beginner": "3 × 20",
+            "intermediate": "4 × 24",
+            "expert": "5 × 30"
+        }
+    },
+    {
+        "id": "ex_016",
+        "name": "Jump Rope",
+        "slug": "jump-rope",
+        "images": [
+            "/exercises/jump-rope-1.jpg",
+            "/exercises/jump-rope-2.jpg"
+        ],
+        "videoUrl": "/exercises/jump-rope.mp4",
+        "types": [
+            "Cardio",
+            "HIIT"
+        ],
+        "bodyParts": [
+            "Full Body"
+        ],
+        "equipment": [
+            "Jump Rope"
+        ],
+        "difficulty": "Beginner",
+        "primaryMuscles": [
+            "Calves"
+        ],
+        "secondaryMuscles": [
+            "Shoulders",
+            "Core"
+        ],
+        "description": "Jump rope improves cardiovascular fitness, coordination and agility.",
+        "instructions": [
+            "Hold rope handles firmly",
+            "Stand with feet together",
+            "Rotate rope using wrists",
+            "Jump lightly as rope passes",
+            "Keep jumps low to the ground",
+            "Maintain steady rhythm",
+            "Land softly on balls of feet",
+            "Continue rotating rope",
+            "Maintain upright posture",
+            "Breathe steadily",
+            "Repeat continuously"
+        ],
+        "tips": [
+            "Keep jumps small and controlled",
+            "Use wrists not arms",
+            "Wear supportive shoes",
+            "Warm up calves first",
+            "Maintain rhythm",
+            "Avoid jumping too high",
+            "Focus on coordination",
+            "Stay relaxed",
+            "Increase speed gradually",
+            "Stop if you feel calf strain"
+        ],
+        "sets": {
+            "beginner": "3 × 60 sec",
+            "intermediate": "4 × 90 sec",
+            "expert": "5 × 120 sec"
+        }
+    },
+    {
+        "id": "ex_017",
+        "name": "Box Jump",
+        "slug": "box-jump",
+        "images": [
+            "/exercises/box-jump-1.jpg",
+            "/exercises/box-jump-2.jpg"
+        ],
+        "videoUrl": "/exercises/box-jump.mp4",
+        "types": [
+            "HIIT",
+            "Functional"
+        ],
+        "bodyParts": [
+            "Legs"
+        ],
+        "equipment": [
+            "Box"
+        ],
+        "difficulty": "Intermediate",
+        "primaryMuscles": [
+            "Quadriceps",
+            "Glutes"
+        ],
+        "secondaryMuscles": [
+            "Hamstrings",
+            "Calves",
+            "Core"
+        ],
+        "description": "Box jumps develop explosive lower body power and athletic performance.",
+        "instructions": [
+            "Stand facing a sturdy box",
+            "Place feet shoulder width apart",
+            "Bend knees slightly",
+            "Swing arms backward",
+            "Explode upward into a jump",
+            "Land softly on the box",
+            "Absorb landing with bent knees",
+            "Stand upright on the box",
+            "Step down carefully",
+            "Reset your stance",
+            "Repeat"
+        ],
+        "tips": [
+            "Choose a stable box",
+            "Land softly",
+            "Engage your core",
+            "Avoid locking knees",
+            "Warm up legs first",
+            "Start with lower box height",
+            "Use arms for momentum",
+            "Maintain balance",
+            "Do not rush repetitions",
+            "Stop if knees feel unstable"
+        ],
+        "sets": {
+            "beginner": "3 × 8",
+            "intermediate": "4 × 10",
+            "expert": "5 × 12"
+        }
+    },
+    {
+        "id": "ex_018",
+        "name": "Side Plank",
+        "slug": "side-plank",
+        "images": [
+            "/exercises/side-plank-1.jpg",
+            "/exercises/side-plank-2.jpg"
+        ],
+        "videoUrl": "/exercises/side-plank.mp4",
+        "types": [
+            "Core",
+            "Balance"
+        ],
+        "bodyParts": [
+            "Core"
+        ],
+        "equipment": [
+            "Bodyweight"
+        ],
+        "difficulty": "Intermediate",
+        "primaryMuscles": [
+            "Obliques"
+        ],
+        "secondaryMuscles": [
+            "Shoulders",
+            "Glutes"
+        ],
+        "description": "Side planks target the oblique muscles while improving lateral core stability.",
+        "instructions": [
+            "Lie on one side",
+            "Place elbow under shoulder",
+            "Stack feet on top of each other",
+            "Engage your core",
+            "Lift hips off the ground",
+            "Form a straight line with body",
+            "Hold the position",
+            "Keep shoulders stable",
+            "Maintain breathing",
+            "Lower hips slowly",
+            "Switch sides"
+        ],
+        "tips": [
+            "Keep hips lifted",
+            "Avoid leaning forward",
+            "Engage obliques strongly",
+            "Start with bent knees if needed",
+            "Maintain straight posture",
+            "Breathe normally",
+            "Warm up shoulders",
+            "Focus on stability",
+            "Do not rush",
+            "Stop if shoulder discomfort occurs"
+        ],
+        "sets": {
+            "beginner": "3 × 30 sec",
+            "intermediate": "4 × 45 sec",
+            "expert": "5 × 60 sec"
+        }
+    },
+    {
+        "id": "ex_019",
+        "name": "Arnold Press",
+        "slug": "arnold-press",
+        "images": [
+            "/exercises/arnold-press-1.jpg",
+            "/exercises/arnold-press-2.jpg"
+        ],
+        "videoUrl": "/exercises/arnold-press.mp4",
+        "types": [
+            "Strength"
+        ],
+        "bodyParts": [
+            "Shoulders"
+        ],
+        "equipment": [
+            "Dumbbell"
+        ],
+        "difficulty": "Intermediate",
+        "primaryMuscles": [
+            "Deltoids"
+        ],
+        "secondaryMuscles": [
+            "Triceps",
+            "Upper Chest"
+        ],
+        "description": "Arnold press targets the shoulders through a larger range of motion than standard presses.",
+        "instructions": [
+            "Hold dumbbells in front of shoulders",
+            "Palms facing your body",
+            "Rotate palms outward",
+            "Press dumbbells overhead",
+            "Extend arms fully",
+            "Pause briefly",
+            "Lower weights slowly",
+            "Rotate palms inward",
+            "Return to starting position",
+            "Maintain control",
+            "Repeat movement"
+        ],
+        "tips": [
+            "Keep core engaged",
+            "Avoid arching lower back",
+            "Move slowly and controlled",
+            "Use moderate weight",
+            "Warm up shoulders first",
+            "Maintain stable posture",
+            "Breathe steadily",
+            "Keep wrists neutral",
+            "Avoid swinging arms",
+            "Stop if shoulder pain occurs"
+        ],
+        "sets": {
+            "beginner": "3 × 10",
+            "intermediate": "4 × 8",
+            "expert": "5 × 6"
+        }
+    },
+    {
+        "id": "ex_020",
+        "name": "Hammer Curl",
+        "slug": "hammer-curl",
+        "images": [
+            "/exercises/hammer-curl-1.jpg",
+            "/exercises/hammer-curl-2.jpg"
+        ],
+        "videoUrl": "/exercises/hammer-curl.mp4",
+        "types": [
+            "Strength"
+        ],
+        "bodyParts": [
+            "Arms"
+        ],
+        "equipment": [
+            "Dumbbell"
+        ],
+        "difficulty": "Beginner",
+        "primaryMuscles": [
+            "Biceps"
+        ],
+        "secondaryMuscles": [
+            "Forearms"
+        ],
+        "description": "Hammer curls build stronger biceps and forearms.",
+        "instructions": [
+            "Stand with dumbbells at sides",
+            "Palms facing your body",
+            "Keep elbows close",
+            "Curl weights upward",
+            "Squeeze biceps",
+            "Pause briefly",
+            "Lower weights slowly",
+            "Maintain neutral grip",
+            "Control movement",
+            "Return to starting position",
+            "Repeat"
+        ],
+        "tips": [
+            "Avoid swinging your torso",
+            "Keep elbows fixed",
+            "Move slowly",
+            "Focus on contraction",
+            "Breathe steadily",
+            "Warm up arms",
+            "Use moderate weights",
+            "Avoid jerking motion",
+            "Keep posture upright",
+            "Stop if elbow discomfort occurs"
+        ],
+        "sets": {
+            "beginner": "3 × 12",
+            "intermediate": "4 × 10",
+            "expert": "5 × 8"
+        }
+    },
+    {
+        "id": "ex_021",
+        "name": "Calf Raises",
+        "slug": "calf-raises",
+        "images": [
+            "/exercises/calf-raises-1.jpg",
+            "/exercises/calf-raises-2.jpg"
+        ],
+        "videoUrl": "/exercises/calf-raises.mp4",
+        "types": [
+            "Strength"
+        ],
+        "bodyParts": [
+            "Legs"
+        ],
+        "equipment": [
+            "Bodyweight",
+            "Dumbbell"
+        ],
+        "difficulty": "Beginner",
+        "primaryMuscles": [
+            "Calves"
+        ],
+        "secondaryMuscles": [
+            "Ankles"
+        ],
+        "description": "Calf raises strengthen the calf muscles and improve ankle stability.",
+        "instructions": [
+            "Stand upright with feet hip width apart",
+            "Engage your core",
+            "Lift heels off the ground",
+            "Rise onto the balls of your feet",
+            "Pause briefly at the top",
+            "Squeeze calf muscles",
+            "Lower heels slowly",
+            "Return to the floor",
+            "Maintain balance",
+            "Repeat movement",
+            "Control tempo"
+        ],
+        "tips": [
+            "Move slowly",
+            "Use support if needed",
+            "Focus on full range",
+            "Do not bounce",
+            "Warm up ankles",
+            "Breathe steadily",
+            "Keep knees slightly bent",
+            "Maintain balance",
+            "Increase reps gradually",
+            "Stop if ankle pain occurs"
+        ],
+        "sets": {
+            "beginner": "3 × 15",
+            "intermediate": "4 × 20",
+            "expert": "5 × 25"
+        }
+    },
+    {
+        "id": "ex_022",
+        "name": "Leg Raises",
+        "slug": "leg-raises",
+        "images": [
+            "/exercises/leg-raises-1.jpg",
+            "/exercises/leg-raises-2.jpg"
+        ],
+        "videoUrl": "/exercises/leg-raises.mp4",
+        "types": [
+            "Core"
+        ],
+        "bodyParts": [
+            "Abs"
+        ],
+        "equipment": [
+            "Bodyweight"
+        ],
+        "difficulty": "Beginner",
+        "primaryMuscles": [
+            "Lower Abs"
+        ],
+        "secondaryMuscles": [
+            "Hip Flexors"
+        ],
+        "description": "Leg raises target the lower abdominal muscles and strengthen the core.",
+        "instructions": [
+            "Lie flat on your back",
+            "Place hands beside hips",
+            "Extend legs straight",
+            "Engage core muscles",
+            "Lift legs upward",
+            "Raise until hips slightly lift",
+            "Pause briefly",
+            "Lower legs slowly",
+            "Keep lower back pressed down",
+            "Return to starting position",
+            "Repeat"
+        ],
+        "tips": [
+            "Avoid arching lower back",
+            "Move slowly",
+            "Engage core fully",
+            "Breathe steadily",
+            "Keep legs straight",
+            "Warm up abs beforehand",
+            "Do not drop legs quickly",
+            "Maintain control",
+            "Start with bent knees if needed",
+            "Stop if back discomfort occurs"
+        ],
+        "sets": {
+            "beginner": "3 × 12",
+            "intermediate": "4 × 15",
+            "expert": "5 × 20"
+        }
+    },
+    {
+        "id": "ex_023",
+        "name": "Wall Sit",
+        "slug": "wall-sit",
+        "images": [
+            "/exercises/wall-sit-1.jpg",
+            "/exercises/wall-sit-2.jpg"
+        ],
+        "videoUrl": "/exercises/wall-sit.mp4",
+        "types": [
+            "Strength",
+            "Isometric"
+        ],
+        "bodyParts": [
+            "Legs"
+        ],
+        "equipment": [
+            "Bodyweight"
+        ],
+        "difficulty": "Beginner",
+        "primaryMuscles": [
+            "Quadriceps"
+        ],
+        "secondaryMuscles": [
+            "Glutes",
+            "Hamstrings"
+        ],
+        "description": "Wall sits build lower body endurance through isometric contraction.",
+        "instructions": [
+            "Stand against a wall",
+            "Slide down until knees reach 90 degrees",
+            "Keep back flat against wall",
+            "Place hands at sides",
+            "Engage core",
+            "Hold the seated position",
+            "Keep knees aligned with toes",
+            "Maintain breathing",
+            "Hold for desired duration",
+            "Push through heels to stand",
+            "Return to starting position"
+        ],
+        "tips": [
+            "Keep your back flat",
+            "Avoid leaning forward",
+            "Breathe steadily",
+            "Warm up legs first",
+            "Hold steady posture",
+            "Increase duration gradually",
+            "Keep knees stable",
+            "Focus on endurance",
+            "Engage core muscles",
+            "Stop if knee pain occurs"
+        ],
+        "sets": {
+            "beginner": "3 × 30 sec",
+            "intermediate": "4 × 45 sec",
+            "expert": "5 × 60 sec"
+        }
+    },
+    {
+        "id": "ex_024",
+        "name": "High Knees",
+        "slug": "high-knees",
+        "images": [
+            "/exercises/high-knees-1.jpg",
+            "/exercises/high-knees-2.jpg"
+        ],
+        "videoUrl": "/exercises/high-knees.mp4",
+        "types": [
+            "Cardio",
+            "HIIT"
+        ],
+        "bodyParts": [
+            "Full Body"
+        ],
+        "equipment": [
+            "Bodyweight"
+        ],
+        "difficulty": "Beginner",
+        "primaryMuscles": [
+            "Legs"
+        ],
+        "secondaryMuscles": [
+            "Core",
+            "Calves"
+        ],
+        "description": "High knees improve cardiovascular fitness and coordination.",
+        "instructions": [
+            "Stand upright",
+            "Lift one knee toward chest",
+            "Quickly switch legs",
+            "Pump arms naturally",
+            "Keep torso upright",
+            "Maintain quick pace",
+            "Land softly on feet",
+            "Engage core",
+            "Continue alternating knees",
+            "Maintain rhythm",
+            "Repeat continuously"
+        ],
+        "tips": [
+            "Keep movements quick",
+            "Stay light on your feet",
+            "Engage core muscles",
+            "Maintain upright posture",
+            "Breathe steadily",
+            "Warm up legs first",
+            "Avoid leaning backward",
+            "Focus on speed and control",
+            "Stay relaxed",
+            "Stop if dizziness occurs"
+        ],
+        "sets": {
+            "beginner": "3 × 30 sec",
+            "intermediate": "4 × 45 sec",
+            "expert": "5 × 60 sec"
+        }
+    }
+]
