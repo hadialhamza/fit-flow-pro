@@ -18,7 +18,7 @@ import {
   SwatchBook,
 } from "lucide-react";
 
-export default function SearchFilter() {
+export default function SearchFilter({ exerciseCount }) {
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -198,7 +198,17 @@ export default function SearchFilter() {
 
         <div className="flex justify-between items-center">
           <p className="text-sm text-muted-foreground">
-            Showing <span className="font-semibold text-foreground"></span> exercises
+            {exerciseCount === 0 ? (
+              "No exercises found"
+            ) : (
+              <>
+                Showing{" "}
+                <span className="text-foreground font-semibold">
+                  {exerciseCount}
+                </span>{" "}
+                {exerciseCount === 1 ? "exercise" : "exercises"}
+              </>
+            )}
           </p>
 
           {hasActiveFilters && (

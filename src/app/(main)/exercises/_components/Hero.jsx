@@ -53,7 +53,7 @@ export default function Hero() {
         </div>
 
         {/* RIGHT CARDS */}
-        <div className="relative h-[500px]">
+        <div className="relative h-[450px]">
 
           {/* Glow */}
           <div className="absolute inset-0 bg-linear-to-br from-primary/25 to-accent/25 blur-[100px] animate-pulse"></div>
