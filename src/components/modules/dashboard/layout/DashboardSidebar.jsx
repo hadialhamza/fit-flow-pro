@@ -205,17 +205,16 @@ const DashboardSidebar = ({ className }) => {
                 <span>Manage Users</span>
               </Link>
               <Link
-                href="#"
-                onClick={(e) => e.preventDefault()}
+                href="/dashboard/admin/trainers"
                 className={cn(
-                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors text-muted-foreground/50 cursor-not-allowed",
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  pathname === "/dashboard/admin/trainers"
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
                 <UserCheck className="h-4 w-4" />
                 <span>Manage Trainers</span>
-                <span className="ml-auto text-[10px] bg-muted text-muted-foreground px-1.5 py-0.5 rounded-full">
-                  Soon
-                </span>
               </Link>
               <Link
                 href="/dashboard/admin/exercises"

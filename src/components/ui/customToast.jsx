@@ -125,5 +125,46 @@ export const customToast = {
   info: (title, desc) => showToast({ type: "info", title, description: desc }),
   loading: (title, desc) =>
     showToast({ type: "loading", title, description: desc }),
+  confirm: (title, desc, onConfirm) => {
+    const s = toastStyles.warning;
+    return toast.custom(
+      (t) => (
+        <div
+          className={`flex w-full items-center justify-between gap-4 rounded-2xl border px-4 py-3 shadow-md ${s.bg}`}
+        >
+          <div className="flex items-center gap-3">
+            {s.icon}
+            <div className="flex flex-col gap-0.5">
+              <h3 className={`text-[15px] font-medium ${s.titleText}`}>
+                {title}
+              </h3>
+              {desc && (
+                <p className={`text-[13px] ${s.descText}`}>{desc}</p>
+              )}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              onClick={() => {
+                onConfirm();
+                toast.dismiss(t);
+              }}
+              className="px-3 py-1.5 bg-primary text-white text-[10px] font-bold uppercase rounded-lg shadow-lg shadow-primary/20 hover:scale-105 transition-all"
+            >
+              Confirm
+            </button>
+            <button
+              onClick={() => toast.dismiss(t)}
+              className="px-3 py-1.5 bg-muted text-muted-foreground text-[10px] font-bold uppercase rounded-lg hover:bg-muted/80 transition-all"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      ),
+      { duration: 10000, position: "top-center" }
+    );
+  },
   dismiss: (id) => toast.dismiss(id),
 };
