@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { revalidateHomepageContent } from "@/lib/revalidate";
 import axiosInstance from "@/lib/axios";
 import { customToast } from "@/components/ui/customToast";
 import { CldUploadWidget } from "next-cloudinary";
@@ -32,8 +33,10 @@ function ContentFormInner({ initialData }) {
   
   const mutation = useMutation({
     mutationFn: updateHomepageContent,
-    onSuccess: () => {
+    onSuccess: async () => {
       queryClient.invalidateQueries(["homepageContent"]);
+      // 🚀 Trigger Next.js Cache Invalidation
+      await revalidateHomepageContent();
       customToast.success("Homepage content updated successfully!");
     },
     onError: (err) => {
@@ -41,7 +44,7 @@ function ContentFormInner({ initialData }) {
     },
   });
 
-  const { register, handleSubmit, setValue, watch, formState: { errors } } = useForm({
+  const { register, handleSubmit, setValue, control, formState: { errors } } = useForm({
     defaultValues: {
       heroSection: initialData?.heroSection || {
         title: "",
@@ -58,16 +61,16 @@ function ContentFormInner({ initialData }) {
       statsSection: initialData?.statsSection || {
         tag: "Global Reach",
         title: "Numbers speaking for themselves",
-        subtitle: "Gymat has built a strong community over the years. Join thousands of users transforming their lives with our intelligent fitness ecosystem, modern equipment, and expert trainers.",
+        subtitle: "FitFlow Pro has built a strong community over the years. Join thousands of users transforming their lives with our intelligent fitness ecosystem, modern equipment, and expert trainers.",
         backgroundImageUrl: "",
       }
     }
   });
 
-  const watchHeroMediaUrl = watch("heroSection.mediaUrl");
-  const watchHeroMediaType = watch("heroSection.mediaType");
-  const watchAboutImageUrl = watch("aboutSection.imageUrl");
-  const watchStatsBackgroundImageUrl = watch("statsSection.backgroundImageUrl");
+  const watchHeroMediaUrl = useWatch({ control, name: "heroSection.mediaUrl" });
+  const watchHeroMediaType = useWatch({ control, name: "heroSection.mediaType" });
+  const watchAboutImageUrl = useWatch({ control, name: "aboutSection.imageUrl" });
+  const watchStatsBackgroundImageUrl = useWatch({ control, name: "statsSection.backgroundImageUrl" });
 
   const handleUploadSuccess = (section, field, typeField = null) => (result) => {
     if (result.event === "success") {
@@ -177,7 +180,7 @@ function ContentFormInner({ initialData }) {
             <div className="space-y-4 pt-4 border-t border-border/50">
               <label className="text-sm font-bold text-foreground">Side Image</label>
               {watchAboutImageUrl && (
-                <div className="relative w-full max-w-[200px] aspect-square rounded-xl overflow-hidden border border-border/50 bg-muted/30">
+                <div className="relative w-full max-w-50 aspect-square rounded-xl overflow-hidden border border-border/50 bg-muted/30">
                   <Image src={watchAboutImageUrl} alt="About Media" fill className="object-cover" unoptimized />
                 </div>
               )}

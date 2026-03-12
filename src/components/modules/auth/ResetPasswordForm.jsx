@@ -20,7 +20,7 @@ const ResetPasswordForm = () => {
   const { mutateAsync: resetPasswordMutation, isPending: isLoading } =
     useResetPassword();
 
-  const { register, handleSubmit, watch, formState: { errors } } = useForm({
+  const { register, handleSubmit, getValues, formState: { errors } } = useForm({
     defaultValues: { password: "", confirmPassword: "" }
   });
 
@@ -123,7 +123,7 @@ const ResetPasswordForm = () => {
         placeholder="••••••••"
         icon={Lock}
         {...register("confirmPassword", { 
-          validate: (val) => val === watch("password") || "Passwords do not match" 
+          validate: (val) => val === getValues("password") || "Passwords do not match" 
         })}
         error={errors.confirmPassword?.message}
         disabled={isLoading}

@@ -15,7 +15,7 @@ const RegisterForm = () => {
   const router = useRouter();
   const { mutateAsync: registerMutation, isPending: isLoading } = useRegister();
 
-  const { register, handleSubmit, watch, formState: { errors } } = useForm({
+  const { register, handleSubmit, getValues, formState: { errors } } = useForm({
     defaultValues: { fullName: "", email: "", password: "", confirmPassword: "", agreeTerms: false }
   });
 
@@ -87,7 +87,7 @@ const RegisterForm = () => {
         placeholder="••••••••"
         icon={Lock}
         {...register("confirmPassword", { 
-          validate: (val) => val === watch("password") || "Passwords do not match" 
+          validate: (val) => val === getValues("password") || "Passwords do not match" 
         })}
         error={errors.confirmPassword?.message}
         disabled={isLoading}

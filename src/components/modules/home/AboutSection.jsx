@@ -51,7 +51,10 @@ const AboutSection = ({ data }) => {
             <SectionTitle
               tag={data?.tag || "ABOUT FITFLOW PRO"}
               title={data?.title || "Empower Your Fitness Journey With Us"}
-              subtitle={data?.subtitle || "FitFlow Pro is more than just a tracking app. We provide the tools, insights, and community you need to sculpt the body you want and achieve your ultimate health goals."}
+              subtitle={
+                data?.subtitle ||
+                "FitFlow Pro is more than just a tracking app. We provide the tools, insights, and community you need to sculpt the body you want and achieve your ultimate health goals."
+              }
               align="left"
               className="max-w-xl mb-4"
             />
