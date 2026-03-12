@@ -5,10 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 import HeroVideoBackground from "./HeroVideoBackground";
 
-export default function Hero() {
+export default function Hero({ data }) {
   return (
     <section className="relative w-full min-h-[90vh] flex items-center py-20 overflow-hidden">
-      <HeroVideoBackground />
+      <HeroVideoBackground mediaUrl={data?.mediaUrl} mediaType={data?.mediaType} />
 
       {/* Decorative Dumbbell */}
       <div className="absolute inset-0 pointer-events-none z-10 overflow-hidden">
@@ -36,14 +36,13 @@ export default function Hero() {
 
               {/* Title */}
               <h1 className="text-4xl md:text-5xl font-heading font-extrabold text-white uppercase tracking-wider my-4 leading-[1.15]">
-                Transform Your Body, Mind, and Soul
+                {data?.title || "Transform Your Body, Mind, and Soul"}
               </h1>
 
               {/* Subtitle */}
               <p className="mt-5 text-base md:text-lg text-white/80 leading-relaxed max-w-[90%]">
-                Join Fit-Flow Pro and experience the ultimate fitness journey.
-                Our tailored programs are designed to help you achieve your
-                goals and beyond.
+                {data?.subtitle ||
+                  "Join Fit-Flow Pro and experience the ultimate fitness journey. Our tailored programs are designed to help you achieve your goals and beyond."}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-4 mt-8">

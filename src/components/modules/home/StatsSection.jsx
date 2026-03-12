@@ -35,13 +35,12 @@ const statsData = [
   },
 ];
 
-const StatsSection = () => {
+const StatsSection = ({ data }) => {
   return (
     <section
       className="relative py-20 overflow-hidden bg-fixed bg-center bg-cover bg-no-repeat text-white"
       style={{
-        backgroundImage:
-          'url("https://res.cloudinary.com/djmfhatti/image/upload/v1773011945/stats_isccqz.jpg")',
+        backgroundImage: `url("${data?.backgroundImageUrl || 'https://res.cloudinary.com/djmfhatti/image/upload/v1773011945/stats_isccqz.jpg'}")`,
       }}
     >
       {/* Dark Overlay */}
@@ -50,11 +49,11 @@ const StatsSection = () => {
       <Container className="relative z-10">
         <div className="flex flex-col items-center">
           <SectionTitle
-            tag="Global Reach"
-            title="Numbers speaking for themselves"
+            tag={data?.tag || "Global Reach"}
+            title={data?.title || "Numbers speaking for themselves"}
             titleClassName="text-white"
             subtitleClassName="text-gray-300"
-            subtitle="Gymat has built a strong community over the years. Join thousands of users transforming their lives with our intelligent fitness ecosystem, modern equipment, and expert trainers."
+            subtitle={data?.subtitle || "Gymat has built a strong community over the years. Join thousands of users transforming their lives with our intelligent fitness ecosystem, modern equipment, and expert trainers."}
             align="center"
           />
 

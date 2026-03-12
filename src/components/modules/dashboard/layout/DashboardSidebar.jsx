@@ -17,9 +17,10 @@ import {
   User,
   ShieldCheck,
   Trophy,
-  BarChart3,
   UserCheck,
   Activity,
+  LayoutTemplate,
+  BarChart3,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "motion/react";
@@ -251,6 +252,18 @@ const DashboardSidebar = ({ className }) => {
               >
                 <BarChart3 className="h-4 w-4" />
                 <span>Reports & Analytics</span>
+              </Link>
+              <Link
+                href="/dashboard/admin/content-management"
+                className={cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  pathname === "/dashboard/admin/content-management"
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                )}
+              >
+                <LayoutTemplate className="h-4 w-4" />
+                <span>Content Management</span>
               </Link>
             </div>
           )}

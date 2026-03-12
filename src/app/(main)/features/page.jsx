@@ -8,8 +8,8 @@ export default function Features() {
   return (
     <Container>
       <Discard />
-      {/* <Hero />
-      <CoreFeatures /> */}
+      <Hero />
+      <CoreFeatures />
     </Container>
   );
 }

@@ -7,7 +7,7 @@ const videos = [
   "https://res.cloudinary.com/djmfhatti/video/upload/v1772746690/hero-video-2_z8un75.mp4",
 ];
 
-export default function HeroVideoBackground() {
+export default function HeroVideoBackground({ mediaUrl, mediaType }) {
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
   const videoRef = useRef(null);
 
@@ -26,16 +26,35 @@ export default function HeroVideoBackground() {
 
   return (
     <div className="absolute inset-0 w-full h-full -z-20 overflow-hidden">
-      <video
-        ref={videoRef}
-        src={videos[currentVideoIndex]}
-        poster={videos[currentVideoIndex].replace('.mp4', '.jpg')}
-        className="w-full h-full object-cover"
-        muted
-        playsInline
-        autoPlay
-        onEnded={handleVideoEnded}
-      />
+      {mediaUrl ? (
+        mediaType === "video" ? (
+          <video
+            src={mediaUrl}
+            className="w-full h-full object-cover"
+            muted
+            playsInline
+            autoPlay
+            loop
+          />
+        ) : (
+          <img 
+            src={mediaUrl} 
+            alt="Hero Background" 
+            className="w-full h-full object-cover"
+          />
+        )
+      ) : (
+        <video
+          ref={videoRef}
+          src={videos[currentVideoIndex]}
+          poster={videos[currentVideoIndex].replace('.mp4', '.jpg')}
+          className="w-full h-full object-cover"
+          muted
+          playsInline
+          autoPlay
+          onEnded={handleVideoEnded}
+        />
+      )}
       {/* Dark Overlay for text readability */}
       <div className="absolute inset-0 bg-black/50 z-0" />
     </div>

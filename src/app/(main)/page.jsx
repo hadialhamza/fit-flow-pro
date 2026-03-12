@@ -1,12 +1,4 @@
-import Hero from "@/components/modules/home/hero/Hero";
-import AboutSection from "@/components/modules/home/AboutSection";
-import FeaturesSection from "@/components/modules/home/features/FeaturesSection";
-import HowItWorks from "@/components/modules/home/HowItWorks";
-import StatsSection from "@/components/modules/home/StatsSection";
-import Gamification from "@/components/modules/home/Gamification";
-import Testimonial from "@/components/modules/home/Testimonial";
-import PricingSection from "@/components/modules/home/PricingSection";
-import CTA from "@/components/modules/home/CTA";
+import HomeClient from "../../components/modules/home/HomeClient";
 
 export const metadata = {
   title: "FitFlow Pro — Train Smarter, Track Better, Transform Faster",
@@ -14,35 +6,22 @@ export const metadata = {
     "FitFlow Pro combines intelligent tracking, data-driven insights, and personalized planning to help you achieve your fitness goals.",
 };
 
-export default function Home() {
-  return (
-    <main className="flex flex-col flex-1 w-full">
-      {/* 1. Hero Section */}
-      <Hero />
+async function getDynamicContent() {
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/content`, {
+      next: { tags: ["homepageContent"] },
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
+    return json?.data || null;
+  } catch (error) {
+    console.error("Failed to fetch dynamic content:", error);
+    return null;
+  }
+}
 
-      {/* 2. About Section */}
-      <AboutSection />
+export default async function Home() {
+  const content = await getDynamicContent();
 
-      {/* 3. Features Section */}
-      <FeaturesSection />
-
-      {/* 4. Brand Stats */}
-      <StatsSection />
-
-      {/* 5. How It Works Section */}
-      <HowItWorks />
-
-      {/* 6. Gamification */}
-      <Gamification />
-
-      {/* 7. Testimonials */}
-      <Testimonial />
-
-      {/* 8. Pricing Section */}
-      <PricingSection />
-
-      {/* 9. Call To Action */}
-      <CTA />
-    </main>
-  );
+  return <HomeClient initialData={content} />;
 }

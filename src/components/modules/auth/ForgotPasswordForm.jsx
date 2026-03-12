@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useForm } from "react-hook-form";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Mail, ArrowRight, ArrowLeft } from "lucide-react";
@@ -17,28 +18,15 @@ const ForgotPasswordForm = () => {
   const { mutateAsync: forgotPasswordMutation, isPending: isLoading } =
     useForgotPassword();
 
-  const [email, setEmail] = useState(searchParams.get("email") || "");
-  const [error, setError] = useState("");
+  const { register, handleSubmit, formState: { errors } } = useForm({
+    defaultValues: { email: searchParams.get("email") || "" }
+  });
+
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const validate = () => {
-    if (!email) {
-      setError("Email is required");
-      return false;
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
-      setError("Email is invalid");
-      return false;
-    }
-    setError("");
-    return true;
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!validate()) return;
-
+  const onSubmit = async (data) => {
     try {
-      await forgotPasswordMutation(email);
+      await forgotPasswordMutation(data.email);
       setIsSuccess(true);
       customToast.success(
         "Email Sent!",
@@ -90,7 +78,7 @@ const ForgotPasswordForm = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
       <div className="space-y-1 mb-2">
         <p className="text-sm text-muted-foreground mb-6 text-center">
           Enter the email address associated with your account and we will send
@@ -100,16 +88,14 @@ const ForgotPasswordForm = () => {
 
       <InputGroup
         label="Email address"
-        name="email"
         type="email"
         placeholder="name@example.com"
         icon={Mail}
-        value={email}
-        onChange={(e) => {
-          setEmail(e.target.value);
-          if (error) setError("");
-        }}
-        error={error}
+        {...register("email", { 
+          required: "Email is required",
+          pattern: { value: /\S+@\S+\.\S+/, message: "Email is invalid" }
+        })}
+        error={errors.email?.message}
         disabled={isLoading}
       />
 
