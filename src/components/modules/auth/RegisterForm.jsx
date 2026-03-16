@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import { useForm } from "react-hook-form";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { User, Mail, Lock, ArrowRight } from "lucide-react";
@@ -14,65 +15,16 @@ const RegisterForm = () => {
   const router = useRouter();
   const { mutateAsync: registerMutation, isPending: isLoading } = useRegister();
 
-  const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
-    agreeTerms: false,
+  const { register, handleSubmit, getValues, formState: { errors } } = useForm({
+    defaultValues: { fullName: "", email: "", password: "", confirmPassword: "", agreeTerms: false }
   });
-  const [errors, setErrors] = useState({});
 
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    const val = type === "checkbox" ? checked : value;
-
-    setFormData((prev) => ({ ...prev, [name]: val }));
-
-    // Clear error
-    if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: "" }));
-    }
-  };
-
-  const validate = () => {
-    const newErrors = {};
-    if (!formData.fullName.trim()) newErrors.fullName = "Full Name is required";
-    if (!formData.email) newErrors.email = "Email is required";
-    else if (!/\S+@\S+\.\S+/.test(formData.email))
-      newErrors.email = "Email is invalid";
-
-    if (!formData.password) newErrors.password = "Password is required";
-    else if (formData.password.length < 6)
-      newErrors.password = "Password must be at least 6 characters";
-
-    if (formData.password !== formData.confirmPassword) {
-      newErrors.confirmPassword = "Passwords do not match";
-    }
-
-    // Set field errors first, then check terms
-    setErrors(newErrors);
-
-    if (!formData.agreeTerms) {
-      customToast.error(
-        "Terms Required",
-        "You must agree to the Terms of Service.",
-      );
-      return false;
-    }
-
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!validate()) return;
-
+  const onSubmit = async (data) => {
     try {
       await registerMutation({
-        name: formData.fullName,
-        email: formData.email,
-        password: formData.password,
+        name: data.fullName,
+        email: data.email,
+        password: data.password,
         role: "user", // Default to normal user.
       });
 
@@ -88,56 +40,56 @@ const RegisterForm = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-2">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-2">
       {/* Full Name */}
       <InputGroup
         label="Full Name"
-        name="fullName"
         type="text"
         placeholder="Your Full Name"
         icon={User}
-        value={formData.fullName}
-        onChange={handleChange}
-        error={errors.fullName}
+        {...register("fullName", { required: "Full Name is required" })}
+        error={errors.fullName?.message}
         disabled={isLoading}
       />
 
       {/* Email */}
       <InputGroup
         label="Email"
-        name="email"
         type="email"
         placeholder="Your email address"
         icon={Mail}
-        value={formData.email}
-        onChange={handleChange}
-        error={errors.email}
+        {...register("email", { 
+          required: "Email is required",
+          pattern: { value: /\S+@\S+\.\S+/, message: "Email is invalid" }
+        })}
+        error={errors.email?.message}
         disabled={isLoading}
       />
 
       {/* Password */}
       <InputGroup
         label="Password"
-        name="password"
         type="password"
         placeholder="••••••••"
         icon={Lock}
-        value={formData.password}
-        onChange={handleChange}
-        error={errors.password}
+        {...register("password", { 
+          required: "Password is required",
+          minLength: { value: 6, message: "Password must be at least 6 characters" }
+        })}
+        error={errors.password?.message}
         disabled={isLoading}
       />
 
       {/* Confirm Password */}
       <InputGroup
         label="Confirm Password"
-        name="confirmPassword"
         type="password"
         placeholder="••••••••"
         icon={Lock}
-        value={formData.confirmPassword}
-        onChange={handleChange}
-        error={errors.confirmPassword}
+        {...register("confirmPassword", { 
+          validate: (val) => val === getValues("password") || "Passwords do not match" 
+        })}
+        error={errors.confirmPassword?.message}
         disabled={isLoading}
       />
 
@@ -146,9 +98,7 @@ const RegisterForm = () => {
         <input
           type="checkbox"
           id="terms"
-          name="agreeTerms"
-          checked={formData.agreeTerms}
-          onChange={handleChange}
+          {...register("agreeTerms", { required: "You must agree to the Terms of Service." })}
           className="h-4 w-4 rounded border-border text-primary focus:ring-primary cursor-pointer accent-primary"
         />
         <label
@@ -166,6 +116,7 @@ const RegisterForm = () => {
           .
         </label>
       </div>
+      {errors.agreeTerms && <p className="text-xs text-red-500 font-medium pl-6">{errors.agreeTerms.message}</p>}
 
       {/* Submit Button */}
       <Button

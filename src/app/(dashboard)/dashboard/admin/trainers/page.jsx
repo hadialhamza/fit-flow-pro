@@ -14,7 +14,9 @@ import {
     CheckCircle2,
     XCircle,
     UserMinus,
-    ExternalLink
+    ExternalLink,
+    Activity,
+    TrendingUp
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";

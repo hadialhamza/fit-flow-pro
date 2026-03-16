@@ -1,0 +1,53 @@
+
+> fit-flow-pro@0.1.0 build
+> next build
+
+Γû▓ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 2 errors:
+./src/components/modules/admin/ContentForm.jsx:9:1
+Export default doesn't exist in target module
+   7 | import { CldUploadWidget } from "next-cloudinary";
+   8 | import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
+>  9 | import Button from "@/components/ui/Button";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 | import Loader from "@/components/ui/Loader";
+  11 | import { Image as ImageIcon, Video, Save, UploadCloud } from "lucide-react";
+  12 |
+
+The export default was not found in module [project]/src/components/ui/Button.jsx [app-client] (ecmascript).
+Did you mean to import buttonVariants?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/modules/admin/ContentForm.jsx
+    ./src/app/(dashboard)/dashboard/admin/content-management/page.jsx
+
+
+./src/components/modules/admin/ContentForm.jsx:9:1
+Export default doesn't exist in target module
+   7 | import { CldUploadWidget } from "next-cloudinary";
+   8 | import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
+>  9 | import Button from "@/components/ui/Button";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 | import Loader from "@/components/ui/Loader";
+  11 | import { Image as ImageIcon, Video, Save, UploadCloud } from "lucide-react";
+  12 |
+
+The export default was not found in module [project]/src/components/ui/Button.jsx [app-ssr] (ecmascript).
+Did you mean to import buttonVariants?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/modules/admin/ContentForm.jsx
+    ./src/app/(dashboard)/dashboard/admin/content-management/page.jsx
+
+
+    at <unknown> (./src/components/modules/admin/ContentForm.jsx:9:1)
+    at <unknown> (./src/components/modules/admin/ContentForm.jsx:9:1)

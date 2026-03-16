@@ -24,12 +24,6 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
         return () => window.removeEventListener("keydown", handleEscape);
     }, [onClose]);
 
-    const difficultyColors = {
-        Beginner: "from-green-500/10 to-green-600/20 border-green-500/30 text-green-500",
-        Intermediate: "from-yellow-500/10 to-yellow-600/20 border-yellow-500/30 text-yellow-500",
-        Expert: "from-red-500/10 to-red-600/20 border-red-500/30 text-red-500",
-    };
-
     const image = exercise.images?.[0];
 
     const relatedExercises = exercises
@@ -165,12 +159,6 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
 
                             <div className="flex flex-wrap gap-2">
 
-                                <span
-                                    className={`px-3 py-1 rounded-lg text-sm border bg-linear-to-r ${difficultyColors[exercise.difficulty]}`}
-                                >
-                                    {exercise.difficulty}
-                                </span>
-
                                 {exercise.bodyParts.map(part => (
                                     <span key={part} className="px-3 py-1 rounded-lg text-sm bg-linear-to-r from-purple-400/10 to-purple-400/30 border border-purple-500/30 text-foreground">
                                         {part}
@@ -209,8 +197,21 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
                             </ol>
                         </div>
 
+                        {/* Sets */}
+                        <div>
+                            <h3 className="font-bold text-lg mb-3">
+                                Recommended Sets & Reps
+                            </h3>
+
+                            <div className="grid grid-cols-3 gap-3">
+                                <Box title="Beginner" value={exercise.sets?.beginner} />
+                                <Box title="Intermediate" value={exercise.sets?.intermediate} />
+                                <Box title="Expert" value={exercise.sets?.expert} />
+                            </div>
+                        </div>
+
                         {/* Tips */}
-                        <div className="bg-linear-to-r from-orange-400/20 to-orange-400/30 rounded-lg shadow-xl p-6">
+                        <div className="bg-linear-to-r from-orange-400/20 to-orange-400/30 mt-6 rounded-lg shadow-xl p-6">
                             <h3 className="flex items-center gap-2 font-semibold mb-4">
                                 <AlertCircle className="w-5 h-5 text-gray-500" />
                                 Pro Tips
@@ -225,19 +226,6 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
                                     </li>
                                 ))}
                             </ul>
-                        </div>
-
-                        {/* Sets */}
-                        <div>
-                            <h3 className="font-bold text-lg mb-3">
-                                Recommended Sets & Reps
-                            </h3>
-
-                            <div className="grid grid-cols-3 gap-3">
-                                <Box title="Beginner" value={exercise.sets?.beginner} />
-                                <Box title="Intermediate" value={exercise.sets?.intermediate} />
-                                <Box title="Expert" value={exercise.sets?.expert} />
-                            </div>
                         </div>
                     </div>
                 </div>

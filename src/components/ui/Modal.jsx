@@ -102,7 +102,7 @@ const Modal = ({
               )}
 
               {/* Body */}
-              <div className="relative z-10">{children}</div>
+              <div className="relative z-10 max-h-[95vh] overflow-y-auto">{children}</div>
             </motion.div>
           </div>
         </div>

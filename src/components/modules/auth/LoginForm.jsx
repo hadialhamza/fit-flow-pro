@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import { useForm } from "react-hook-form";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Mail, Lock, ArrowRight } from "lucide-react";
@@ -14,45 +15,15 @@ const LoginForm = () => {
   const router = useRouter();
   const { mutateAsync: loginMutation, isPending: isLoading } = useLogin();
 
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
+  const { register, handleSubmit, formState: { errors } } = useForm({
+    defaultValues: { email: "", password: "" }
   });
-  const [errors, setErrors] = useState({});
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    // Clear error when user types
-    if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: "" }));
-    }
-  };
-
-  const validate = () => {
-    const newErrors = {};
-    if (!formData.email) {
-      newErrors.email = "Email is required";
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = "Email is invalid";
-    }
-    if (!formData.password) {
-      newErrors.password = "Password is required";
-    } else if (formData.password.length < 6) {
-      newErrors.password = "Password must be at least 6 characters";
-    }
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!validate()) return;
-
+  const onSubmit = async (data) => {
     try {
       const user = await loginMutation({
-        email: formData.email,
-        password: formData.password,
+        email: data.email,
+        password: data.password,
       });
 
       customToast.success(
@@ -85,17 +56,18 @@ const LoginForm = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       {/* Email Input */}
       <InputGroup
         label="Email"
-        name="email"
         type="email"
         placeholder="name@example.com"
         icon={Mail}
-        value={formData.email}
-        onChange={handleChange}
-        error={errors.email}
+        {...register("email", { 
+          required: "Email is required",
+          pattern: { value: /\S+@\S+\.\S+/, message: "Email is invalid" }
+        })}
+        error={errors.email?.message}
         disabled={isLoading}
       />
 
@@ -103,18 +75,19 @@ const LoginForm = () => {
       <div className="space-y-1">
         <InputGroup
           label="Password"
-          name="password"
           type="password"
           placeholder="••••••••"
           icon={Lock}
-          value={formData.password}
-          onChange={handleChange}
-          error={errors.password}
+          {...register("password", { 
+            required: "Password is required",
+            minLength: { value: 6, message: "Password must be at least 6 characters" }
+          })}
+          error={errors.password?.message}
           disabled={isLoading}
         />
         <div className="flex justify-end">
           <Link
-            href={`/forgot-password${formData.email ? `?email=${encodeURIComponent(formData.email)}` : ""}`}
+            href={`/forgot-password`}
             className="text-xs text-muted-foreground hover:text-primary transition-colors"
           >
             Forgot password?
