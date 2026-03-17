@@ -24,7 +24,7 @@ export default function ForgotPasswordPage() {
       <CardHeader className="space-y-4 text-center">
         <CardTitle className="text-3xl text-primary">Reset Password</CardTitle>
         <CardDescription className="text-sm">
-          Don't worry, it happens to the best of us.
+          Don&apos;t worry, it happens to the best of us.
         </CardDescription>
       </CardHeader>
 
