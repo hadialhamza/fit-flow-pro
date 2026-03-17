@@ -1,4 +1,4 @@
-import ProtectedRoute from "@/components/modules/auth/ProtectedRoute";
+import ProtectedRoute from "@/components/providers/ProtectedRoute";
 import DashboardShell from "@/components/modules/dashboard/layout/DashboardShell";
 
 export const metadata = {

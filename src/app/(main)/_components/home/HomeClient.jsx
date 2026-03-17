@@ -4,15 +4,15 @@ import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import axiosInstance from "@/lib/axios";
 
-import Hero from "@/components/modules/home/hero/Hero";
-import AboutSection from "@/components/modules/home/AboutSection";
-import FeaturesSection from "@/components/modules/home/features/FeaturesSection";
-import HowItWorks from "@/components/modules/home/HowItWorks";
-import StatsSection from "@/components/modules/home/StatsSection";
-import Gamification from "@/components/modules/home/Gamification";
-import Testimonial from "@/components/modules/home/Testimonial";
-import PricingSection from "@/components/modules/home/PricingSection";
-import CTA from "@/components/modules/home/CTA";
+import Hero from "./hero/Hero";
+import AboutSection from "./AboutSection";
+import FeaturesSection from "./features/FeaturesSection";
+import HowItWorks from "./HowItWorks";
+import StatsSection from "./StatsSection";
+import Gamification from "./Gamification";
+import Testimonial from "./Testimonial";
+import PricingSection from "./PricingSection";
+import CTA from "./CTA";
 
 export default function HomeClient({ initialData }) {
   const { data: content } = useQuery({

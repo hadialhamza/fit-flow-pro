@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -12,7 +10,7 @@ const AuthHeader = () => {
       <Logo variant="full" />
       <Link href="/">
         <Button
-          className="hidden md:flex text-muted-foreground"
+          className="hidden md:flex"
           variant="ghost"
           size="sm"
           icon={<ArrowLeft className="w-4 h-4" />}
