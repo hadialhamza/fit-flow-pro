@@ -244,10 +244,10 @@
         "name": "Bench Press",
         "slug": "bench-press",
         "images": [
-            "/exercises/bench-press-1.jpg",
+            "https://i.postimg.cc/BZYKMwxk/Bench-Press-(Barbell).png",
             "/exercises/bench-press-2.jpg"
         ],
-        "videoUrl": "/exercises/bench-press.mp4",
+        "videoUrl": "https://vimeo.com/1173207562?share=copy&fl=sv&fe=ci",
         "types": [
             "Strength"
         ],

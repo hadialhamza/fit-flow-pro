@@ -14,8 +14,7 @@ import {
   Scale,
   WalletMinimal,
   AudioWaveform,
-  Leaf,
-  SwatchBook,
+  Leaf
 } from "lucide-react";
 
 export default function SearchFilter({ exerciseCount }) {
@@ -39,8 +38,7 @@ export default function SearchFilter({ exerciseCount }) {
     { name: "Flexibility", icon: AudioWaveform },
     { name: "Yoga", icon: Leaf },
     { name: "Functional", icon: Activity },
-    { name: "Balance", icon: Scale },
-    { name: "Sports", icon: SwatchBook }
+    { name: "Balance", icon: Scale }
   ];
 
   const bodyParts = [
@@ -75,8 +73,6 @@ export default function SearchFilter({ exerciseCount }) {
     "TRX",
     "Foam Roller",
   ];
-
-  const difficulty = ["All", "Beginner", "Intermediate", "Expert"];
 
   const [openDropdown, setOpenDropdown] = useState(null);
 
@@ -164,7 +160,7 @@ export default function SearchFilter({ exerciseCount }) {
         <div className="flex flex-wrap justify-center gap-3 mb-3">
 
           <FilterDropdown
-            label="Body Part"
+            label="Body Area"
             options={bodyParts}
             selected={selectedBodyPart}
             onChange={(v) => updateFilter("bodyPart", v)}
@@ -179,16 +175,6 @@ export default function SearchFilter({ exerciseCount }) {
             selected={selectedEquipment}
             onChange={(v) => updateFilter("equipment", v)}
             id="equipment"
-            openDropdown={openDropdown}
-            setOpenDropdown={setOpenDropdown}
-          />
-
-          <FilterDropdown
-            label="Difficulty"
-            options={difficulty}
-            selected={selectedDifficulty}
-            onChange={(v) => updateFilter("difficulty", v)}
-            id="difficulty"
             openDropdown={openDropdown}
             setOpenDropdown={setOpenDropdown}
           />
