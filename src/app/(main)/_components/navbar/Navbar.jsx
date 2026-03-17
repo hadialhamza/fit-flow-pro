@@ -11,11 +11,11 @@ import UserDropdown from "./UserDropdown";
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/dashboard", label: "Dashboard" },
   { href: "/features", label: "Features" },
   { href: "/exercises", label: "Exercises" },
   { href: "/community", label: "Community" },
-  { href: "/performance-lab", label: "Performance Lab" },
+  { href: "/blog", label: "Blog" },
+  { href: "/dashboard", label: "Dashboard" },
 ];
 
 const Navbar = () => {

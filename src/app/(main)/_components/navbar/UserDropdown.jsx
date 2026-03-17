@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -81,9 +82,11 @@ const UserDropdown = () => {
       >
         <div className="w-7 h-7 bg-primary text-primary-foreground flex items-center justify-center rounded-full font-bold text-xs shadow-md overflow-hidden">
           {user.profilePicture ? (
-            <img
+            <Image
               src={user.profilePicture}
               alt={user.name}
+              width={28}
+              height={28}
               className="w-full h-full object-cover"
             />
           ) : (
@@ -114,9 +117,11 @@ const UserDropdown = () => {
             <div className="px-4 py-4 bg-secondary/80 border-b border-border/50 flex flex-col items-center text-center gap-2">
               <div className="w-12 h-12 bg-primary text-primary-foreground flex items-center justify-center rounded-full font-bold text-lg shadow-lg overflow-hidden mb-1">
                 {user.profilePicture ? (
-                  <img
+                  <Image
                     src={user.profilePicture}
                     alt={user.name}
+                    width={48}
+                    height={48}
                     className="w-full h-full object-cover"
                   />
                 ) : (
