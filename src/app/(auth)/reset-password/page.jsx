@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import ResetPasswordForm from "@/components/modules/auth/ResetPasswordForm";
+import ResetPasswordForm from "./_components/ResetPasswordForm";
 import {
   Card,
   CardContent,

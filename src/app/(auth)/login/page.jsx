@@ -1,5 +1,5 @@
 import Link from "next/link";
-import LoginForm from "@/components/modules/auth/LoginForm";
+import LoginForm from "./_components/LoginForm";
 import {
   Card,
   CardContent,

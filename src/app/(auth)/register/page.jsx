@@ -1,5 +1,5 @@
 import Link from "next/link";
-import RegisterForm from "@/components/modules/auth/RegisterForm";
+import RegisterForm from "./_components/RegisterForm";
 import {
   Card,
   CardContent,

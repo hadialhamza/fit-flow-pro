@@ -1,6 +1,6 @@
-import AuthClientWrapper from "@/components/modules/auth/AuthClientWrapper";
-import AuthHeader from "@/components/modules/auth/AuthHeader";
 import Container from "@/components/ui/Container";
+import AuthHeader from "./_components/AuthHeader";
+import AuthClientWrapper from "./_components/AuthClientWrapper";
 
 export const metadata = {
   title: "Auth",
