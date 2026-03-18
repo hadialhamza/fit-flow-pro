@@ -6,18 +6,13 @@ import DecorativeElements from "@/components/ui/DecorativeElements";
 import ScrollAnimation from "@/components/ui/ScrollAnimation";
 import { cn } from "@/lib/utils";
 
-import howWork1Img from "@/assets/svg/how-work1.svg";
-import howWork2Img from "@/assets/svg/how-work2.svg";
-import howWork3Img from "@/assets/svg/how-work3.svg";
-import howWork4Img from "@/assets/svg/how-work4.svg";
-
 const stepsData = [
   {
     id: 1,
     title: "Tell Us About Yourself",
     description:
       "Set your age, weight, and fitness goals. Our system instantly generates your scientific BMI, BMR, and Daily Calorie Target (TDEE).",
-    image: howWork1Img,
+    image: "/assets/svg/how-work1.svg",
     icon: Activity,
     gradient: "from-blue-500 to-cyan-500",
     shadow: "shadow-blue-500/20",
@@ -27,7 +22,7 @@ const stepsData = [
     title: "Log Your Daily Actions",
     description:
       "Log your daily meals, workout routines, water intake, and sleep on your dashboard just like a digital diary.",
-    image: howWork2Img,
+    image: "/assets/svg/how-work2.svg",
     icon: Target,
     gradient: "from-violet-500 to-purple-500",
     shadow: "shadow-violet-500/20",
@@ -37,7 +32,7 @@ const stepsData = [
     title: "Get Smart AI Guidance",
     description:
       "Feeling stuck? Our Llama 3.3 AI analyzes your data to provide real-time guidance, diet recommendations, and future predictions.",
-    image: howWork3Img,
+    image: "/assets/svg/how-work3.svg",
     icon: Brain,
     gradient: "from-primary to-primary/80",
     shadow: "shadow-primary/20",
@@ -47,7 +42,7 @@ const stepsData = [
     title: "Level Up & Transform",
     description:
       "Consistently maintain your streak, unlock new badges, and successfully smash your desired fitness goals.",
-    image: howWork4Img,
+    image: "/assets/svg/how-work4.svg",
     icon: Zap,
     gradient: "from-amber-500 to-orange-500",
     shadow: "shadow-orange-500/20",

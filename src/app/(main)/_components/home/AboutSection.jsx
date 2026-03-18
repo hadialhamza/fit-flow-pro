@@ -4,9 +4,8 @@ import SectionTitle from "@/components/ui/SectionTitle";
 import { Dumbbell, Activity } from "lucide-react";
 import DecorativeElements from "@/components/ui/DecorativeElements";
 import ScrollAnimation from "@/components/ui/ScrollAnimation";
-import AboutUsImage from "@/assets/svg/about-us.svg";
-
 const AboutSection = ({ data }) => {
+  const aboutUsImagePath = "/assets/svg/about-us.svg";
   return (
     <section className="py-20 relative">
       <DecorativeElements
@@ -38,8 +37,10 @@ const AboutSection = ({ data }) => {
                 />
               ) : (
                 <Image
-                  src={AboutUsImage}
+                  src={aboutUsImagePath}
                   alt="Running Athlete"
+                  width={600}
+                  height={600}
                   className="max-h-full object-contain object-bottom w-auto transform hover:scale-103 transition-transform duration-300"
                 />
               )}
