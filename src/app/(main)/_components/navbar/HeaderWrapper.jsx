@@ -29,8 +29,7 @@ const HeaderWrapper = ({ children }) => {
         isScrolled
           ? "bg-background/90 backdrop-blur-sm border-b border-border/40 shadow-sm py-3"
           : cn(
-              "bg-transparent border-b border-transparent py-5 lg:py-6",
-              isHomePage && "dark text-foreground",
+              "bg-transparent border-b border-transparent py-5 lg:py-6 dark text-foreground",
             ),
       )}
     >
