@@ -33,7 +33,6 @@ import {
 } from "lucide-react";
 import { useCommunity } from "@/hooks/useCommunity";
 import StoryCard from "@/components/modules/community/StoryCard";
-import ProtectedRoute from "@/components/providers/ProtectedRoute";
 import Container from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -99,7 +98,6 @@ export default function ProfilePage() {
   const gamification = stats.gamification || {};
 
   return (
-    <ProtectedRoute>
       <Container className="pt-32 pb-20 max-w-6xl">
         <div className="relative mb-12">
           <div className="absolute -left-4 top-0 w-1 h-12 bg-primary rounded-full" />
@@ -696,6 +694,5 @@ export default function ProfilePage() {
           </div>
         </div>
       </Container>
-    </ProtectedRoute>
   );
 }

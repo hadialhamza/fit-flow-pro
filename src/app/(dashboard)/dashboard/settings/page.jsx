@@ -22,7 +22,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import InputGroup from "@/components/ui/InputGroup";
 import { useUser, useLogout, useUpdateProfile } from "@/hooks/useAuth";
-import ProtectedRoute from "@/components/providers/ProtectedRoute";
 import Container from "@/components/ui/Container";
 import axiosInstance from "@/lib/axios";
 import { toast } from "sonner";
@@ -58,8 +57,7 @@ const SettingsPage = () => {
   };
 
   return (
-    <ProtectedRoute>
-      <Container className="pt-32 pb-12 max-w-4xl">
+    <Container className="pt-32 pb-12 max-w-4xl">
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700 pb-20">
           {/* Header */}
           <div>
@@ -128,7 +126,6 @@ const SettingsPage = () => {
           </div>
         </div>
       </Container>
-    </ProtectedRoute>
   );
 };
 

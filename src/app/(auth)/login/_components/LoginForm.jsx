@@ -19,6 +19,31 @@ const LoginForm = () => {
     defaultValues: { email: "", password: "" }
   });
 
+  const [userToRedirect, setUserToRedirect] = React.useState(null);
+
+  React.useEffect(() => {
+    if (userToRedirect) {
+      // Set cookies for proxy.js to read
+      document.cookie = `user_role=${userToRedirect?.role}; path=/; max-age=604800; SameSite=Lax`;
+      document.cookie = `is_profile_complete=${userToRedirect?.isProfileComplete}; path=/; max-age=604800; SameSite=Lax`;
+
+      // If user profile is not complete, redirect to onboarding
+      if (!userToRedirect?.isProfileComplete) {
+        router.push("/onboarding");
+        return;
+      }
+
+      // Redirect based on role if profile is complete
+      if (userToRedirect?.role === "admin") {
+        router.push("/dashboard/admin");
+      } else if (userToRedirect?.role === "trainer") {
+        router.push("/dashboard/trainer");
+      } else {
+        router.push("/dashboard");
+      }
+    }
+  }, [userToRedirect, router]);
+
   const onSubmit = async (data) => {
     try {
       const user = await loginMutation({
@@ -31,20 +56,8 @@ const LoginForm = () => {
         "Welcome to FitFlow Pro. Let's start!",
       );
 
-      // If user profile is not complete, redirect to onboarding
-      if (!user?.isProfileComplete) {
-        router.push("/onboarding");
-        return;
-      }
-
-      // Redirect based on role if profile is complete
-      if (user?.role === "admin") {
-        router.push("/dashboard/admin");
-      } else if (user?.role === "trainer") {
-        router.push("/dashboard/trainer");
-      } else {
-        router.push("/dashboard");
-      }
+      // Trigger the side effect for cookies and redirection
+      setUserToRedirect(user);
     } catch (error) {
       // Error mapped from axios instance logic or backend message
       customToast.error(
