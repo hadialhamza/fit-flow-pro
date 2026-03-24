@@ -105,6 +105,9 @@ const Footer = () => {
               <FooterLink href="/badges" icon={Award}>
                 Badges & Rewards
               </FooterLink>
+              <FooterLink href="/contact-us" icon={Mail}>
+                Contact Us
+              </FooterLink>
             </FooterColumn>
 
             {/* 4️⃣ Newsletter */}
