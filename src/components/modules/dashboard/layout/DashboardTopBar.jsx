@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Search, Bell, Menu } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
-import UserDropdown from "@/components/shared/navbar/UserDropdown";
+import UserDropdown from "@/app/(main)/_components/navbar/UserDropdown";
 import { cn } from "@/lib/utils";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 

@@ -1,4 +1,4 @@
-import HomeClient from "../../components/modules/home/HomeClient";
+import HomeClient from "./_components/home/HomeClient";
 
 export const metadata = {
   title: "FitFlow Pro — Train Smarter, Track Better, Transform Faster",

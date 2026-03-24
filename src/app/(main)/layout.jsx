@@ -1,5 +1,5 @@
-import Navbar from "@/components/shared/navbar/Navbar";
-import Footer from "@/components/shared/footer/Footer";
+import Footer from "./_components/footer/Footer";
+import Navbar from "./_components/navbar/Navbar";
 
 export default function MainLayout({ children }) {
   return (
