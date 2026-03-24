@@ -5,8 +5,9 @@ import Image from "next/image";
 import { Search, Bell, Menu } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
-import UserDropdown from "@/components/shared/navbar/UserDropdown";
+import UserDropdown from "@/app/(main)/_components/navbar/UserDropdown";
 import { cn } from "@/lib/utils";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const DashboardTopBar = ({ className, onMenuToggle }) => {
   return (
@@ -63,6 +64,9 @@ const DashboardTopBar = ({ className, onMenuToggle }) => {
           <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-red-500 animate-pulse" />
           <span className="sr-only">Notifications</span>
         </Button>
+
+        {/* Theme Toggle */}
+        <ThemeToggle />
 
         {/* Profile Avatar */}
         <div className="relative">

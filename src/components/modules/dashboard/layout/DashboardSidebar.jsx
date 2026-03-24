@@ -17,9 +17,10 @@ import {
   User,
   ShieldCheck,
   Trophy,
-  BarChart3,
   UserCheck,
   Activity,
+  LayoutTemplate,
+  BarChart3,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "motion/react";
@@ -61,6 +62,12 @@ const navigation = [
     name: "Achievements",
     href: "/dashboard/achievements",
     icon: Trophy,
+    active: true,
+  },
+  {
+    name: "Performance",
+    href: "/dashboard/performance",
+    icon: BarChart3,
     active: true,
   },
 ];
@@ -199,17 +206,16 @@ const DashboardSidebar = ({ className }) => {
                 <span>Manage Users</span>
               </Link>
               <Link
-                href="#"
-                onClick={(e) => e.preventDefault()}
+                href="/dashboard/admin/trainers"
                 className={cn(
-                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors text-muted-foreground/50 cursor-not-allowed",
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  pathname === "/dashboard/admin/trainers"
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
                 <UserCheck className="h-4 w-4" />
                 <span>Manage Trainers</span>
-                <span className="ml-auto text-[10px] bg-muted text-muted-foreground px-1.5 py-0.5 rounded-full">
-                  Soon
-                </span>
               </Link>
               <Link
                 href="/dashboard/admin/exercises"
@@ -246,6 +252,18 @@ const DashboardSidebar = ({ className }) => {
               >
                 <BarChart3 className="h-4 w-4" />
                 <span>Reports & Analytics</span>
+              </Link>
+              <Link
+                href="/dashboard/admin/content-management"
+                className={cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  pathname === "/dashboard/admin/content-management"
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                )}
+              >
+                <LayoutTemplate className="h-4 w-4" />
+                <span>Content Management</span>
               </Link>
             </div>
           )}

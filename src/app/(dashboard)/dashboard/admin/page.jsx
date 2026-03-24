@@ -23,7 +23,7 @@ import {
     Area
 } from "recharts";
 import Loader from "@/components/ui/Loader";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 export default function AdminDashboardPage() {

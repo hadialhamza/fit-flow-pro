@@ -17,3 +17,8 @@ export const updateUserProfile = async (profileData) => {
   const response = await axiosInstance.patch("/users/profile", profileData);
   return response.data.data;
 };
+// Fetch full profile with aggregated stats
+export const fetchFullProfile = async () => {
+  const response = await axiosInstance.get("/users/profile-full");
+  return response.data.data;
+};

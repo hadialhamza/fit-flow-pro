@@ -1,9 +1,9 @@
 import { Outfit, DM_Sans } from "next/font/google";
 import "./globals.css";
-import ToastProvider from "@/components/ui/ToastProvider";
-import { ThemeProvider } from "@/components/ui/ThemeProvider";
-import QueryProvider from "@/providers/QueryProvider";
-import GoToTop from "@/components/shared/GoToTop";
+import ToastProvider from "@/components/providers/ToastProvider";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import QueryProvider from "@/components/providers/QueryProvider";
+import GoToTop from "@/components/ui/GoToTop";
 
 const outfit = Outfit({
   variable: "--font-outfit",

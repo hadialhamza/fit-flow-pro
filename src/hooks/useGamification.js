@@ -9,7 +9,15 @@ export const useGamification = () => {
     });
   };
 
+  const useLeaderboard = () => {
+    return useQuery({
+      queryKey: ["gamification", "leaderboard"],
+      queryFn: gamificationApi.getLeaderboard,
+    });
+  };
+
   return {
     useUserProgress,
+    useLeaderboard,
   };
 };
