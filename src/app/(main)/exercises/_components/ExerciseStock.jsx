@@ -5,93 +5,64 @@ import { useEffect, useState } from "react";
 import { Dumbbell } from "lucide-react";
 import ExerciseCard from "./ExerciseCard";
 import ExerciseDetails from "./ExerciseDetails";
+import { getAllExercises } from "@/api/exercise.api";
 
 export default function ExerciseStock({ setExerciseCount }) {
 
   const searchParams = useSearchParams();
 
-  const [allExercises, setAllExercises] = useState([]);
-  const [filteredExercises, setFilteredExercises] = useState([]);
+  const [exercises, setExercises] = useState([]);
   const [selectedExercise, setSelectedExercise] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   const searchQuery = searchParams.get("search") || "";
   const selectedType = searchParams.get("type") || "All";
   const selectedBodyPart = searchParams.get("bodyPart") || "All";
   const selectedEquipment = searchParams.get("equipment") || "All";
-  const selectedDifficulty = searchParams.get("difficulty") || "All";
 
   // Load Data
+
   useEffect(() => {
     const loadExercises = async () => {
-      const res = await fetch("/Exercises.json");
-      const data = await res.json();
-      setAllExercises(data);
-      setFilteredExercises(data);
-      setExerciseCount(data.length);
+      try {
+        setLoading(true);
+
+        const params = {
+          search: searchQuery || undefined,
+          category: selectedType !== "All" ? selectedType : undefined,
+          bodyPart: selectedBodyPart !== "All" ? selectedBodyPart : undefined,
+          equipment: selectedEquipment !== "All" ? selectedEquipment : undefined,
+        };
+
+        const data = await getAllExercises(params);
+
+        setExercises(data || []);
+        setExerciseCount(data?.length || 0);
+      }
+      catch (error) {
+        console.error("Failed to load exercises:", error);
+      }
+      finally {
+        setLoading(false);
+      }
     };
 
     loadExercises();
-  }, [setExerciseCount]);
-
-  // Filtering
-
-  useEffect(() => {
-
-    let filtered = [...allExercises];
-
-    // Search
-    if (searchQuery) {
-      filtered = filtered.filter((ex) =>
-        ex.name.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-    }
-
-    // Type
-    if (selectedType !== "All") {
-      filtered = filtered.filter((ex) =>
-        ex.types?.includes(selectedType)
-      );
-    }
-
-    // Body Part
-    if (selectedBodyPart !== "All") {
-      filtered = filtered.filter((ex) =>
-        ex.bodyParts?.includes(selectedBodyPart)
-      );
-    }
-
-    // Equipment
-    if (selectedEquipment !== "All") {
-      filtered = filtered.filter((ex) =>
-        ex.equipment?.includes(selectedEquipment)
-      );
-    }
-
-    // Difficulty
-    if (selectedDifficulty !== "All") {
-      filtered = filtered.filter((ex) =>
-        ex.difficulty === selectedDifficulty
-      );
-    }
-
-    setFilteredExercises(filtered);
-    setExerciseCount(filtered.length);
-
-  }, [
-    searchQuery,
-    selectedType,
-    selectedBodyPart,
-    selectedEquipment,
-    selectedDifficulty,
-    allExercises,
-    setExerciseCount
-  ]);
+  }, [searchQuery, selectedType, selectedBodyPart, selectedEquipment]);
 
   return (
     <>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
 
-        {filteredExercises.length === 0 && (
+        {loading && (
+          <div className="col-span-full text-center my-24">
+            <p className="text-muted-foreground text-xl">
+              Loading exercises...
+            </p>
+          </div>
+        )}
+
+        {!loading && exercises.length === 0 && (
           <div className="col-span-full text-center my-24">
             <div className="flex flex-col items-center gap-4">
               <Dumbbell className="w-16 h-16 text-muted-foreground" />
@@ -102,9 +73,9 @@ export default function ExerciseStock({ setExerciseCount }) {
           </div>
         )}
 
-        {filteredExercises.map(exercise => (
+        {!loading && exercises.map(exercise => (
           <ExerciseCard
-            key={exercise.id}
+            key={exercise._id || exercise.id}
             exercise={exercise}
             onClick={() => setSelectedExercise(exercise)}
           />
@@ -116,7 +87,7 @@ export default function ExerciseStock({ setExerciseCount }) {
       {selectedExercise && (
         <ExerciseDetails
           exercise={selectedExercise}
-          exercises={allExercises}
+          exercises={exercises}
           onClose={() => setSelectedExercise(null)}
         />
       )}

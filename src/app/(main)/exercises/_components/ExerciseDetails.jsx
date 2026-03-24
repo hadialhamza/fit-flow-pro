@@ -1,6 +1,6 @@
 "use client";
 
-import { X, Play, CheckCircle, AlertCircle, TrendingUp, Dumbbell } from "lucide-react";
+import { X, Play, CheckCircle, AlertCircle, TrendingUp, Dumbbell, Activity } from "lucide-react";
 import { useEffect } from "react";
 
 export default function ExerciseDetails({ exercise, exercises, onClose }) {
@@ -23,8 +23,6 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
 
         return () => window.removeEventListener("keydown", handleEscape);
     }, [onClose]);
-
-    const image = exercise.images?.[0];
 
     const relatedExercises = exercises
         ?.filter(ex => ex.id !== exercise.id)
@@ -70,7 +68,7 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
                         {/* Main preview */}
                         <div className="relative aspect-video bg-muted rounded-2xl overflow-hidden">
                             <img
-                                src={image}
+                                src={exercise.images}
                                 alt={exercise.name}
                                 onError={(e) => {
                                     e.currentTarget.style.display = "none";
@@ -83,11 +81,11 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
                                 <Dumbbell className="w-20 h-20 text-muted-foreground" />
                             </div>
 
-                            <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
+                            {/* <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
                                 <button className="w-16 h-16 rounded-full bg-primary flex items-center justify-center">
                                     <Play className="w-7 h-7 text-white ml-1" fill="currentColor" />
                                 </button>
-                            </div>
+                            </div> */}
                         </div>
 
                         {/* Target Muscles */}
@@ -134,16 +132,28 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
 
                         {/* Thumbnail Previews */}
                         <div className="grid grid-cols-4 gap-3">
+                            {exercise.images
+                                ?.filter(img => img)
+                                .map((img, i) => (
+                                    <div
+                                        key={i}
+                                        className="aspect-video bg-muted rounded-lg border border-border overflow-hidden hover:shadow-lg transition flex items-center justify-center"
+                                    >
+                                        <img
+                                            src={img}
+                                            alt={`thumbnail-${i}`}
+                                            onError={(e) => {
+                                                e.currentTarget.style.display = "none";
+                                                e.currentTarget.nextSibling.style.display = "flex";
+                                            }}
+                                            className="w-full h-full object-cover"
+                                        />
 
-                            {[1, 2, 3, 4].map((i) => (
-
-                                <button
-                                    key={i}
-                                    className="aspect-video bg-muted rounded-lg border border-border hover:shadow-lg transition flex items-center justify-center"
-                                >
-                                    <Dumbbell className="w-6 h-6 text-muted-foreground" />
-                                </button>
-                            ))}
+                                        <div className="hidden items-center justify-center h-full w-full">
+                                            <Dumbbell className="w-6 h-6 text-muted-foreground" />
+                                        </div>
+                                    </div>
+                                ))}
                         </div>
                     </div>
 
@@ -152,19 +162,23 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
                     <div className="space-y-6">
 
                         {/* Title */}
-                        <div>
-                            <h2 className="text-3xl font-bold mb-4">
-                                {exercise.name}
-                            </h2>
+                        <h2 className="text-3xl font-bold">
+                            {exercise.title}
+                        </h2>
 
-                            <div className="flex flex-wrap gap-2">
-
-                                {exercise.bodyParts.map(part => (
+                        {/* Meta */}
+                        <div className="space-y-4">
+                            <div className="flex items-center gap-2.5">
+                                <Activity className="h-4.5 w-4.5" />
+                                {exercise.bodyParts?.map(part => (
                                     <span key={part} className="px-3 py-1 rounded-lg text-sm bg-linear-to-r from-purple-400/10 to-purple-400/30 border border-purple-500/30 text-foreground">
                                         {part}
                                     </span>
                                 ))}
+                            </div>
 
+                            <div className="flex items-center gap-2.5">
+                                <Dumbbell className="h-4.5 w-4.5" />
                                 {exercise.equipment.map(eq => (
                                     <span key={eq} className="px-3 py-1 rounded-lg text-sm bg-linear-to-r from-indigo-400/10 to-indigo-400/30 border border-indigo-500/30 text-foreground">
                                         {eq}
@@ -278,15 +292,22 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
                     </div>
                 </div>
             </div>
-        </div>
+        </div >
     );
 }
 
 function Box({ title, value }) {
+
+    const sets = value?.sets;
+    const reps = value?.reps;
+
     return (
         <div className="bg-muted border border-border shadow-md rounded-xl p-4 text-center">
             <p className="text-sm text-muted-foreground mb-2">{title}</p>
-            <p className="font-semibold">{value}</p>
+
+            <p className="font-semibold">
+                {sets && reps ? `${sets} × ${reps}` : "—"}
+            </p>
         </div>
     );
 }
