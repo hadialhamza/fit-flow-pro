@@ -384,15 +384,22 @@ const ExerciseLibraryPage = () => {
                 <div className="group bg-secondary/70 border border-border/70 rounded-2xl overflow-hidden hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5 transition-all">
 
                   {/* Image */}
-                  <div className="relative h-44 overflow-hidden bg-muted flex items-center justify-center">
-                    <img
-                      src={exercise.images}
-                      alt={exercise.title}
+                  <div className="relative h-44 overflow-hidden bg-muted">
+                    <Image
+                      src={
+                        exercise.media?.gifUrl ||
+                        (Array.isArray(exercise.images) ? exercise.images[0] : exercise.images) ||
+                        "https://res.cloudinary.com/djmfhatti/image/upload/v1774424791/josh-duke-RNbKTcDdTp8-unsplash_let15f.jpg"
+                      }
+                      alt={exercise.name || exercise.title || "Exercise"}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      unoptimized={!!exercise.media?.gifUrl}
                       onError={(e) => {
-                        e.currentTarget.style.display = "none";
-                        e.currentTarget.nextSibling.style.display = "flex";
+                        e.currentTarget.src = "https://res.cloudinary.com/djmfhatti/image/upload/v1774424791/josh-duke-RNbKTcDdTp8-unsplash_let15f.jpg";
+                        e.currentTarget.srcset = "";
                       }}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      className="object-cover group-hover:scale-110 transition-transform duration-500"
                     />
 
                     <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-60 transition-opacity group-hover:opacity-40" />
@@ -406,28 +413,28 @@ const ExerciseLibraryPage = () => {
                   </div>
 
                   <div className="p-4">
-                    <h3 className="font-black tracking-tight group-hover:text-primary transition-colors line-clamp-1 mb-2">
-                      {exercise.title}
+                    <h3 className="font-black tracking-tight group-hover:text-primary transition-colors line-clamp-1 mb-2 capitalize">
+                      {exercise.name || exercise.title}
                     </h3>
 
                     <div className="flex flex-wrap items-center gap-2 mb-3">
-                      <div className="flex items-center gap-1">
-                        <Activity className="h-3.5 w-3.5" />
-                        {exercise.bodyParts?.map(part => (
-                          <span key={part} className="text-xs px-2.5 py-1 bg-linear-to-r from-purple-400/10 to-purple-400/30 text-foreground rounded">
-                            {part}
+                      {exercise.bodyPart && (
+                        <div className="flex items-center gap-1">
+                          <Activity className="h-3.5 w-3.5" />
+                          <span className="text-xs px-2.5 py-1 bg-linear-to-r from-purple-400/10 to-purple-400/30 text-foreground rounded capitalize">
+                            {exercise.bodyPart}
                           </span>
-                        ))}
-                      </div>
+                        </div>
+                      )}
 
-                      <div className="flex items-center gap-1">
-                        <Dumbbell className="h-3.5 w-3.5" />
-                        {(Array.isArray(exercise.equipment) ? exercise.equipment : exercise.equipment ? [exercise.equipment] : []).map(eq => (
-                          <span key={eq} className="text-xs px-2.5 py-1 bg-linear-to-r from-indigo-400/10 to-indigo-400/30 text-foreground rounded">
-                            {eq}
+                      {exercise.equipment && (
+                        <div className="flex items-center gap-1">
+                          <Dumbbell className="h-3.5 w-3.5" />
+                          <span className="text-xs px-2.5 py-1 bg-linear-to-r from-indigo-400/10 to-indigo-400/30 text-foreground rounded capitalize">
+                            {exercise.equipment}
                           </span>
-                        ))}
-                      </div>
+                        </div>
+                      )}
                     </div>
 
                     <div className="flex items-center gap-2 pt-2 border-t-2 border-border">

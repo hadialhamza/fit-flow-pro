@@ -178,16 +178,17 @@ export default function UserExerciseLibraryPage() {
                   <div className="relative aspect-video overflow-hidden bg-muted">
                     <Image
                       src={
-                        exercise.thumbnail ||
+                        exercise.media?.gifUrl ||
                         "https://images.unsplash.com/photo-1517836357463-d25dfeac3438"
                       }
-                      alt={exercise.title || "Exercise"}
+                      alt={exercise.name || "Exercise"}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out"
+                      unoptimized={!!exercise.media?.gifUrl}
                     />
 
-                    {exercise.videoUrl && (
+                    {exercise.media?.gifUrl && (
                       <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100 duration-300">
                         <div className="w-12 h-12 rounded-full bg-primary/90 text-white flex items-center justify-center shadow-[0_0_15px_rgba(255,255,255,0.3)] transform scale-75 group-hover:scale-100 transition-all duration-500">
                           <MonitorPlay className="w-5 h-5 ml-0.5" />
@@ -204,13 +205,13 @@ export default function UserExerciseLibraryPage() {
 
                   <CardContent className="p-5 flex-1 flex flex-col">
                     <div className="mb-4 flex-1">
-                      <h3 className="font-bold text-lg text-foreground mb-1 line-clamp-1 group-hover:text-primary transition-colors">
-                        {exercise.title}
+                      <h3 className="font-bold text-lg text-foreground mb-1 line-clamp-1 group-hover:text-primary transition-colors capitalize">
+                        {exercise.name}
                       </h3>
-                      <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground/80 lowercase">
+                      <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground/80 capitalize">
                         <span>{exercise.equipment || "No Eq."}</span>
                         <span className="w-1 h-1 rounded-full bg-border"></span>
-                        <span>{exercise.level}</span>
+                        <span>{exercise.difficulty}</span>
                       </div>
                     </div>
 
