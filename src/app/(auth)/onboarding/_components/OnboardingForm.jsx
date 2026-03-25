@@ -94,6 +94,9 @@ export default function OnboardingForm() {
           "We have calculated your metrics.",
         );
 
+        // Update the cookie so proxy.js allows navigation to /dashboard
+        document.cookie = `is_profile_complete=true; path=/; max-age=604800; SameSite=Lax`;
+
         if (data && data.calculatedMetrics) {
           setCalculatedMetrics(data.calculatedMetrics);
           setShowModal(true);
