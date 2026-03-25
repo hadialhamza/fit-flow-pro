@@ -103,7 +103,7 @@ export default function SearchFilter({ exerciseCount }) {
     selectedDifficulty !== "All";
 
   return (
-    <div className="sticky z-50">
+    <div className="relative z-10">
       <div className="bg-secondary/60 border border-border rounded-2xl p-5 backdrop-blur-xl shadow-lg">
 
         {/* Search */}

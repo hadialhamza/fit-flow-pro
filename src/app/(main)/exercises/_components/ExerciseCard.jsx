@@ -12,11 +12,11 @@ export default function ExerciseCard({ exercise, onClick }) {
             {/* Image */}
             <div className="relative h-44 overflow-hidden bg-muted flex items-center justify-center">
                 <img
-                    src={exercise.images}
-                    alt={exercise.title}
+                    src={exercise.media?.gifUrl || exercise.media?.videoUrl || exercise.images || "https://images.unsplash.com/photo-1517836357463-d25dfeac3438"}
+                    alt={exercise.name || exercise.title || "Exercise"}
                     onError={(e) => {
                         e.currentTarget.style.display = "none";
-                        e.currentTarget.nextSibling.style.display = "flex";
+                        e.currentTarget.nextSibling?.classList?.remove("hidden");
                     }}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
@@ -27,14 +27,13 @@ export default function ExerciseCard({ exercise, onClick }) {
                 <div
                     className="absolute top-3 left-3 flex flex-wrap gap-1.5 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-0"
                 >
-                    {exercise.category.map(cat => (
+                    {exercise.category && (
                         <span
-                            key={cat}
-                            className="text-xs px-2.5 py-1 bg-linear-to-r from-black/40 to-black/50 text-white font-semibold rounded-full"
+                            className="text-xs px-2.5 py-1 bg-linear-to-r from-black/40 to-black/50 text-white font-semibold rounded-full capitalize"
                         >
-                            {cat}
+                            {exercise.category}
                         </span>
-                    ))}
+                    )}
                 </div>
 
                 {/* Hover Play */}
@@ -47,32 +46,26 @@ export default function ExerciseCard({ exercise, onClick }) {
 
             {/* Content */}
             <div className="p-4 space-y-2">
-                <h3 className="font-black tracking-tight group-hover:text-primary transition-colors line-clamp-1">
-                    {exercise.title}
+                <h3 className="font-black tracking-tight group-hover:text-primary transition-colors line-clamp-1 capitalize">
+                    {exercise.name || exercise.title}
                 </h3>
 
                 <div className="flex items-center gap-1">
                     <Activity className="h-3.5 w-3.5" />
-                    {exercise.bodyParts?.map(part => (
-                        <span
-                            key={part}
-                            className="text-xs px-2.5 py-1 bg-linear-to-r from-purple-400/10 to-purple-400/30 text-foreground rounded"
-                        >
-                            {part}
+                    {exercise.bodyPart && (
+                        <span className="text-xs px-2.5 py-1 bg-linear-to-r from-purple-400/10 to-purple-400/30 text-foreground rounded capitalize">
+                            {exercise.bodyPart}
                         </span>
-                    ))}
+                    )}
                 </div>
 
                 <div className="flex items-center gap-1">
                     <Dumbbell className="h-3.5 w-3.5" />
-                    {exercise.equipment.map(eq => (
-                        <span
-                            key={eq}
-                            className="text-xs px-2.5 py-1 bg-linear-to-r from-indigo-400/10 to-indigo-400/30 text-foreground rounded"
-                        >
-                            {eq}
+                    {exercise.equipment && (
+                        <span className="text-xs px-2.5 py-1 bg-linear-to-r from-indigo-400/10 to-indigo-400/30 text-foreground rounded capitalize">
+                            {exercise.equipment}
                         </span>
-                    ))}
+                    )}
                 </div>
 
                 {/* <button className="w-full py-1.5 text-sm rounded-lg border border-border hover:bg-primary hover:text-white transition">
