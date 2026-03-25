@@ -95,13 +95,14 @@ export default function OnboardingForm() {
         );
 
         // Update the cookie so proxy.js allows navigation to /dashboard
-        document.cookie = `is_profile_complete=true; path=/; max-age=604800; SameSite=Lax`;
+        const secureFlag = window.location.protocol === "https:" ? "Secure;" : "";
+        document.cookie = `is_profile_complete=true; path=/; max-age=604800; SameSite=Lax; ${secureFlag}`;
 
         if (data && data.calculatedMetrics) {
           setCalculatedMetrics(data.calculatedMetrics);
           setShowModal(true);
         } else {
-          router.push("/dashboard");
+          window.location.href = "/dashboard";
         }
       },
       onError: (error) => {
@@ -232,7 +233,9 @@ export default function OnboardingForm() {
       <OnboardingCompletionModal
         isOpen={showModal}
         metrics={calculatedMetrics}
-        onContinue={() => router.push("/dashboard")}
+        onContinue={() => {
+          window.location.href = "/dashboard";
+        }}
       />
     </>
   );
