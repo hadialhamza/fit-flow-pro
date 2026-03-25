@@ -48,9 +48,9 @@ const navigation = [
   { name: "Goals", href: "/dashboard/goals", icon: Target, active: true },
   {
     name: "Community",
-    href: "/dashboard/community",
+    href: "/community",
     icon: Users,
-    active: false,
+    active: true,
   },
   {
     name: "Lifestyle",
