@@ -1,13 +1,16 @@
 import axiosInstance from "@/lib/axios";
 
 /**
- * Fetch all exercises with optional filtering.
- * @param {Object} params - Query parameters (category, level, search)
- * @returns {Promise<Object>} - Substantive res.data containing response list.
+ * Fetch exercises with pagination and optional filtering.
+ * @param {Object} params - Query parameters (category, level, search, page, limit)
+ * @returns {Promise<Object>} - { exercises, pagination }
  */
 export const getAllExercises = async (params = {}) => {
   const response = await axiosInstance.get("/exercises", { params });
-  return response.data?.data;
+  return {
+    exercises: response.data?.data || [],
+    pagination: response.data?.pagination || {},
+  };
 };
 
 /**

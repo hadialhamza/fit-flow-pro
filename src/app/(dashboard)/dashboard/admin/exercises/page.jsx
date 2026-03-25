@@ -14,6 +14,10 @@ import {
   X,
   Trash2Icon,
   Blend,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import InputGroup from "@/components/ui/InputGroup";
@@ -25,9 +29,12 @@ import { useExercise } from "@/hooks/useExercise";
 import Modal from "@/components/ui/Modal";
 import { customToast } from "@/components/ui/customToast";
 
+const ITEMS_PER_PAGE = 12;
+
 const ExerciseLibraryPage = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
+  const [currentPage, setCurrentPage] = useState(1);
 
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -142,17 +149,47 @@ const ExerciseLibraryPage = () => {
 
   const { useGetAllExercises, useCreateExercise, useUpdateExercise, useDeleteExercise } = useExercise();
 
-  const { data: exercisesData, isLoading } = useGetAllExercises({
+  const { data, isLoading, isFetching } = useGetAllExercises({
     category: activeCategory,
     search: searchQuery,
+    page: currentPage,
+    limit: ITEMS_PER_PAGE,
   });
 
   const createMutation = useCreateExercise();
   const updateMutation = useUpdateExercise();
   const deleteMutation = useDeleteExercise();
 
-  const exercises = exercisesData || [];
-  // console.log("Exercises Data:", exercises);
+  const exercises = data?.exercises || [];
+  const pagination = data?.pagination || {};
+
+  // Reset to page 1 when filters change
+  const handleCategoryChange = (cat) => {
+    setActiveCategory(cat);
+    setCurrentPage(1);
+  };
+
+  const handleSearchChange = (e) => {
+    setSearchQuery(e.target.value);
+    setCurrentPage(1);
+  };
+
+  // Pagination helpers
+  const generatePageNumbers = () => {
+    const { totalPages, currentPage: page } = pagination;
+    if (!totalPages) return [];
+    const pages = [];
+    const maxVisible = 5;
+    let start = Math.max(1, page - Math.floor(maxVisible / 2));
+    let end = Math.min(totalPages, start + maxVisible - 1);
+    if (end - start + 1 < maxVisible) {
+      start = Math.max(1, end - maxVisible + 1);
+    }
+    for (let i = start; i <= end; i++) {
+      pages.push(i);
+    }
+    return pages;
+  };
 
   const validateForm = () => {
     if (!formData.title.trim()) return "Exercise Title is required";
@@ -325,7 +362,7 @@ const ExerciseLibraryPage = () => {
             placeholder="Search exercises by title or equipment..."
             icon={Search}
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={handleSearchChange}
             className="h-12 border-border/50 bg-card/50"
           />
         </div>
@@ -334,7 +371,7 @@ const ExerciseLibraryPage = () => {
           {categoriesOpt.map((cat) => (
             <button
               key={cat}
-              onClick={() => setActiveCategory(cat)}
+              onClick={() => handleCategoryChange(cat)}
               className={cn(
                 "px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap",
                 activeCategory === cat
@@ -392,15 +429,22 @@ const ExerciseLibraryPage = () => {
                 <div className="group bg-secondary/70 border border-border/70 rounded-2xl overflow-hidden hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5 transition-all">
 
                   {/* Image */}
-                  <div className="relative h-44 overflow-hidden bg-muted flex items-center justify-center">
-                    <img
-                      src={exercise.images}
-                      alt={exercise.title}
+                  <div className="relative h-44 overflow-hidden bg-muted">
+                    <Image
+                      src={
+                        exercise.media?.gifUrl ||
+                        (Array.isArray(exercise.images) ? exercise.images[0] : exercise.images) ||
+                        "https://res.cloudinary.com/djmfhatti/image/upload/v1774424791/josh-duke-RNbKTcDdTp8-unsplash_let15f.jpg"
+                      }
+                      alt={exercise.name || exercise.title || "Exercise"}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      unoptimized={!!exercise.media?.gifUrl}
                       onError={(e) => {
-                        e.currentTarget.style.display = "none";
-                        e.currentTarget.nextSibling.style.display = "flex";
+                        e.currentTarget.src = "https://res.cloudinary.com/djmfhatti/image/upload/v1774424791/josh-duke-RNbKTcDdTp8-unsplash_let15f.jpg";
+                        e.currentTarget.srcset = "";
                       }}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      className="object-cover group-hover:scale-110 transition-transform duration-500"
                     />
 
                     <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-60 transition-opacity group-hover:opacity-40" />
@@ -480,6 +524,54 @@ const ExerciseLibraryPage = () => {
               </p>
             </div>
           </motion.div>
+        </div>
+      )}
+
+      {/* Pagination Controls */}
+      {pagination.totalPages > 1 && (
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 pb-2">
+          <p className="text-sm text-muted-foreground font-medium order-2 sm:order-1">
+            Showing{" "}
+            <span className="text-foreground font-semibold">
+              {(pagination.currentPage - 1) * pagination.limit + 1}
+            </span>
+            -
+            <span className="text-foreground font-semibold">
+              {Math.min(pagination.currentPage * pagination.limit, pagination.totalExercises)}
+            </span>{" "}
+            of{" "}
+            <span className="text-foreground font-semibold">{pagination.totalExercises}</span>{" "}
+            exercises
+          </p>
+
+          <div className="flex items-center gap-1.5 order-1 sm:order-2">
+            <button onClick={() => setCurrentPage(1)} disabled={!pagination.hasPrevPage}
+              className="p-2 rounded-lg border border-border/50 bg-background text-muted-foreground hover:bg-primary hover:text-white hover:border-primary disabled:opacity-30 disabled:pointer-events-none transition-all" title="First page">
+              <ChevronsLeft className="w-4 h-4" />
+            </button>
+            <button onClick={() => setCurrentPage((p) => Math.max(1, p - 1))} disabled={!pagination.hasPrevPage}
+              className="p-2 rounded-lg border border-border/50 bg-background text-muted-foreground hover:bg-primary hover:text-white hover:border-primary disabled:opacity-30 disabled:pointer-events-none transition-all" title="Previous page">
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            {generatePageNumbers().map((pageNum) => (
+              <button key={pageNum} onClick={() => setCurrentPage(pageNum)}
+                className={`min-w-10 h-10 rounded-lg text-sm font-bold transition-all ${
+                  pageNum === pagination.currentPage
+                    ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-105"
+                    : "border border-border/50 bg-background text-muted-foreground hover:bg-secondary hover:text-foreground"
+                }`}>
+                {pageNum}
+              </button>
+            ))}
+            <button onClick={() => setCurrentPage((p) => Math.min(pagination.totalPages, p + 1))} disabled={!pagination.hasNextPage}
+              className="p-2 rounded-lg border border-border/50 bg-background text-muted-foreground hover:bg-primary hover:text-white hover:border-primary disabled:opacity-30 disabled:pointer-events-none transition-all" title="Next page">
+              <ChevronRight className="w-4 h-4" />
+            </button>
+            <button onClick={() => setCurrentPage(pagination.totalPages)} disabled={!pagination.hasNextPage}
+              className="p-2 rounded-lg border border-border/50 bg-background text-muted-foreground hover:bg-primary hover:text-white hover:border-primary disabled:opacity-30 disabled:pointer-events-none transition-all" title="Last page">
+              <ChevronsRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       )}
 
