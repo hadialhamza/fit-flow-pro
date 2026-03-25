@@ -24,8 +24,9 @@ const LoginForm = () => {
   React.useEffect(() => {
     if (userToRedirect) {
       // Set cookies for proxy.js to read
-      document.cookie = `user_role=${userToRedirect?.role}; path=/; max-age=604800; SameSite=Lax`;
-      document.cookie = `is_profile_complete=${userToRedirect?.isProfileComplete}; path=/; max-age=604800; SameSite=Lax`;
+      document.cookie = `is_authenticated=true; path=/; max-age=604800; SameSite=Lax`;
+      document.cookie = `user_role=${userToRedirect?.role || "user"}; path=/; max-age=604800; SameSite=Lax`;
+      document.cookie = `is_profile_complete=${Boolean(userToRedirect?.isProfileComplete)}; path=/; max-age=604800; SameSite=Lax`;
 
       // If user profile is not complete, redirect to onboarding
       if (!userToRedirect?.isProfileComplete) {

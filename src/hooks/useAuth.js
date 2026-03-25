@@ -56,6 +56,11 @@ export const useLogout = () => {
       await logoutUser();
     },
     onSuccess: () => {
+      // Clear frontend cookies used by proxy.js
+      document.cookie = "is_authenticated=; path=/; max-age=0";
+      document.cookie = "user_role=; path=/; max-age=0";
+      document.cookie = "is_profile_complete=; path=/; max-age=0";
+      
       queryClient.setQueryData(["authUser"], null);
       queryClient.clear();
     },

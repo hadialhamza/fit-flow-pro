@@ -2,13 +2,13 @@ import { NextResponse } from "next/server";
 
 export function proxy(request) {
   const { pathname } = request.nextUrl;
-  const token = request.cookies.get("token")?.value;
+  const isAuthenticated = request.cookies.get("is_authenticated")?.value === "true";
   const userRole = request.cookies.get("user_role")?.value;
   const isProfileComplete =
     request.cookies.get("is_profile_complete")?.value === "true";
 
-  // 1. If no token, redirect to login
-  if (!token) {
+  // 1. If not authenticated, redirect to login
+  if (!isAuthenticated) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("callbackUrl", pathname);
     return NextResponse.redirect(loginUrl);
