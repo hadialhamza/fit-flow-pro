@@ -362,35 +362,37 @@ const ExerciseLibraryPage = () => {
 
                     {/* Category */}
                     <div
-                      className="absolute top-3 left-3 px-2 py-1 rounded-full text-xs text-white uppercase font-semibold bg-linear-to-r from-black/40 to-black/50 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-0"
+                      className="absolute top-3 left-3 flex flex-wrap gap-1.5 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-0"
                     >
-                      {exercise.category}
+                      {exercise.category.map(cat => (
+                        <span key={cat} className="text-xs px-2.5 py-1 bg-linear-to-r from-black/40 to-black/50 text-white font-semibold rounded-full">
+                          {cat}
+                        </span>
+                      ))}
                     </div>
                   </div>
 
-                  <div className="p-4">
-                    <h3 className="font-black tracking-tight group-hover:text-primary transition-colors line-clamp-1 mb-2">
+                  <div className="p-4 space-y-2">
+                    <h3 className="font-black tracking-tight group-hover:text-primary transition-colors line-clamp-1">
                       {exercise.title}
                     </h3>
 
-                    <div className="flex flex-wrap items-center gap-2 mb-3">
-                      <div className="flex items-center gap-1">
-                        <Activity className="h-3.5 w-3.5" />
-                        {exercise.bodyParts?.map(part => (
-                          <span key={part} className="text-xs px-2.5 py-1 bg-linear-to-r from-purple-400/10 to-purple-400/30 text-foreground rounded">
-                            {part}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="flex items-center gap-1">
+                      <Activity className="h-3.5 w-3.5" />
+                      {exercise.bodyParts?.map(part => (
+                        <span key={part} className="text-xs px-2.5 py-1 bg-linear-to-r from-purple-400/10 to-purple-400/30 text-foreground rounded">
+                          {part}
+                        </span>
+                      ))}
+                    </div>
 
-                      <div className="flex items-center gap-1">
-                        <Dumbbell className="h-3.5 w-3.5" />
-                        {exercise.equipment.map(eq => (
-                          <span key={eq} className="text-xs px-2.5 py-1 bg-linear-to-r from-indigo-400/10 to-indigo-400/30 text-foreground rounded">
-                            {eq}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="flex items-center gap-1">
+                      <Dumbbell className="h-3.5 w-3.5" />
+                      {exercise.equipment.map(eq => (
+                        <span key={eq} className="text-xs px-2.5 py-1 bg-linear-to-r from-indigo-400/10 to-indigo-400/30 text-foreground rounded">
+                          {eq}
+                        </span>
+                      ))}
                     </div>
 
                     <div className="flex items-center gap-2 pt-2 border-t-2 border-border">
