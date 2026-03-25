@@ -7,7 +7,7 @@ const BlogHero = () => {
       tag="FitFlow Insights"
       title="Explore Fitness Science"
       subtitle="Discover the latest in nutrition, performance tracking, and behavioral engineering to optimize your health journey."
-      imageSrc="/assets/page/about-page.svg"
+      imageSrc="/assets/page/blog-page.svg"
     />
   );
 };

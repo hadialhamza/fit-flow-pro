@@ -14,7 +14,7 @@ export default function Exercises() {
     <main className="min-h-screen bg-background">
       <PageHeader
         title="Exercise Library"
-        imageSrc="/assets/page/about-page.svg"
+        imageSrc="/assets/page/exercise-page.svg"
       />
       <Container className="py-8">
         <SearchFilter exerciseCount={exerciseCount} />
