@@ -14,6 +14,10 @@ import {
   X,
   Trash2Icon,
   Blend,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import InputGroup from "@/components/ui/InputGroup";
@@ -24,9 +28,12 @@ import Image from "next/image";
 import { useExercise } from "@/hooks/useExercise";
 import Modal from "@/components/ui/Modal";
 
+const ITEMS_PER_PAGE = 12;
+
 const ExerciseLibraryPage = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
+  const [currentPage, setCurrentPage] = useState(1);
 
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -141,17 +148,47 @@ const ExerciseLibraryPage = () => {
 
   const { useGetAllExercises, useCreateExercise, useUpdateExercise, useDeleteExercise } = useExercise();
 
-  const { data: exercisesData, isLoading } = useGetAllExercises({
+  const { data, isLoading, isFetching } = useGetAllExercises({
     category: activeCategory,
     search: searchQuery,
+    page: currentPage,
+    limit: ITEMS_PER_PAGE,
   });
 
   const createMutation = useCreateExercise();
   const updateMutation = useUpdateExercise();
   const deleteMutation = useDeleteExercise();
 
-  const exercises = exercisesData || [];
-  // console.log("Exercises Data:", exercises);
+  const exercises = data?.exercises || [];
+  const pagination = data?.pagination || {};
+
+  // Reset to page 1 when filters change
+  const handleCategoryChange = (cat) => {
+    setActiveCategory(cat);
+    setCurrentPage(1);
+  };
+
+  const handleSearchChange = (e) => {
+    setSearchQuery(e.target.value);
+    setCurrentPage(1);
+  };
+
+  // Pagination helpers
+  const generatePageNumbers = () => {
+    const { totalPages, currentPage: page } = pagination;
+    if (!totalPages) return [];
+    const pages = [];
+    const maxVisible = 5;
+    let start = Math.max(1, page - Math.floor(maxVisible / 2));
+    let end = Math.min(totalPages, start + maxVisible - 1);
+    if (end - start + 1 < maxVisible) {
+      start = Math.max(1, end - maxVisible + 1);
+    }
+    for (let i = start; i <= end; i++) {
+      pages.push(i);
+    }
+    return pages;
+  };
 
   const handleOpenModal = (exercise = null) => {
     if (exercise) {
@@ -280,7 +317,7 @@ const ExerciseLibraryPage = () => {
             placeholder="Search exercises by title or equipment..."
             icon={Search}
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={handleSearchChange}
             className="h-12 border-border/50 bg-card/50"
           />
         </div>
@@ -289,7 +326,7 @@ const ExerciseLibraryPage = () => {
           {categoriesOpt.map((cat) => (
             <button
               key={cat}
-              onClick={() => setActiveCategory(cat)}
+              onClick={() => handleCategoryChange(cat)}
               className={cn(
                 "px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap",
                 activeCategory === cat
@@ -385,7 +422,7 @@ const ExerciseLibraryPage = () => {
 
                       <div className="flex items-center gap-1">
                         <Dumbbell className="h-3.5 w-3.5" />
-                        {exercise.equipment.map(eq => (
+                        {(Array.isArray(exercise.equipment) ? exercise.equipment : exercise.equipment ? [exercise.equipment] : []).map(eq => (
                           <span key={eq} className="text-xs px-2.5 py-1 bg-linear-to-r from-indigo-400/10 to-indigo-400/30 text-foreground rounded">
                             {eq}
                           </span>
@@ -433,6 +470,54 @@ const ExerciseLibraryPage = () => {
               </p>
             </div>
           </motion.div>
+        </div>
+      )}
+
+      {/* Pagination Controls */}
+      {pagination.totalPages > 1 && (
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 pb-2">
+          <p className="text-sm text-muted-foreground font-medium order-2 sm:order-1">
+            Showing{" "}
+            <span className="text-foreground font-semibold">
+              {(pagination.currentPage - 1) * pagination.limit + 1}
+            </span>
+            -
+            <span className="text-foreground font-semibold">
+              {Math.min(pagination.currentPage * pagination.limit, pagination.totalExercises)}
+            </span>{" "}
+            of{" "}
+            <span className="text-foreground font-semibold">{pagination.totalExercises}</span>{" "}
+            exercises
+          </p>
+
+          <div className="flex items-center gap-1.5 order-1 sm:order-2">
+            <button onClick={() => setCurrentPage(1)} disabled={!pagination.hasPrevPage}
+              className="p-2 rounded-lg border border-border/50 bg-background text-muted-foreground hover:bg-primary hover:text-white hover:border-primary disabled:opacity-30 disabled:pointer-events-none transition-all" title="First page">
+              <ChevronsLeft className="w-4 h-4" />
+            </button>
+            <button onClick={() => setCurrentPage((p) => Math.max(1, p - 1))} disabled={!pagination.hasPrevPage}
+              className="p-2 rounded-lg border border-border/50 bg-background text-muted-foreground hover:bg-primary hover:text-white hover:border-primary disabled:opacity-30 disabled:pointer-events-none transition-all" title="Previous page">
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            {generatePageNumbers().map((pageNum) => (
+              <button key={pageNum} onClick={() => setCurrentPage(pageNum)}
+                className={`min-w-10 h-10 rounded-lg text-sm font-bold transition-all ${
+                  pageNum === pagination.currentPage
+                    ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-105"
+                    : "border border-border/50 bg-background text-muted-foreground hover:bg-secondary hover:text-foreground"
+                }`}>
+                {pageNum}
+              </button>
+            ))}
+            <button onClick={() => setCurrentPage((p) => Math.min(pagination.totalPages, p + 1))} disabled={!pagination.hasNextPage}
+              className="p-2 rounded-lg border border-border/50 bg-background text-muted-foreground hover:bg-primary hover:text-white hover:border-primary disabled:opacity-30 disabled:pointer-events-none transition-all" title="Next page">
+              <ChevronRight className="w-4 h-4" />
+            </button>
+            <button onClick={() => setCurrentPage(pagination.totalPages)} disabled={!pagination.hasNextPage}
+              className="p-2 rounded-lg border border-border/50 bg-background text-muted-foreground hover:bg-primary hover:text-white hover:border-primary disabled:opacity-30 disabled:pointer-events-none transition-all" title="Last page">
+              <ChevronsRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       )}
 

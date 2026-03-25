@@ -22,10 +22,9 @@ export default function ExerciseDetailsModal({ isOpen, onClose, exercise }) {
               exercise.thumbnail ||
               "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=450&fit=crop"
             }
-            alt={exercise.title}
+            alt={exercise.title || "Exercise"}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            priority
             className="object-cover group-hover:scale-105 transition-transform duration-700"
           />
           {exercise.videoUrl && (
