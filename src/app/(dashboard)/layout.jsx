@@ -1,4 +1,3 @@
-import ProtectedRoute from "@/components/modules/auth/ProtectedRoute";
 import DashboardShell from "@/components/modules/dashboard/layout/DashboardShell";
 
 export const metadata = {
@@ -7,9 +6,5 @@ export const metadata = {
 };
 
 export default function DashboardLayout({ children }) {
-  return (
-    <ProtectedRoute>
-      <DashboardShell>{children}</DashboardShell>
-    </ProtectedRoute>
-  );
+  return <DashboardShell>{children}</DashboardShell>;
 }
