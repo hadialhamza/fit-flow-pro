@@ -23,6 +23,7 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useExercise } from "@/hooks/useExercise";
 import Modal from "@/components/ui/Modal";
+import { customToast } from "@/components/ui/customToast";
 
 const ExerciseLibraryPage = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -153,6 +154,21 @@ const ExerciseLibraryPage = () => {
   const exercises = exercisesData || [];
   // console.log("Exercises Data:", exercises);
 
+  const validateForm = () => {
+    if (!formData.title.trim()) return "Exercise Title is required";
+    if (formData.category.length === 0) return "Select at lease one category";
+    if (formData.bodyParts.length === 0) return "Select at lease one body area";
+    if (formData.equipment.length === 0) return "Select at lease one equipment";
+    if (formData.primaryMuscles.length === 0) return "Select at lease one primary muscle";
+    if (formData.secondaryMuscles.length === 0) return "Select at lease one secondary muscle";
+    if (formData.images.filter(Boolean).length === 0) return "Add image";
+    if (!formData.description.trim()) return "Description required";
+    if (formData.instructions.filter(Boolean).length === 0) return "Add at least one instruction";
+    if (formData.tips.filter(Boolean).length === 0) return "Add at least one tip";
+    if (!formData.sets.beginner.sets || !formData.sets.beginner.reps) return "Beginner sets & reps required";
+    return null;
+  };
+
   const handleOpenModal = (exercise = null) => {
     if (exercise) {
       setEditingExercise(exercise);
@@ -203,14 +219,43 @@ const ExerciseLibraryPage = () => {
     setEditingExercise(null);
   };
 
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
+  //   if (editingExercise) {
+  //     await updateMutation.mutateAsync({ id: editingExercise._id || editingExercise.id, ...formData });
+  //   } else {
+  //     await createMutation.mutateAsync(formData);
+  //   }
+  //   handleCloseModal();
+  // };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (editingExercise) {
-      await updateMutation.mutateAsync({ id: editingExercise._id || editingExercise.id, ...formData });
-    } else {
-      await createMutation.mutateAsync(formData);
+
+    const error = validateForm();
+    if (error) return customToast.error("Error", error);
+
+    const cleanedImages = formData.images.filter(Boolean);
+
+    try {
+      if (editingExercise) {
+        await updateMutation.mutateAsync({
+          id: editingExercise._id || editingExercise.id,
+          ...formData,
+          images: cleanedImages
+        });
+      }
+      else {
+        await createMutation.mutateAsync({
+          ...formData,
+          images: cleanedImages
+        });
+      }
+      handleCloseModal();
     }
-    handleCloseModal();
+    catch (err) {
+      console.error(err);
+    }
   };
 
   const handleDeleteClick = (id) => {
