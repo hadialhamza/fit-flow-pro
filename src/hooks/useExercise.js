@@ -5,12 +5,13 @@ import { customToast } from "@/components/ui/customToast";
 export const useExercise = () => {
   const queryClient = useQueryClient();
 
-  // Fetch all exercises
+  // Fetch exercises with pagination
   const useGetAllExercises = (filters = {}) => {
     return useQuery({
       queryKey: ["exercises", filters],
       queryFn: () => exerciseApi.getAllExercises(filters),
       staleTime: 1000 * 60 * 10,
+      placeholderData: (previousData) => previousData,
     });
   };
 
