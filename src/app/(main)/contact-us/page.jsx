@@ -13,7 +13,7 @@ export default function ContactUsPage() {
     <main className="min-h-screen bg-background pb-20 overflow-hidden">
       <PageHeader
         title="Meet Team CodeCrafters"
-        imageSrc="/assets/page/about-page.svg"
+        imageSrc="/assets/page/contactus-page.svg"
         imageAlt="Team CodeCrafters Showcase"
       />
       

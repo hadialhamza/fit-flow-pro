@@ -25,20 +25,17 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
     }, [onClose]);
 
     const relatedExercises = exercises
-        ?.filter(ex => ex.id !== exercise.id)
+        ?.filter(ex => (ex._id || ex.id) !== (exercise._id || exercise.id))
         ?.map(ex => {
-
             let score = 0;
-
-            if (ex.bodyParts?.some(p => exercise.bodyParts.includes(p))) score += 3;
-            if (ex.primaryMuscles?.some(p => exercise.primaryMuscles.includes(p))) score += 2;
-            if (ex.secondaryMuscles?.some(p => exercise.secondaryMuscles.includes(p))) score += 1;
-
+            if (ex.bodyPart === exercise.bodyPart) score += 3;
+            if (ex.category === exercise.category) score += 2;
+            if (ex.equipment === exercise.equipment) score += 1;
             return { ...ex, score };
         })
         ?.filter(ex => ex.score > 0)
         ?.sort((a, b) => b.score - a.score)
-        ?.slice(0, 4);
+        ?.slice(0, 4) || [];
 
     return (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 animate-fadeIn">
@@ -68,11 +65,11 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
                         {/* Main preview */}
                         <div className="relative aspect-video bg-muted rounded-2xl overflow-hidden">
                             <img
-                                src={exercise.images}
-                                alt={exercise.name}
+                                src={exercise.media?.gifUrl || exercise.media?.videoUrl || exercise.images}
+                                alt={exercise.name || exercise.title}
                                 onError={(e) => {
                                     e.currentTarget.style.display = "none";
-                                    e.currentTarget.nextSibling.style.display = "flex";
+                                    e.currentTarget.nextSibling?.classList?.remove("hidden");
                                 }}
                                 className="w-full h-full object-cover"
                             />
@@ -101,59 +98,32 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
                                 </p>
 
                                 <div className="flex flex-wrap gap-2">
-                                    {exercise.primaryMuscles.map((m) => (
-                                        <span
-                                            key={m}
-                                            className="px-3 py-1 text-sm rounded-lg bg-primary/10 border border-primary/40 text-primary"
-                                        >
-                                            {m}
+                                    {exercise.target && (
+                                        <span className="px-3 py-1 text-sm rounded-lg bg-primary/10 border border-primary/40 text-primary capitalize">
+                                            {exercise.target}
                                         </span>
-                                    ))}
+                                    )}
                                 </div>
                             </div>
 
-                            <div>
-                                <p className="text-sm text-muted-foreground mb-2">
-                                    Secondary
-                                </p>
+                            {exercise.secondaryMuscles?.length > 0 && (
+                                <div>
+                                    <p className="text-sm text-muted-foreground mb-2">
+                                        Secondary
+                                    </p>
 
-                                <div className="flex flex-wrap gap-2">
-                                    {exercise.secondaryMuscles.map((m) => (
-                                        <span
-                                            key={m}
-                                            className="px-3 py-1 text-sm rounded-lg bg-accent/10 border border-accent/40 text-accent"
-                                        >
-                                            {m}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Thumbnail Previews */}
-                        <div className="grid grid-cols-4 gap-3">
-                            {exercise.images
-                                ?.filter(img => img)
-                                .map((img, i) => (
-                                    <div
-                                        key={i}
-                                        className="aspect-video bg-muted rounded-lg border border-border overflow-hidden hover:shadow-lg transition flex items-center justify-center"
-                                    >
-                                        <img
-                                            src={img}
-                                            alt={`thumbnail-${i}`}
-                                            onError={(e) => {
-                                                e.currentTarget.style.display = "none";
-                                                e.currentTarget.nextSibling.style.display = "flex";
-                                            }}
-                                            className="w-full h-full object-cover"
-                                        />
-
-                                        <div className="hidden items-center justify-center h-full w-full">
-                                            <Dumbbell className="w-6 h-6 text-muted-foreground" />
-                                        </div>
+                                    <div className="flex flex-wrap gap-2">
+                                        {exercise.secondaryMuscles.map((m) => (
+                                            <span
+                                                key={m}
+                                                className="px-3 py-1 text-sm rounded-lg bg-accent/10 border border-accent/40 text-accent capitalize"
+                                            >
+                                                {m}
+                                            </span>
+                                        ))}
                                     </div>
-                                ))}
+                                </div>
+                            )}
                         </div>
                     </div>
 
@@ -162,28 +132,28 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
                     <div className="space-y-6">
 
                         {/* Title */}
-                        <h2 className="text-3xl font-bold">
-                            {exercise.title}
+                        <h2 className="text-3xl font-bold capitalize">
+                            {exercise.name || exercise.title}
                         </h2>
 
                         {/* Meta */}
                         <div className="space-y-4">
                             <div className="flex items-center gap-2.5">
                                 <Activity className="h-4.5 w-4.5" />
-                                {exercise.bodyParts?.map(part => (
-                                    <span key={part} className="px-3 py-1 rounded-lg text-sm bg-linear-to-r from-purple-400/10 to-purple-400/30 border border-purple-500/30 text-foreground">
-                                        {part}
+                                {exercise.bodyPart && (
+                                    <span className="px-3 py-1 rounded-lg text-sm bg-linear-to-r from-purple-400/10 to-purple-400/30 border border-purple-500/30 text-foreground capitalize">
+                                        {exercise.bodyPart}
                                     </span>
-                                ))}
+                                )}
                             </div>
 
                             <div className="flex items-center gap-2.5">
                                 <Dumbbell className="h-4.5 w-4.5" />
-                                {exercise.equipment.map(eq => (
-                                    <span key={eq} className="px-3 py-1 rounded-lg text-sm bg-linear-to-r from-indigo-400/10 to-indigo-400/30 border border-indigo-500/30 text-foreground">
-                                        {eq}
+                                {exercise.equipment && (
+                                    <span className="px-3 py-1 rounded-lg text-sm bg-linear-to-r from-indigo-400/10 to-indigo-400/30 border border-indigo-500/30 text-foreground capitalize">
+                                        {exercise.equipment}
                                     </span>
-                                ))}
+                                )}
                             </div>
                         </div>
 
@@ -199,10 +169,9 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
                             </h3>
 
                             <ol className="space-y-3 text-sm">
-
                                 {exercise.instructions?.map((step, i) => (
                                     <li key={i} className="flex gap-3">
-                                        <span className="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs">
+                                        <span className="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs shrink-0">
                                             {i + 1}
                                         </span>
                                         {step}
@@ -210,40 +179,8 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
                                 ))}
                             </ol>
                         </div>
-
-                        {/* Sets */}
-                        <div>
-                            <h3 className="font-bold text-lg mb-3">
-                                Recommended Sets & Reps
-                            </h3>
-
-                            <div className="grid grid-cols-3 gap-3">
-                                <Box title="Beginner" value={exercise.sets?.beginner} />
-                                <Box title="Intermediate" value={exercise.sets?.intermediate} />
-                                <Box title="Expert" value={exercise.sets?.expert} />
-                            </div>
-                        </div>
-
-                        {/* Tips */}
-                        <div className="bg-linear-to-r from-orange-400/20 to-orange-400/30 mt-6 rounded-lg shadow-xl p-6">
-                            <h3 className="flex items-center gap-2 font-semibold mb-4">
-                                <AlertCircle className="w-5 h-5 text-gray-500" />
-                                Pro Tips
-                            </h3>
-
-                            <ul className="space-y-2 text-sm">
-
-                                {exercise.tips?.map((tip, i) => (
-                                    <li key={i} className="flex gap-3">
-                                        <CheckCircle className="w-4 h-4 text-accent mt-0.5" />
-                                        {tip}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
                     </div>
                 </div>
-
                 <div className="h-px my-3 bg-linear-to-r from-transparent via-cyan-500/30 to-transparent max-w-6xl mx-auto"></div>
 
                 {/* Related Exercises */}
@@ -256,11 +193,12 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
 
                         {relatedExercises.map((item) => {
 
-                            const image = item.images?.[0];
+                            const image = item.media?.gifUrl || item.media?.videoUrl || item.images?.[0];
 
                             return (
                                 <button
-                                    key={item.id}
+                                    key={item._id || item.id}
+                                    onClick={() => { onClose(); setTimeout(() => document.querySelector(`[data-exercise-id="${item._id}"]`)?.click(), 100); }}
                                     className="bg-secondary border border-border rounded-lg p-4 hover:-translate-y-1 hover:shadow-lg transition text-left"
                                 >
                                     <div className="aspect-video bg-muted-foreground/20 rounded-lg mb-3 overflow-hidden">
@@ -269,7 +207,7 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
                                             alt={item.name}
                                             onError={(e) => {
                                                 e.currentTarget.style.display = "none";
-                                                e.currentTarget.nextSibling.style.display = "flex";
+                                                e.currentTarget.nextSibling?.classList?.remove("hidden");
                                             }}
                                             className="w-full h-full object-cover"
                                         />
@@ -279,12 +217,12 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
                                         </div>
                                     </div>
 
-                                    <h4 className="font-semibold text-sm mb-2">
+                                    <h4 className="font-semibold text-sm mb-2 capitalize line-clamp-1">
                                         {item.name}
                                     </h4>
 
-                                    <span className="text-xs px-2 py-1 bg-linear-to-r from-purple-400/10 to-purple-400/30 border border-purple-500/30 rounded text-foreground">
-                                        {item.bodyParts[0]}
+                                    <span className="text-xs px-2 py-1 bg-linear-to-r from-purple-400/10 to-purple-400/30 border border-purple-500/30 rounded text-foreground capitalize">
+                                        {item.bodyPart}
                                     </span>
                                 </button>
                             );
@@ -295,19 +233,4 @@ export default function ExerciseDetails({ exercise, exercises, onClose }) {
         </div >
     );
 }
-
-function Box({ title, value }) {
-
-    const sets = value?.sets;
-    const reps = value?.reps;
-
-    return (
-        <div className="bg-muted border border-border shadow-md rounded-xl p-4 text-center">
-            <p className="text-sm text-muted-foreground mb-2">{title}</p>
-
-            <p className="font-semibold">
-                {sets && reps ? `${sets} × ${reps}` : "—"}
-            </p>
-        </div>
-    );
-}
+

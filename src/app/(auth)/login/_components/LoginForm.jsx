@@ -23,23 +23,24 @@ const LoginForm = () => {
 
   React.useEffect(() => {
     if (userToRedirect) {
-      // Set cookies for proxy.js to read
-      document.cookie = `user_role=${userToRedirect?.role}; path=/; max-age=604800; SameSite=Lax`;
-      document.cookie = `is_profile_complete=${userToRedirect?.isProfileComplete}; path=/; max-age=604800; SameSite=Lax`;
+      const secureFlag = window.location.protocol === "https:" ? "Secure;" : "";
+      document.cookie = `is_authenticated=true; path=/; max-age=604800; SameSite=Lax; ${secureFlag}`;
+      document.cookie = `user_role=${userToRedirect?.role || "user"}; path=/; max-age=604800; SameSite=Lax; ${secureFlag}`;
+      document.cookie = `is_profile_complete=${Boolean(userToRedirect?.isProfileComplete)}; path=/; max-age=604800; SameSite=Lax; ${secureFlag}`;
 
       // If user profile is not complete, redirect to onboarding
       if (!userToRedirect?.isProfileComplete) {
-        router.push("/onboarding");
+        window.location.href = "/onboarding";
         return;
       }
 
       // Redirect based on role if profile is complete
       if (userToRedirect?.role === "admin") {
-        router.push("/dashboard/admin");
+        window.location.href = "/dashboard/admin";
       } else if (userToRedirect?.role === "trainer") {
-        router.push("/dashboard/trainer");
+        window.location.href = "/dashboard/trainer";
       } else {
-        router.push("/dashboard");
+        window.location.href = "/dashboard";
       }
     }
   }, [userToRedirect, router]);
