@@ -20,9 +20,10 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useUser } from "@/hooks/useAuth";
-import { useSaveGoal } from "@/hooks/useGoalSetup";
+import { useSaveGoal, useLogWeight } from "@/hooks/useGoalSetup";
 import { customToast } from "@/components/ui/customToast";
 import Modal from "@/components/ui/Modal";
+import InputGroup from "@/components/ui/InputGroup";
 
 const GOAL_TYPES = [
   {
@@ -131,16 +132,16 @@ export default function GoalSetupModal({ isOpen, onClose }) {
   // Reset when modal opens
   useEffect(() => {
     if (isOpen) {
-      setStep(1);
+      setStep(user?.fitnessGoal ? 0 : 1);
       setDir(1);
       setFormData({
-        goalType: "lose_weight",
-        targetWeight: currentWeight,
-        deadline: "",
-        weeklyPace: 0.5,
+        goalType: user?.fitnessGoal?.goalType || "lose_weight",
+        targetWeight: user?.fitnessGoal?.targetWeight || currentWeight,
+        deadline: user?.fitnessGoal?.deadline ? new Date(user.fitnessGoal.deadline).toISOString().split('T')[0] : "",
+        weeklyPace: user?.fitnessGoal?.weeklyPace || 0.5,
       });
     }
-  }, [isOpen, currentWeight]);
+  }, [isOpen, currentWeight, user?.fitnessGoal]);
 
   // Auto-set target weight for maintain
   useEffect(() => {
@@ -245,18 +246,20 @@ export default function GoalSetupModal({ isOpen, onClose }) {
       description={`Step ${step} of ${TOTAL_STEPS}`}
       maxWidth="max-w-lg"
     >
-      {/* Step Progress Bar */}
-      <div className="px-6 py-3 bg-secondary/10">
-        <div className="flex gap-1.5">
-          {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
-            <div
-              key={i}
-              className={`h-1 flex-1 rounded-full transition-all duration-500 ${i < step ? "bg-primary" : "bg-border"
-                }`}
-            />
-          ))}
+      {/* Step Progress Bar (Skip for Step 0 because it's the weight log screen) */}
+      {step > 0 && (
+        <div className="px-6 py-3 bg-secondary/10">
+          <div className="flex gap-1.5">
+            {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
+              <div
+                key={i}
+                className={`h-1 flex-1 rounded-full transition-all duration-500 ${i + 1 <= step ? "bg-primary" : "bg-border"
+                  }`}
+              />
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Step Content */}
       <div className="overflow-hidden px-6 py-5 min-h-72">
@@ -270,6 +273,13 @@ export default function GoalSetupModal({ isOpen, onClose }) {
             exit="exit"
             transition={{ duration: 0.25, ease: "easeInOut" }}
           >
+            {step === 0 && (
+               <StepZero 
+                 currentWeight={currentWeight} 
+                 onClose={onClose} 
+                 onResetGoal={() => { setDir(1); setStep(1); }} 
+               />
+            )}
             {step === 1 && (
               <StepOne formData={formData} setFormData={setFormData} />
             )}
@@ -307,18 +317,25 @@ export default function GoalSetupModal({ isOpen, onClose }) {
       </div>
 
       {/* Footer Buttons */}
-      <div className="px-6 pb-6 flex items-center justify-between gap-3 border-t border-border/40 pt-4">
-        {step > 1 ? (
-          <button
-            onClick={goPrev}
-            className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-          >
-            <ChevronLeft size={16} />
-            Back
-          </button>
-        ) : (
-          <div />
-        )}
+      {step > 0 && (
+        <div className="px-6 pb-6 flex items-center justify-between gap-3 border-t border-border/40 pt-4">
+          {step > 1 ? (
+            <button
+              onClick={goPrev}
+              className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+            >
+              <ChevronLeft size={16} />
+              Back
+            </button>
+          ) : (
+            <button
+               // If they have a goal, "Back" from Step 1 goes to Step 0 (Weight Log)
+               onClick={() => { if (user?.fitnessGoal) { setDir(-1); setStep(0); } else { onClose(); } }}
+               className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+            >
+               {user?.fitnessGoal ? <><ChevronLeft size={16} /> Back</> : "Cancel"}
+            </button>
+          )}
 
         {step < TOTAL_STEPS ? (
           <Button
@@ -346,7 +363,67 @@ export default function GoalSetupModal({ isOpen, onClose }) {
           </Button>
         )}
       </div>
+      )}
     </Modal>
+  );
+}
+
+/* ─── Step 0: Weight Log for Active Goal ────────────────── */
+function StepZero({ currentWeight, onClose, onResetGoal }) {
+  const [weight, setWeight] = useState(currentWeight || "");
+  const { mutate: logWeight, isPending } = useLogWeight();
+
+  const handleLogWeight = () => {
+    if (!weight) return;
+    logWeight(
+      { weight: Number(weight) },
+      {
+        onSuccess: () => {
+          customToast.success("Success", "Daily weight logged!");
+          onClose(); // Close modal immediately after logging
+        },
+      }
+    );
+  };
+
+  return (
+    <div className="space-y-6 text-center py-4">
+      <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto text-primary mb-2">
+        <Scale size={32} />
+      </div>
+      <div>
+        <h3 className="text-lg font-bold text-foreground">Track Your Progress</h3>
+        <p className="text-sm text-muted-foreground mt-1 max-w-xs mx-auto mb-6">
+          Log your weight today to keep your goal tracking accurate.
+        </p>
+      </div>
+
+      <div className="max-w-xs mx-auto space-y-4">
+        <InputGroup
+          label="Today's Weight"
+          type="number"
+          placeholder="e.g. 75"
+          value={weight}
+          onChange={(e) => setWeight(e.target.value)}
+          icon={<Scale />}
+        />
+        <Button 
+          className="w-full font-bold" 
+          onClick={handleLogWeight} 
+          isLoading={isPending}
+          disabled={!weight || Number(weight) <= 20 || Number(weight) >= 300}
+        >
+          Log Weight
+        </Button>
+      </div>
+
+      <div className="pt-6 mt-6 border-t border-border/50">
+        <p className="text-xs text-muted-foreground mb-3">Want to change your target?</p>
+        <Button variant="outline" className="w-full text-xs h-9" onClick={onResetGoal}>
+          Update Fitness Goal
+        </Button>
+      </div>
+    </div>
   );
 }
 
@@ -519,7 +596,7 @@ function StepThree({ formData, setFormData }) {
           </h3>
           <p className="text-sm text-muted-foreground mt-1 max-w-xs">
             No weekly pace needed — your goal is to maintain your current
-            weight. We'll set your daily calories to your TDEE.
+            weight. We&apos;ll set your daily calories to your TDEE.
           </p>
         </div>
       </div>
@@ -605,7 +682,7 @@ function StepFour({
           Your personalized plan ✨
         </h3>
         <p className="text-xs text-muted-foreground mt-1">
-          Based on your inputs, here's your daily calorie target.
+          Based on your inputs, here&apos;s your daily calorie target.
         </p>
       </div>
 

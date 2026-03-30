@@ -22,3 +22,15 @@ export const fetchFullProfile = async () => {
   const response = await axiosInstance.get("/users/profile-full");
   return response.data.data;
 };
+
+// Log daily weight
+export const logWeight = async (data) => {
+  const response = await axiosInstance.post("/users/weight-log", data);
+  return response.data.data;
+};
+
+// Fetch goal progress and weight trend
+export const fetchGoalProgress = async () => {
+  const response = await axiosInstance.get("/users/goal-progress");
+  return response.data.data; // data can be null if no goal
+};

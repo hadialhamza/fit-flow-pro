@@ -10,7 +10,10 @@ import {
   TrendingUp,
   Scale,
   CheckCircle2,
+  Plus,
 } from "lucide-react";
+import { useGoalProgress } from "@/hooks/useGoalSetup";
+import { LineChart, Line, ResponsiveContainer, YAxis } from "recharts";
 
 const GOAL_META = {
   lose_weight: {
@@ -39,8 +42,9 @@ const GOAL_META = {
   },
 };
 
-export default function ActiveGoalCard() {
+export default function ActiveGoalCard({ onLogWeightClick }) {
   const { data: user } = useUser();
+  const { data: progressData } = useGoalProgress();
 
   if (!user?.fitnessGoal) return null;
 
@@ -66,24 +70,23 @@ export default function ActiveGoalCard() {
   );
   const isComplete = daysLeft === 0;
 
-  // Progress
-  const isLose = goalType === "lose_weight";
-  const isMaintain = goalType === "maintain_weight";
-  let progress = 0;
-  if (!isMaintain && startWeight != null && startWeight !== targetWeight) {
-    const totalChange = Math.abs(startWeight - targetWeight);
-    const achievedChange = Math.abs(
-      startWeight - (currentWeight ?? startWeight),
-    );
-    progress = Math.min(100, Math.round((achievedChange / totalChange) * 100));
-  } else if (isMaintain) {
-    progress = 100;
-  }
+  const realCurrentWeight = progressData?.currentWeight ?? currentWeight;
+  const progressPercentage = progressData?.progressPercentage ?? 0;
+  const weightTrend = progressData?.weightTrend || [];
 
   // Remaining weight
+  const isMaintain = goalType === "maintain_weight";
   const remainingKg = isMaintain
     ? 0
-    : Math.abs((currentWeight ?? startWeight) - targetWeight).toFixed(1);
+    : Math.abs(realCurrentWeight - targetWeight).toFixed(1);
+
+  // Minimal chart config
+  const minWeight = weightTrend.length > 0 
+    ? Math.min(...weightTrend.map(w => w.weight)) - 2
+    : 0;
+  const maxWeight = weightTrend.length > 0
+    ? Math.max(...weightTrend.map(w => w.weight)) + 2
+    : 100;
 
   return (
     <Card
@@ -109,16 +112,29 @@ export default function ActiveGoalCard() {
               <p className={`text-sm font-bold ${meta.color}`}>{meta.label}</p>
             </div>
           </div>
-          {isComplete ? (
-            <CheckCircle2 size={20} className="text-green-500" />
-          ) : (
-            <div className="flex items-center gap-1.5 bg-secondary/50 px-3 py-1.5 rounded-full">
-              <Clock size={13} className="text-muted-foreground" />
-              <span className="text-xs font-bold text-foreground">
-                {daysLeft}d left
-              </span>
-            </div>
-          )}
+          <div className="flex items-center gap-3">
+            {isComplete ? (
+              <CheckCircle2 size={20} className="text-green-500" />
+            ) : (
+              <div className="flex items-center gap-1.5 bg-secondary/50 px-3 py-1.5 rounded-full">
+                <Clock size={13} className="text-muted-foreground" />
+                <span className="text-xs font-bold text-foreground">
+                  {daysLeft}d left
+                </span>
+              </div>
+            )}
+            
+            {/* The Log Weight Button */}
+            {onLogWeightClick && (
+              <button
+                onClick={onLogWeightClick}
+                className="flex items-center gap-1 bg-primary text-primary-foreground hover:bg-primary/90 px-3 py-1.5 rounded-full text-xs font-bold transition-all hover:scale-105 active:scale-95"
+              >
+                <Plus size={13} />
+                Log Weight
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Weight Journey */}
@@ -130,10 +146,9 @@ export default function ActiveGoalCard() {
                 {startWeight ?? "—"} kg
               </p>
             </div>
-            <div className="flex-1 flex items-center justify-center">
-              <div className="h-px flex-1 bg-border" />
-              <Target size={14} className="mx-2 text-primary" />
-              <div className="h-px flex-1 bg-border" />
+            <div className="flex-1 flex flex-col items-center justify-center -mt-2">
+              <span className="text-xs font-bold text-primary mb-1">{realCurrentWeight} kg</span>
+              <div className="w-full h-px bg-border max-w-25" />
             </div>
             <div className="text-center">
               <p className="text-xs text-muted-foreground">Target</p>
@@ -142,16 +157,34 @@ export default function ActiveGoalCard() {
           </div>
         )}
 
+        {/* Mini Trend Chart */}
+        {!isMaintain && weightTrend.length > 1 && (
+          <div className="h-12 w-full mt-2 opacity-80">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={weightTrend}>
+                <YAxis domain={[minWeight, maxWeight]} hide />
+                <Line 
+                  type="monotone" 
+                  dataKey="weight" 
+                  stroke="var(--primary)" 
+                  strokeWidth={2} 
+                  dot={false}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        )}
+
         {/* Progress Bar */}
         <div className="space-y-1.5">
           <div className="flex justify-between items-center text-xs">
             <span className="text-muted-foreground font-medium">Progress</span>
-            <span className={`font-bold ${meta.color}`}>{progress}%</span>
+            <span className={`font-bold ${meta.color}`}>{progressPercentage}%</span>
           </div>
           <div className="h-2.5 w-full bg-secondary/60 rounded-full overflow-hidden">
             <div
               className={`h-full rounded-full transition-all duration-700 ${meta.barColor}`}
-              style={{ width: `${progress}%` }}
+              style={{ width: `${progressPercentage}%` }}
             />
           </div>
           {!isMaintain && (
