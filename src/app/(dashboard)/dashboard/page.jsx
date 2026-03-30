@@ -9,6 +9,7 @@ import {
 } from "@/components/modules/dashboard/DashboardAnimatedSections";
 import DashboardHeader from "@/components/modules/dashboard/DashboardHeader";
 import DashboardGoalSection from "@/components/modules/dashboard/DashboardGoalSection";
+import DashboardChallenges from "@/components/modules/dashboard/DashboardChallenges";
 import Loader from "@/components/ui/Loader";
 
 export default function DashboardPage() {
@@ -44,6 +45,9 @@ export default function DashboardPage() {
 
       {/* Goal CTA (no goal) or Active Goal Card (goal exists) */}
       <DashboardGoalSection />
+
+      {/* Recommended Challenges */}
+      <DashboardChallenges />
 
       {/* Chart + Recent Activity */}
       <DashboardMainGrid />

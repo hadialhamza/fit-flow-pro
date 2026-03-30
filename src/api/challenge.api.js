@@ -31,3 +31,19 @@ export const deleteChallenge = async (id) => {
     const response = await axiosInstance.delete(`/challenges/${id}`);
     return response.data;
 };
+
+/**
+ * User joins a challenge.
+ */
+export const joinChallenge = async (id) => {
+    const response = await axiosInstance.post(`/challenges/${id}/join`);
+    return response.data?.data;
+};
+
+/**
+ * Get user's participated challenges.
+ */
+export const getMyChallenges = async () => {
+    const response = await axiosInstance.get("/challenges/my");
+    return response.data?.data;
+};

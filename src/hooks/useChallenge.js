@@ -56,10 +56,36 @@ export const useChallenge = () => {
         });
     };
 
+    // Join Challenge
+    const useJoinChallenge = () => {
+        return useMutation({
+            mutationFn: challengeApi.joinChallenge,
+            onSuccess: () => {
+                queryClient.invalidateQueries(["challenges-my"]);
+                queryClient.invalidateQueries(["challenges"]);
+                customToast.success("Success", "Successfully joined the challenge!");
+            },
+            onError: (error) => {
+                customToast.error("Error", error?.response?.data?.message || "Failed to join challenge");
+            },
+        });
+    };
+
+    // Get My Challenges
+    const useGetMyChallenges = () => {
+        return useQuery({
+            queryKey: ["challenges-my"],
+            queryFn: challengeApi.getMyChallenges,
+            staleTime: 1000 * 60 * 5,
+        });
+    };
+
     return {
         useGetAllChallenges,
         useCreateChallenge,
         useUpdateChallenge,
         useDeleteChallenge,
+        useJoinChallenge,
+        useGetMyChallenges,
     };
 };
