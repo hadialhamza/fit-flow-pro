@@ -7,42 +7,91 @@ import { BarChart3, Sparkles, ChevronRight } from "lucide-react";
 import { useUser } from "@/hooks/useAuth";
 import WeeklyActivityChart from "@/components/modules/dashboard/WeeklyActivityChart";
 
+import { useDashboardSummary } from "@/hooks/useDashboard";
+import { Utensils, Droplet, Moon, Flame } from "lucide-react";
+
 import BmiCard from "@/components/modules/dashboard/stats/BmiCard";
 import BmrCard from "@/components/modules/dashboard/stats/BmrCard";
 import TdeeCard from "@/components/modules/dashboard/stats/TdeeCard";
 import IdealWeightCard from "@/components/modules/dashboard/stats/IdealWeightCard";
 
 export function DashboardStatsGrid() {
-  const { data: user, isLoading } = useUser();
+  const { data: user, isLoading: isUserLoading } = useUser();
+  const { data: summary, isLoading: isSummaryLoading } = useDashboardSummary();
 
-  if (isLoading || !user || !user.calculatedMetrics) {
+  const isLoading = isUserLoading || isSummaryLoading;
+
+  if (isLoading || !user) {
     return (
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {[1, 2, 3, 4].map((_, i) => (
-          <StatsCard key={i} loading={true} index={i} />
-        ))}
+      <div className="space-y-6">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {[1, 2, 3, 4].map((_, i) => (
+            <StatsCard key={i} loading={true} index={i} />
+          ))}
+        </div>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {[1, 2, 3, 4].map((_, i) => (
+            <StatsCard key={`body-${i}`} loading={true} index={i} />
+          ))}
+        </div>
       </div>
     );
   }
 
+  // --- Safe Data Extraction ---
+  const caloriesConsumed = summary?.nutrition?.consumed?.calories || 0;
+  const caloriesTarget = summary?.nutrition?.target?.calories || 2000;
+  const waterIntake = summary?.lifestyle?.waterIntake || 0;
+  const sleepHours = summary?.lifestyle?.sleep?.hours || 0;
+  const streak = summary?.gamification?.streak || 0;
+
   const { calculatedMetrics, height, weight } = user;
-  const bmi = calculatedMetrics.bmi || 0;
-  const bmr = calculatedMetrics.bmr || 0;
-  const tdee = calculatedMetrics.tdee || 0;
+  const bmi = calculatedMetrics?.bmi || 0;
+  const bmr = calculatedMetrics?.bmr || 0;
+  const tdee = calculatedMetrics?.tdee || 0;
 
   return (
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both delay-150">
-      <div>
-        <BmiCard bmi={bmi} />
+    <div className="space-y-6">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both delay-150">
+        <StatsCard
+          title="Calories (Today)"
+          value={`${caloriesConsumed} / ${caloriesTarget}`}
+          icon={Utensils}
+          index={0}
+        />
+        <StatsCard
+          title="Water Intake"
+          value={`${waterIntake} Glasses`}
+          icon={Droplet}
+          index={1}
+        />
+        <StatsCard
+          title="Sleep Log"
+          value={`${sleepHours} hrs`}
+          icon={Moon}
+          index={2}
+        />
+        <StatsCard
+          title="Current Streak"
+          value={`${streak} Days`}
+          icon={Flame}
+          index={3}
+        />
       </div>
-      <div>
-        <BmrCard bmr={bmr} />
-      </div>
-      <div>
-        <TdeeCard tdee={tdee} />
-      </div>
-      <div>
-        <IdealWeightCard heightCm={height} currentWeight={weight} />
+
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 animate-in fade-in slide-in-from-bottom-5 duration-500 fill-mode-both delay-200">
+        <div>
+          <BmiCard bmi={bmi} />
+        </div>
+        <div>
+          <BmrCard bmr={bmr} />
+        </div>
+        <div>
+          <TdeeCard tdee={tdee} />
+        </div>
+        <div>
+          <IdealWeightCard heightCm={height} currentWeight={weight} />
+        </div>
       </div>
     </div>
   );

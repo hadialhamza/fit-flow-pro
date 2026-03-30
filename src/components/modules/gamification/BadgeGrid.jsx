@@ -51,7 +51,7 @@ export default function BadgeGrid({ data, isLoading }) {
 
             return (
               <div
-                key={badge.id}
+                key={badge.name}
                 className={`flex flex-col items-center justify-center p-4 rounded-2xl border transition-all duration-300 relative overflow-hidden group ${
                   badge.isUnlocked
                     ? "bg-secondary/10 border-primary/30 hover:bg-secondary/20 hover:border-primary/50 shadow-sm"
