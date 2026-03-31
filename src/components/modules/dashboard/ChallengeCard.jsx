@@ -50,7 +50,7 @@ export default function ChallengeCard({ challenge, participation, onJoin, isJoin
         <CardTitle className="text-lg font-bold group-hover:text-primary transition-colors leading-tight">
           {challenge.title}
         </CardTitle>
-        <p className="text-[11px] text-muted-foreground line-clamp-2 mt-1 min-h-[2.5rem]">
+        <p className="text-[11px] text-muted-foreground line-clamp-2 mt-1 min-h-10">
           {challenge.description || "Take on this challenge and prove your consistency!"}
         </p>
       </CardHeader>

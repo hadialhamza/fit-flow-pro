@@ -128,3 +128,33 @@ export const useFullProfile = () => {
     staleTime: 2 * 60 * 1000,
   });
 };
+
+/**
+ * Phase 6: Hook to get all trainers
+ */
+export const useTrainers = () => {
+  return useQuery({
+    queryKey: ["trainers"],
+    queryFn: async () => {
+      const { getTrainers } = await import("@/api/user.api.js");
+      return await getTrainers();
+    },
+    staleTime: 10 * 60 * 1000,
+  });
+};
+
+/**
+ * Phase 6: Hook to join a trainer program
+ */
+export const useJoinTrainer = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (trainerId) => {
+      const { joinTrainer } = await import("@/api/user.api.js");
+      return await joinTrainer(trainerId);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["authUser"] });
+    },
+  });
+};

@@ -129,8 +129,10 @@ export default function GoalSetupModal({ isOpen, onClose }) {
     weeklyPace: 0.5,
   });
 
-  // Reset when modal opens
-  useEffect(() => {
+  // Track previous state for render-cycle adjustments (Fixes cascading render lint errors)
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
     if (isOpen) {
       setStep(user?.fitnessGoal ? 0 : 1);
       setDir(1);
@@ -141,14 +143,12 @@ export default function GoalSetupModal({ isOpen, onClose }) {
         weeklyPace: user?.fitnessGoal?.weeklyPace || 0.5,
       });
     }
-  }, [isOpen, currentWeight, user?.fitnessGoal]);
+  }
 
-  // Auto-set target weight for maintain
-  useEffect(() => {
-    if (formData.goalType === "maintain_weight") {
-      setFormData((p) => ({ ...p, targetWeight: currentWeight }));
-    }
-  }, [formData.goalType, currentWeight]);
+  // Auto-sync target weight for maintain mode during render
+  if (formData.goalType === "maintain_weight" && formData.targetWeight !== currentWeight) {
+    setFormData(p => ({ ...p, targetWeight: currentWeight }));
+  }
 
   const goNext = () => {
     setDir(1);
@@ -453,7 +453,7 @@ function StepOne({ formData, setFormData }) {
                 }`}
             >
               <div
-                className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${isActive ? g.bg : "bg-secondary/40"
+                className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${isActive ? g.bg : "bg-secondary/40"
                   }`}
               >
                 <Icon
@@ -473,7 +473,7 @@ function StepOne({ formData, setFormData }) {
               {isActive && (
                 <CheckCircle2
                   size={18}
-                  className={`flex-shrink-0 ${g.color}`}
+                  className={`shrink-0 ${g.color}`}
                 />
               )}
             </div>
@@ -525,7 +525,7 @@ function StepTwo({
 
         {/* Ideal weight hint */}
         <div className="flex items-center gap-2 text-xs text-muted-foreground bg-secondary/30 px-3 py-2 rounded-lg">
-          <Target size={12} className="text-primary flex-shrink-0" />
+          <Target size={12} className="text-primary shrink-0" />
           <span>
             Your ideal weight range:{" "}
             <span className="font-semibold text-primary">
@@ -629,7 +629,7 @@ function StepThree({ formData, setFormData }) {
                 }`}
             >
               <div
-                className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${isActive ? "bg-primary text-primary-foreground" : p.bg
+                className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isActive ? "bg-primary text-primary-foreground" : p.bg
                   }`}
               >
                 <Icon size={20} className={isActive ? "" : p.color} />
@@ -647,7 +647,7 @@ function StepThree({ formData, setFormData }) {
               {isActive && (
                 <CheckCircle2
                   size={18}
-                  className="flex-shrink-0 text-primary"
+                  className="shrink-0 text-primary"
                 />
               )}
             </div>
@@ -706,7 +706,7 @@ function StepFour({
       {/* Unrealistic Warning */}
       {isUnrealistic && (
         <div className="flex gap-3 items-start bg-red-500/10 text-red-500 p-4 rounded-xl border border-red-500/20">
-          <AlertTriangle size={18} className="flex-shrink-0 mt-0.5" />
+          <AlertTriangle size={18} className="shrink-0 mt-0.5" />
           <div>
             <p className="text-sm font-semibold">Deadline is too aggressive</p>
             <p className="text-xs mt-0.5 opacity-80">
@@ -748,7 +748,7 @@ function StepFour({
       {/* Capped Warning */}
       {isCapped && (
         <div className="flex gap-3 items-start bg-yellow-500/10 text-yellow-600 dark:text-yellow-500 p-3 rounded-xl border border-yellow-500/20">
-          <AlertTriangle size={16} className="flex-shrink-0 mt-0.5" />
+          <AlertTriangle size={16} className="shrink-0 mt-0.5" />
           <p className="text-xs leading-relaxed">
             Calories capped at safe minimum ({minCalories} kcal/day) to protect
             your metabolism.

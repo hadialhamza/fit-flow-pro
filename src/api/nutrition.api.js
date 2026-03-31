@@ -9,7 +9,7 @@ import axiosInstance from "@/lib/axios";
  * @param {Object} mealData - { name, calories, protein, carbs, fat, category }
  */
 export const createMeal = async (mealData) => {
-  const response = await axiosInstance.post("/nutrition/meals", mealData);
+  const response = await axiosInstance.post("nutrition/meals", mealData);
   return response.data?.data;
 };
 
@@ -29,7 +29,7 @@ export const getMeals = async (params = {}) => {
  * @param {Object} logData - { mealId, quantity, date }
  */
 export const logMealFromLibrary = async (logData) => {
-  const response = await axiosInstance.post("/nutrition/log", logData);
+  const response = await axiosInstance.post("nutrition/log", logData);
   return response.data?.data;
 };
 
@@ -38,7 +38,7 @@ export const logMealFromLibrary = async (logData) => {
  * @param {string} date - Date in string format YYYY-MM-DD
  */
 export const getDailySummary = async (date) => {
-  const response = await axiosInstance.get(`/nutrition/summary?date=${date}`);
+  const response = await axiosInstance.get(`nutrition/summary?date=${date}`);
   return response.data?.data;
 };
 
@@ -51,7 +51,7 @@ export const getDailySummary = async (date) => {
  * @param {Object} mealData - Data containing name, mealType, calories, protein, carbs, fats, date
  */
 export const logMealDirect = async (mealData) => {
-  const response = await axiosInstance.post("/nutrition/log", mealData);
+  const response = await axiosInstance.post("nutrition/log", mealData);
   return response.data;
 };
 
@@ -60,7 +60,7 @@ export const logMealDirect = async (mealData) => {
  * @param {string} date - Date in string format YYYY-MM-DD
  */
 export const getDailyNutrition = async (date) => {
-  const response = await axiosInstance.get(`/nutrition/daily/${date}`);
+  const response = await axiosInstance.get(`nutrition/daily/${date}`);
   return response.data?.data;
 };
 
@@ -69,6 +69,6 @@ export const getDailyNutrition = async (date) => {
  * @param {string} mealId - The ID of the meal to delete.
  */
 export const deleteMeal = async (mealId) => {
-  const response = await axiosInstance.delete(`/nutrition/${mealId}`);
+  const response = await axiosInstance.delete(`nutrition/${mealId}`);
   return response.data;
 };

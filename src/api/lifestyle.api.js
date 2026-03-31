@@ -5,7 +5,7 @@ import axiosInstance from "@/lib/axios";
  * @param {string} date - Date string in YYYY-MM-DD format.
  */
 export const getDailyLifestyle = async (date) => {
-  const response = await axiosInstance.get(`/lifestyle/daily/${date}`);
+  const response = await axiosInstance.get(`lifestyle/daily/${date}`);
   return response.data?.data;
 };
 
@@ -14,7 +14,7 @@ export const getDailyLifestyle = async (date) => {
  * @param {Object} data - { date, waterIntake }
  */
 export const updateHydration = async (data) => {
-  const response = await axiosInstance.post("/lifestyle/hydration", data);
+  const response = await axiosInstance.post("lifestyle/hydration", data);
   return response.data?.data;
 };
 
@@ -23,6 +23,6 @@ export const updateHydration = async (data) => {
  * @param {Object} data - { date, hours, quality }
  */
 export const updateSleep = async (data) => {
-  const response = await axiosInstance.post("/lifestyle/sleep", data);
+  const response = await axiosInstance.post("lifestyle/sleep", data);
   return response.data?.data;
 };

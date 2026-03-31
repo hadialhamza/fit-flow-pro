@@ -53,6 +53,12 @@ const navigation = [
     active: true,
   },
   {
+    name: "My Coach",
+    href: "/dashboard/trainer",
+    icon: UserCheck,
+    active: true,
+  },
+  {
     name: "Lifestyle",
     href: "/dashboard/lifestyle",
     icon: Activity,

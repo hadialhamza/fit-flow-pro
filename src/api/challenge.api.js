@@ -4,7 +4,7 @@ import axiosInstance from "@/lib/axios";
  * Fetch all challenges.
  */
 export const getAllChallenges = async () => {
-    const response = await axiosInstance.get("/challenges");
+    const response = await axiosInstance.get("challenges");
     return response.data?.data;
 };
 
@@ -12,7 +12,7 @@ export const getAllChallenges = async () => {
  * Creates a new challenge. (Admin only)
  */
 export const createChallenge = async (challengeData) => {
-    const response = await axiosInstance.post("/challenges", challengeData);
+    const response = await axiosInstance.post("challenges", challengeData);
     return response.data?.data;
 };
 
@@ -20,7 +20,7 @@ export const createChallenge = async (challengeData) => {
  * Updates an existing challenge. (Admin only)
  */
 export const updateChallenge = async ({ id, ...updateData }) => {
-    const response = await axiosInstance.put(`/challenges/${id}`, updateData);
+    const response = await axiosInstance.put(`challenges/${id}`, updateData);
     return response.data?.data;
 };
 
@@ -28,7 +28,7 @@ export const updateChallenge = async ({ id, ...updateData }) => {
  * Deletes a challenge. (Admin only)
  */
 export const deleteChallenge = async (id) => {
-    const response = await axiosInstance.delete(`/challenges/${id}`);
+    const response = await axiosInstance.delete(`challenges/${id}`);
     return response.data;
 };
 
@@ -36,7 +36,7 @@ export const deleteChallenge = async (id) => {
  * User joins a challenge.
  */
 export const joinChallenge = async (id) => {
-    const response = await axiosInstance.post(`/challenges/${id}/join`);
+    const response = await axiosInstance.post(`challenges/${id}/join`);
     return response.data?.data;
 };
 
@@ -44,6 +44,6 @@ export const joinChallenge = async (id) => {
  * Get user's participated challenges.
  */
 export const getMyChallenges = async () => {
-    const response = await axiosInstance.get("/challenges/my");
+    const response = await axiosInstance.get("challenges/my");
     return response.data?.data;
 };

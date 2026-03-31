@@ -10,7 +10,8 @@ export const useChallenge = () => {
         return useQuery({
             queryKey: ["challenges"],
             queryFn: challengeApi.getAllChallenges,
-            staleTime: 1000 * 60 * 5, // 5 minutes
+            staleTime: 1000 * 60, // 1 minute
+            refetchInterval: 120000, // 2 minutes
         });
     };
 
@@ -76,7 +77,9 @@ export const useChallenge = () => {
         return useQuery({
             queryKey: ["challenges-my"],
             queryFn: challengeApi.getMyChallenges,
-            staleTime: 1000 * 60 * 5,
+            staleTime: 0, // Always stale for current user's progress
+            refetchInterval: 30000, // 30 seconds
+            refetchOnWindowFocus: true,
         });
     };
 
