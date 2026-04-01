@@ -32,34 +32,34 @@ export default function IdealWeightCard({
 
   return (
     <Card
-      hoverEffect={true}
+      hoverEffect={false}
       padding="sm"
       className={cn(
-        "h-full relative overflow-hidden group border-border/50",
+        "h-full relative overflow-hidden border-border/50",
         className,
       )}
     >
-      <div className="absolute inset-0 bg-emerald-500/5 group-hover:bg-emerald-500/10 transition-colors duration-300" />
+      <div className="absolute inset-0 bg-emerald-500/5" />
       <CardContent className="space-y-3 p-4 relative z-10 flex flex-col justify-between h-full">
         <div className="flex items-center justify-between">
-          <span className="text-base font-bold tracking-wide text-muted-foreground uppercase">
+          <span className="text-[11px] font-bold tracking-widest text-muted-foreground uppercase opacity-80">
             Ideal Weight
           </span>
-          <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
-            <Scale className="h-5 w-5" strokeWidth={2.5} />
+          <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+            <Scale className="h-4 w-4" strokeWidth={2.5} />
           </div>
         </div>
 
-        <div className="space-y-3 mt-2">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-muted-foreground mb-1 px-1">
+        <div className="space-y-3 mt-1">
+          <div className="flex items-center justify-between text-[10px] font-bold text-muted-foreground/60 mb-0.5 px-0.5">
             <span>{minWeight} kg</span>
             <span>{maxWeight} kg</span>
           </div>
 
-          <div className="relative h-2.5 w-full bg-secondary rounded-full">
+          <div className="relative h-2 w-full bg-secondary/50 rounded-full">
             {/* The healthy range highlight (green bar) */}
             <div
-              className="absolute top-0 h-full bg-emerald-500/60 rounded-full"
+              className="absolute top-0 h-full bg-emerald-500/50 rounded-full"
               style={{
                 left: `${healthyLeft}%`,
                 width: `${healthyWidth}%`,
@@ -68,7 +68,7 @@ export default function IdealWeightCard({
 
             {/* The current weight pin */}
             <div
-              className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-background border-[3px] border-emerald-500 shadow-sm"
+              className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-background border-2 border-emerald-500 shadow-xs"
               style={{
                 left: `${positionPercent}%`,
                 transition: "left 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.3s",
@@ -77,9 +77,9 @@ export default function IdealWeightCard({
             />
           </div>
 
-          <p className="text-xs text-muted-foreground font-medium text-center pt-1">
-            You are{" "}
-            <span className="text-foreground font-bold">
+          <p className="text-[10px] text-muted-foreground font-semibold text-center mt-1">
+            Current: {" "}
+            <span className="text-foreground">
               {currentWeight} kg
             </span>
           </p>

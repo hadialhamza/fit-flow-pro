@@ -40,28 +40,28 @@ export default function BmiCard({ bmi, className }) {
 
   return (
     <Card
-      hoverEffect={true}
+      hoverEffect={false}
       padding="sm"
       className={cn(
-        "h-full relative overflow-hidden group border-border/50",
+        "h-full relative overflow-hidden border-border/50",
         className,
       )}
     >
       <div
         className={cn(
-          "absolute inset-0 opacity-30 transition-opacity duration-300 group-hover:opacity-70",
+          "absolute inset-0 opacity-20",
           status.bg,
         )}
       />
 
-      <CardContent className="p-4 flex flex-col items-center justify-between h-full relative z-10 w-full">
-        <span className="text-base font-bold tracking-wide text-muted-foreground uppercase self-start mb-2">
+      <CardContent className="p-3.5 flex flex-col items-center justify-between h-full relative z-10 w-full">
+        <span className="text-[11px] font-bold tracking-widest text-muted-foreground uppercase self-start mb-2 opacity-80">
           BMI Score
         </span>
 
-        <div className="relative w-full max-w-35 aspect-2/1 overflow-hidden flex items-end justify-center">
+        <div className="relative w-full max-w-28 aspect-2/1 overflow-hidden flex items-end justify-center">
           {/* Background Arc Guide (Fallback) */}
-          <div className="absolute top-0 left-0 w-full h-[200%] rounded-full bg-secondary" />
+          <div className="absolute top-0 left-0 w-full h-[200%] rounded-full bg-secondary/50" />
 
           {/* Color Segments (CSS conic-gradient on top half) */}
           <div
@@ -78,25 +78,25 @@ export default function BmiCard({ bmi, className }) {
 
           {/* Needle */}
           <div
-            className="absolute bottom-0 left-1/2 w-1.5 h-[85%] bg-foreground origin-bottom rounded-full z-10"
+            className="absolute bottom-0 left-1/2 w-1 h-[80%] bg-foreground origin-bottom rounded-full z-10"
             style={{
-              marginLeft: "-3px",
+              marginLeft: "-2px",
               transform: `rotate(${rotation}deg)`,
               transition: "transform 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s"
             }}
           >
             {/* Center dot */}
-            <div className="absolute -bottom-2.5 -left-2.5 w-6 h-6 rounded-full bg-foreground border-4 border-background" />
+            <div className="absolute -bottom-1 -left-1 w-2 h-2 rounded-full bg-foreground" />
           </div>
         </div>
 
-        <div className="text-center mt-2">
-          <h3 className="text-2xl font-heading font-extrabold tracking-tight text-foreground">
+        <div className="text-center mt-2.5">
+          <h3 className="text-xl font-heading font-bold tracking-tight text-foreground">
             {bmi}
           </h3>
           <p
             className={cn(
-              "text-xs font-bold mt-1 uppercase tracking-wider",
+              "text-[10px] font-bold mt-0.5 uppercase tracking-wider",
               status.color,
             )}
           >
