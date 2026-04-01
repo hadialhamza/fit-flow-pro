@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import QueryProvider from "@/components/providers/QueryProvider";
 import { SocketProvider } from "@/components/providers/SocketProvider";
 import GoToTop from "@/components/ui/GoToTop";
+import GoogleAuthProvider from "@/components/providers/GoogleAuthProvider";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -42,11 +43,13 @@ export default function RootLayout({ children }) {
       >
         <QueryProvider>
           <ThemeProvider>
-            <SocketProvider>
-              {children}
-              <ToastProvider />
-              <GoToTop />
-            </SocketProvider>
+            <GoogleAuthProvider>
+              <SocketProvider>
+                {children}
+                <ToastProvider />
+                <GoToTop />
+              </SocketProvider>
+            </GoogleAuthProvider>
           </ThemeProvider>
         </QueryProvider>
       </body>

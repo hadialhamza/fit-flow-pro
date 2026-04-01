@@ -6,6 +6,7 @@ import {
   logoutUser,
   forgotPassword,
   resetPassword,
+  googleLogin,
 } from "@/api/auth.api.js";
 
 // 1. Fetch current user (Session query)
@@ -31,6 +32,20 @@ export const useLogin = () => {
   return useMutation({
     mutationFn: async (credentials) => {
       return await loginUser(credentials);
+    },
+    onSuccess: (user) => {
+      queryClient.setQueryData(["authUser"], user);
+    },
+  });
+};
+
+// 2.1 Google Login Mutation
+export const useGoogleLogin = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (idToken) => {
+      return await googleLogin(idToken);
     },
     onSuccess: (user) => {
       queryClient.setQueryData(["authUser"], user);

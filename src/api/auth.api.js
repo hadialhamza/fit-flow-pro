@@ -42,3 +42,9 @@ export const resetPassword = async (token, newPassword) => {
   });
   return data;
 };
+
+// Google Login
+export const googleLogin = async (idToken) => {
+  const { data } = await axiosInstance.post("auth/google", { idToken });
+  return data.data;
+};

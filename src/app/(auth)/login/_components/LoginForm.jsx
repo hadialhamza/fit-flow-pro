@@ -9,11 +9,28 @@ import { customToast } from "@/components/ui/customToast";
 
 import { Button } from "@/components/ui/Button";
 import InputGroup from "@/components/ui/InputGroup";
-import { useLogin } from "@/hooks/useAuth";
+import { useLogin, useGoogleLogin } from "@/hooks/useAuth";
+import { useGoogleLogin as useGoogleAuth } from "@react-oauth/google";
 
 const LoginForm = () => {
   const router = useRouter();
   const { mutateAsync: loginMutation, isPending: isLoading } = useLogin();
+  const { mutateAsync: googleLoginMutation, isPending: isGoogleLoading } = useGoogleLogin();
+
+  const handleGoogleLogin = useGoogleAuth({
+    onSuccess: async (tokenResponse) => {
+      try {
+        const user = await googleLoginMutation(tokenResponse.credential || tokenResponse.access_token);
+        customToast.success("Login successful!", "Welcome back via Google!");
+        setUserToRedirect(user);
+      } catch (error) {
+        customToast.error("Google login failed", error?.response?.data?.message || "Please try again.");
+      }
+    },
+    onError: () => {
+      customToast.error("Google login failed", "An error occurred with Google Sign-In.");
+    }
+  });
 
   const { register, handleSubmit, formState: { errors } } = useForm({
     defaultValues: { email: "", password: "" }
@@ -139,10 +156,9 @@ const LoginForm = () => {
           type="button"
           variant="outline"
           className="w-full"
-          disabled={isLoading}
-          onClick={() =>
-            customToast.info("Coming Soon", "Google login coming soon!")
-          }
+          disabled={isLoading || isGoogleLoading}
+          isLoading={isGoogleLoading}
+          onClick={() => handleGoogleLogin()}
         >
           Google
         </Button>
