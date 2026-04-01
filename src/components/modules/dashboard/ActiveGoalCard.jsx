@@ -91,6 +91,7 @@ export default function ActiveGoalCard({ onLogWeightClick }) {
   return (
     <Card
       hoverEffect={false}
+      animate={false}
       className="border-border/60 bg-background/80 backdrop-blur-md overflow-hidden"
     >
       {/* Top accent bar */}

@@ -32,7 +32,7 @@ const RecentActivity = () => {
   const workouts = data?.data || [];
 
   return (
-    <Card className="h-full flex flex-col">
+    <Card animate={false} className="h-full flex flex-col">
       <CardHeader className="shrink-0">
         <CardTitle>Recent Activity</CardTitle>
       </CardHeader>

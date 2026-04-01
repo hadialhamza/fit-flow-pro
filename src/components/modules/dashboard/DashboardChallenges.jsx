@@ -4,7 +4,7 @@ import React from "react";
 import { useChallenge } from "@/hooks/useChallenge";
 import ChallengeCard from "./ChallengeCard";
 import Loader from "@/components/ui/Loader";
-import { Trophy } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 export default function DashboardChallenges() {
   const { useGetAllChallenges, useGetMyChallenges, useJoinChallenge } = useChallenge();
@@ -38,9 +38,9 @@ export default function DashboardChallenges() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h2 className="text-xl font-black italic uppercase tracking-tighter text-foreground flex items-center gap-2">
-          <Trophy className="text-primary w-5 h-5" />
+      <div className="flex items-center justify-between will-change-transform">
+        <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
+          <Sparkles className="h-5.5 w-5.5 text-primary" />
           Active Challenges
         </h2>
         <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest bg-secondary/20 px-2 py-0.5 rounded-full">

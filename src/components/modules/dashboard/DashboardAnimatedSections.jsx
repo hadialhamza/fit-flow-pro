@@ -10,10 +10,7 @@ import WeeklyActivityChart from "@/components/modules/dashboard/WeeklyActivityCh
 import { useDashboardSummary } from "@/hooks/useDashboard";
 import { Utensils, Droplet, Moon, Flame } from "lucide-react";
 
-import BmiCard from "@/components/modules/dashboard/stats/BmiCard";
-import BmrCard from "@/components/modules/dashboard/stats/BmrCard";
-import TdeeCard from "@/components/modules/dashboard/stats/TdeeCard";
-import IdealWeightCard from "@/components/modules/dashboard/stats/IdealWeightCard";
+import BodyMetricsCard from "@/components/modules/dashboard/stats/BodyMetricsCard";
 
 export function DashboardStatsGrid() {
   const { data: user, isLoading: isUserLoading } = useUser();
@@ -23,17 +20,10 @@ export function DashboardStatsGrid() {
 
   if (isLoading || !user) {
     return (
-      <div className="space-y-6">
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {[1, 2, 3, 4].map((_, i) => (
-            <StatsCard key={i} loading={true} index={i} />
-          ))}
-        </div>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {[1, 2, 3, 4].map((_, i) => (
-            <StatsCard key={`body-${i}`} loading={true} index={i} />
-          ))}
-        </div>
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
+        {[1, 2, 3, 4, 5].map((_, i) => (
+          <StatsCard key={i} loading={true} index={i} />
+        ))}
       </div>
     );
   }
@@ -46,56 +36,68 @@ export function DashboardStatsGrid() {
   const streak = summary?.gamification?.streak || 0;
 
   const { calculatedMetrics, height, weight } = user;
-  const bmi = calculatedMetrics?.bmi || 0;
   const bmr = calculatedMetrics?.bmr || 0;
   const tdee = calculatedMetrics?.tdee || 0;
 
-  return (
-    <div className="space-y-6">
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both delay-150">
-        <StatsCard
-          title="Calories (Today)"
-          value={`${caloriesConsumed} / ${caloriesTarget}`}
-          icon={Utensils}
-          index={0}
-        />
-        <StatsCard
-          title="Water Intake"
-          value={`${waterIntake} Glasses`}
-          icon={Droplet}
-          index={1}
-        />
-        <StatsCard
-          title="Sleep Log"
-          value={`${sleepHours} hrs`}
-          icon={Moon}
-          index={2}
-        />
-        <StatsCard
-          title="Current Streak"
-          value={`${streak} Days`}
-          icon={Flame}
-          index={3}
-        />
-      </div>
+  // Ideal weight range from height
+  const hm = (height || 170) / 100;
+  const idealMin = Math.round(18.5 * hm * hm);
+  const idealMax = Math.round(24.9 * hm * hm);
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 animate-in fade-in slide-in-from-bottom-5 duration-500 fill-mode-both delay-200">
-        <div>
-          <BmiCard bmi={bmi} />
-        </div>
-        <div>
-          <BmrCard bmr={bmr} />
-        </div>
-        <div>
-          <TdeeCard tdee={tdee} />
-        </div>
-        <div>
-          <IdealWeightCard heightCm={height} currentWeight={weight} />
-        </div>
-      </div>
+  // Progress calculations for mini-bars
+  const caloriesProgress = caloriesTarget > 0 ? (caloriesConsumed / caloriesTarget) * 100 : 0;
+  const waterGoal = 8;
+  const waterProgress = (waterIntake / waterGoal) * 100;
+  const sleepGoal = 8;
+  const sleepProgress = (sleepHours / sleepGoal) * 100;
+  const streakGoal = 30;
+  const streakProgress = (streak / streakGoal) * 100;
+
+  return (
+    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5 animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both delay-150">
+      <StatsCard
+        title="Calories (Today)"
+        value={`${caloriesConsumed} / ${caloriesTarget}`}
+        icon={Utensils}
+        index={0}
+        progress={caloriesProgress}
+        progressLabel={`${Math.round(caloriesProgress)}% of daily goal`}
+      />
+      <StatsCard
+        title="Water Intake"
+        value={`${waterIntake} Glasses`}
+        icon={Droplet}
+        index={1}
+        progress={waterProgress}
+        progressLabel={`${waterIntake} / ${waterGoal} glasses`}
+      />
+      <StatsCard
+        title="Sleep Log"
+        value={`${sleepHours} hrs`}
+        icon={Moon}
+        index={2}
+        progress={sleepProgress}
+        progressLabel={`${sleepHours} / ${sleepGoal} hrs target`}
+      />
+      <StatsCard
+        title="Current Streak"
+        value={`${streak} Days`}
+        icon={Flame}
+        index={3}
+        progress={streakProgress}
+        progressLabel={`${streak} / ${streakGoal} day goal`}
+      />
+      <BodyMetricsCard
+        bmr={bmr}
+        tdee={tdee}
+        idealWeightMin={idealMin}
+        idealWeightMax={idealMax}
+        currentWeight={weight}
+      />
     </div>
   );
 }
+
 
 /* CTA Section — only shown when user has no fitness goal */
 export function GoalCTASection({ onOpenModal }) {
@@ -150,8 +152,8 @@ export function DashboardMainGrid() {
   return (
     <div className="grid gap-6 lg:grid-cols-7">
       {/* Chart Section */}
-      <div className="lg:col-span-4 animate-in fade-in zoom-in-95 duration-500 fill-mode-both delay-300">
-        <Card className="h-full min-h-120">
+      <div className="lg:col-span-4">
+        <Card animate={false} className="h-full min-h-120">
           <CardHeader className="flex flex-row items-center justify-between pb-8">
             <CardTitle className="flex items-center gap-2 text-xl font-bold">
               <BarChart3 className="h-5.5 w-5.5 text-primary" />
@@ -169,7 +171,7 @@ export function DashboardMainGrid() {
       </div>
 
       {/* Recent Activity */}
-      <div className="lg:col-span-3 animate-in fade-in slide-in-from-right-4 duration-500 fill-mode-both delay-300">
+      <div className="lg:col-span-3">
         <RecentActivity />
       </div>
     </div>

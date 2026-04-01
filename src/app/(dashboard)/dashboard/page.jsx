@@ -36,7 +36,7 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700">
+    <div className="space-y-8">
       {/* Header Section */}
       <DashboardHeader />
 
