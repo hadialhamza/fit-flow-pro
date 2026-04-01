@@ -3,6 +3,7 @@
 import StatsCard from "@/components/modules/dashboard/StatsCard";
 import RecentActivity from "@/components/modules/dashboard/RecentActivity";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
 import { BarChart3, Sparkles, ChevronRight } from "lucide-react";
 import { useUser } from "@/hooks/useAuth";
 import WeeklyActivityChart from "@/components/modules/dashboard/WeeklyActivityChart";
@@ -128,19 +129,10 @@ export function GoalCTASection({ onOpenModal }) {
             </p>
           </div>
 
-          <button
-            onClick={onOpenModal}
-            className="group relative flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm bg-primary text-primary-foreground shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 cursor-pointer shrink-0"
-          >
-            {/* Animated glow ring */}
-            <span className="absolute inset-0 rounded-xl bg-primary opacity-0 group-hover:opacity-20 blur-md transition-opacity duration-300" />
-            <Sparkles size={16} className="relative z-10" />
-            <span className="relative z-10">Set Your Fitness Goal</span>
-            <ChevronRight
-              size={16}
-              className="relative z-10 group-hover:translate-x-0.5 transition-transform"
-            />
-          </button>
+          <Button onClick={onOpenModal} icon={<ChevronRight size={16} />}>
+            <Sparkles size={16} />
+            Set Your Fitness Goal
+          </Button>
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useUser } from "@/hooks/useAuth";
 import {
@@ -13,8 +13,14 @@ import DashboardChallenges from "@/components/modules/dashboard/DashboardChallen
 import Loader from "@/components/ui/Loader";
 
 export default function DashboardPage() {
+  const [mounted, setMounted] = useState(false);
   const { data: user, isLoading } = useUser();
   const router = useRouter();
+
+  useEffect(() => {
+    const t = setTimeout(() => setMounted(true), 0);
+    return () => clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     if (!isLoading && user) {
@@ -26,7 +32,8 @@ export default function DashboardPage() {
     }
   }, [user, isLoading, router]);
 
-  if (isLoading) {
+  // Always show Loader during SSR & hydration to prevent mismatch
+  if (!mounted || isLoading) {
     return <Loader fullScreen={false} />;
   }
 
