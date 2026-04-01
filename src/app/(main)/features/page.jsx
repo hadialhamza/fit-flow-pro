@@ -2,12 +2,22 @@ import React from "react";
 import PageHeader from "../_components/PageHeader";
 import Container from "@/components/ui/Container";
 import SectionTitle from "@/components/ui/SectionTitle";
-import { Dumbbell, Apple, LineChart, Target, Zap, Shield, Users, Award } from "lucide-react";
+import {
+  Dumbbell,
+  Apple,
+  LineChart,
+  Target,
+  Zap,
+  Shield,
+  Users,
+  Award,
+} from "lucide-react";
 import { Card, CardContent } from "@/components/ui/Card";
 
 export const metadata = {
   title: "Platform Features | FitFlow Pro",
-  description: "Explore the powerful features of FitFlow Pro designed to simplify your fitness journey.",
+  description:
+    "Explore the powerful features of FitFlow Pro designed to simplify your fitness journey.",
 };
 
 const FeatureCard = ({ icon: Icon, title, description }) => (
@@ -32,42 +42,50 @@ export default function FeaturesPage() {
     {
       icon: Dumbbell,
       title: "Smart Workout Logging",
-      description: "Log your sets, reps, and weights with ease. Our intuitive interface remembers your previous sessions to help you push for more.",
+      description:
+        "Log your sets, reps, and weights with ease. Our intuitive interface remembers your previous sessions to help you push for more.",
     },
     {
       icon: Apple,
       title: "Nutrition Planning",
-      description: "Comprehensive meal tracking with a massive food database. Monitor your macros and calories to perfectly align with your goals.",
+      description:
+        "Comprehensive meal tracking with a massive food database. Monitor your macros and calories to perfectly align with your goals.",
     },
     {
       icon: LineChart,
       title: "Advanced Analytics",
-      description: "Visualize your progress with dynamic charts and heatmaps. Track strength gains, body composition, and caloric trends over time.",
+      description:
+        "Visualize your progress with dynamic charts and heatmaps. Track strength gains, body composition, and caloric trends over time.",
     },
     {
       icon: Target,
       title: "Goal Management",
-      description: "Set personalized fitness goals and streaks. Our system keeps you accountable with daily reminders and progress notifications.",
+      description:
+        "Set personalized fitness goals and streaks. Our system keeps you accountable with daily reminders and progress notifications.",
     },
     {
       icon: Users,
       title: "Trainer Integration",
-      description: "Connect with certified trainers directly. Get personalized plans and feedback right within the platform's dashboard.",
+      description:
+        "Connect with certified trainers directly. Get personalized plans and feedback right within the platform's dashboard.",
     },
     {
       icon: Award,
       title: "Gamified Achievements",
-      description: "Earn badges and rewards as you hit milestones. Level up your profile and stay motivated through our unique reward system.",
+      description:
+        "Earn badges and rewards as you hit milestones. Level up your profile and stay motivated through our unique reward system.",
     },
     {
       icon: Zap,
       title: "Real-time Syncing",
-      description: "Your data stays up-to-date across all devices instantly through our secure real-time notification and syncing system.",
+      description:
+        "Your data stays up-to-date across all devices instantly through our secure real-time notification and syncing system.",
     },
     {
       icon: Shield,
       title: "Privacy First",
-      description: "Your health and fitness data is sensitive. We use enterprise-grade encryption to ensure only you have access to your info.",
+      description:
+        "Your health and fitness data is sensitive. We use enterprise-grade encryption to ensure only you have access to your info.",
     },
   ];
 
@@ -75,7 +93,7 @@ export default function FeaturesPage() {
     <main className="min-h-screen bg-background pb-24">
       <PageHeader
         title="Platform Features"
-        imageSrc="/assets/page/features-page.png"
+        imageSrc="/assets/page/features-page.svg"
         imageAlt="FitFlow Pro Features"
       />
 
@@ -97,15 +115,24 @@ export default function FeaturesPage() {
         {/* Call to Action Section */}
         <div className="mt-24 p-12 rounded-4xl bg-linear-to-br from-primary/10 via-secondary/5 to-background border border-primary/20 text-center relative overflow-hidden">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/5 blur-[100px] pointer-events-none" />
-          <h2 className="text-3xl font-bold font-heading mb-6 relative z-10">Ready to transform your routine?</h2>
+          <h2 className="text-3xl font-bold font-heading mb-6 relative z-10">
+            Ready to transform your routine?
+          </h2>
           <p className="text-muted-foreground mb-8 max-w-xl mx-auto relative z-10">
-            Join thousands of users who have optimized their lifestyles with FitFlow Pro's data-driven approach.
+            Join thousands of users who have optimized their lifestyles with
+            FitFlow Pro's data-driven approach.
           </p>
           <div className="flex justify-center gap-4 relative z-10">
-            <a href="/register" className="px-8 py-3 bg-primary text-white rounded-xl font-bold hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all">
+            <a
+              href="/register"
+              className="px-8 py-3 bg-primary text-white rounded-xl font-bold hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all"
+            >
               Get Started Now
             </a>
-            <a href="/about-us" className="px-8 py-3 bg-secondary/10 text-foreground rounded-xl font-bold hover:bg-secondary/20 transition-all">
+            <a
+              href="/about-us"
+              className="px-8 py-3 bg-secondary/10 text-foreground rounded-xl font-bold hover:bg-secondary/20 transition-all"
+            >
               Learn More
             </a>
           </div>
