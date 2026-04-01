@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Target, Lightbulb, Map } from "lucide-react";
-import { GoalCTASection } from "@/components/modules/dashboard/DashboardAnimatedSections";
+import GoalCTASection from "@/components/modules/dashboard/GoalCTASection";
 import GoalSetupModal from "@/components/modules/dashboard/GoalSetupModal";
 import ActiveGoalCard from "@/components/modules/dashboard/ActiveGoalCard";
 import { useUser } from "@/hooks/useAuth";

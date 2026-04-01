@@ -3,10 +3,8 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useUser } from "@/hooks/useAuth";
-import {
-  DashboardStatsGrid,
-  DashboardMainGrid,
-} from "@/components/modules/dashboard/DashboardAnimatedSections";
+import DashboardStatsGrid from "@/components/modules/dashboard/DashboardStatsGrid";
+import DashboardMainGrid from "@/components/modules/dashboard/DashboardMainGrid";
 import DashboardHeader, { BmiGauge, HeaderDate } from "@/components/modules/dashboard/DashboardHeader";
 import { Sparkles } from "lucide-react";
 import DashboardGoalSection from "@/components/modules/dashboard/DashboardGoalSection";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { GoalCTASection } from "@/components/modules/dashboard/DashboardAnimatedSections";
+import GoalCTASection from "@/components/modules/dashboard/GoalCTASection";
 import ActiveGoalCard from "@/components/modules/dashboard/ActiveGoalCard";
 import { useUser } from "@/hooks/useAuth";
 
