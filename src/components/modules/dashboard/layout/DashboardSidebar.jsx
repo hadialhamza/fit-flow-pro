@@ -15,7 +15,6 @@ import {
   LogOut,
   Target,
   User,
-  ShieldCheck,
   Trophy,
   UserCheck,
   Activity,
@@ -26,56 +25,20 @@ import { cn } from "@/lib/utils";
 import { motion } from "motion/react";
 
 const navigation = [
-  { name: "Overview", href: "/dashboard", icon: LayoutDashboard, active: true },
-  {
-    name: "Workouts",
-    href: "/dashboard/workouts",
-    icon: Dumbbell,
-    active: true,
-  },
-  {
-    name: "Nutrition",
-    href: "/dashboard/nutrition",
-    icon: UtensilsCrossed,
-    active: true,
-  },
-  {
-    name: "Exercises",
-    href: "/dashboard/exercises",
-    icon: Dumbbell,
-    active: true,
-  },
-  { name: "Goals", href: "/dashboard/goals", icon: Target, active: true },
-  {
-    name: "Community",
-    href: "/community",
-    icon: Users,
-    active: true,
-  },
-  {
-    name: "My Coach",
-    href: "/dashboard/trainer",
-    icon: UserCheck,
-    active: true,
-  },
-  {
-    name: "Lifestyle",
-    href: "/dashboard/lifestyle",
-    icon: Activity,
-    active: true,
-  },
-  {
-    name: "Achievements",
-    href: "/dashboard/achievements",
-    icon: Trophy,
-    active: true,
-  },
-  {
-    name: "Performance",
-    href: "/dashboard/performance",
-    icon: BarChart3,
-    active: true,
-  },
+  { name: "Overview", href: "/dashboard", icon: LayoutDashboard },
+  { name: "Goals", href: "/dashboard/goals", icon: Target },
+  { name: "Workouts", href: "/dashboard/workouts", icon: Dumbbell },
+  { name: "Exercises", href: "/dashboard/exercises", icon: Dumbbell },
+  { name: "Nutrition", href: "/dashboard/nutrition", icon: UtensilsCrossed },
+  { name: "Lifestyle", href: "/dashboard/lifestyle", icon: Activity },
+  { type: "separator" },
+  { name: "Achievements", href: "/dashboard/achievements", icon: Trophy },
+  { name: "Performance", href: "/dashboard/performance", icon: BarChart3 },
+  { type: "separator" },
+  { name: "My Coach", href: "/dashboard/trainer", icon: UserCheck },
+  { type: "separator" },
+  { name: "Profile", href: "/dashboard/profile", icon: User },
+  { name: "Settings", href: "/dashboard/settings", icon: Settings },
 ];
 
 const DashboardSidebar = ({ className }) => {
@@ -109,21 +72,27 @@ const DashboardSidebar = ({ className }) => {
       <div className="flex-1 overflow-y-auto py-6 px-4">
         <nav className="flex flex-col gap-1">
           {user?.role === "user" &&
-            navigation.map((item) => {
+            navigation.map((item, index) => {
+              if (item.type === "separator") {
+                return (
+                  <div
+                    key={`sep-${index}`}
+                    className="my-4 border-t border-border mx-4"
+                  />
+                );
+              }
+
               const isActive = pathname === item.href;
               return (
                 <Link
                   key={item.name}
-                  href={item.active ? item.href : "#"}
+                  href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  onClick={!item.active ? (e) => e.preventDefault() : undefined}
                   className={cn(
                     "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors relative group",
                     isActive
                       ? "bg-primary/10 text-primary"
-                      : item.active
-                        ? "text-muted-foreground hover:bg-muted hover:text-foreground"
-                        : "text-muted-foreground/50 cursor-not-allowed",
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground",
                   )}
                 >
                   {isActive && (
@@ -137,11 +106,6 @@ const DashboardSidebar = ({ className }) => {
                   )}
                   <item.icon className="h-5 w-5" />
                   <span>{item.name}</span>
-                  {!item.active && (
-                    <span className="ml-auto text-[10px] bg-muted text-muted-foreground px-1.5 py-0.5 rounded-full">
-                      Soon
-                    </span>
-                  )}
                 </Link>
               );
             })}

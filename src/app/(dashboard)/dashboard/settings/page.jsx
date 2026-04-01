@@ -15,6 +15,7 @@ import {
   AlertCircle,
   ChevronRight,
   Camera,
+  Settings,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
