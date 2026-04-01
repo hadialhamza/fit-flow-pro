@@ -9,6 +9,8 @@ import { Loader2, TrendingUp, Calendar, Zap, Target, ArrowUpRight, Award } from 
 import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
 
+import DashboardHeader from "@/components/modules/dashboard/DashboardHeader";
+
 export default function PerformancePage() {
     const [period, setPeriod] = useState("weekly");
     const weeklyQuery = useWeeklyReport();
@@ -33,41 +35,43 @@ export default function PerformancePage() {
     return (
         <div className="space-y-8 pb-12">
             {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div>
-                    <h1 className="text-4xl font-black tracking-tight text-foreground leading-tight">
-                        Performance <span className="text-primary text-5xl">Insights</span>
-                    </h1>
-                    <p className="text-muted-foreground font-medium mt-1">
-                        Visualize your journey, track trends, and unlock your full potential.
-                    </p>
-                </div>
+            <DashboardHeader
+                icon={Zap}
+                category="Analytics & Insights"
+                title={
+                    <>
+                        Performance <span className="text-primary italic">Insights</span>
+                    </>
+                }
+                description="Visualize your journey, track trends, and unlock your full potential by monitoring your weekly and monthly activity."
+                rightContent={
+                    <div className="flex bg-muted/30 p-1.5 rounded-2xl border border-border/50 backdrop-blur-xl">
+                        <button
+                            onClick={() => setPeriod("weekly")}
+                            className={cn(
+                                "px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all",
+                                period === "weekly" 
+                                    ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20" 
+                                    : "text-muted-foreground hover:text-foreground"
+                            )}
+                        >
+                            Weekly
+                        </button>
+                        <button
+                            onClick={() => setPeriod("monthly")}
+                            className={cn(
+                                "px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all",
+                                period === "monthly" 
+                                    ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20" 
+                                    : "text-muted-foreground hover:text-foreground"
+                            )}
+                        >
+                            Monthly
+                        </button>
+                    </div>
+                }
+            />
 
-                <div className="flex bg-muted/30 p-1.5 rounded-2xl border border-border/50 backdrop-blur-xl">
-                    <button
-                        onClick={() => setPeriod("weekly")}
-                        className={cn(
-                            "px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all",
-                            period === "weekly" 
-                                ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20" 
-                                : "text-muted-foreground hover:text-foreground"
-                        )}
-                    >
-                        Weekly
-                    </button>
-                    <button
-                        onClick={() => setPeriod("monthly")}
-                        className={cn(
-                            "px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all",
-                            period === "monthly" 
-                                ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20" 
-                                : "text-muted-foreground hover:text-foreground"
-                        )}
-                    >
-                        Monthly
-                    </button>
-                </div>
-            </div>
 
             {/* Quick Stats Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

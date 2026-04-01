@@ -17,6 +17,9 @@ import { Card, CardContent } from "@/components/ui/Card";
 import Loader from "@/components/ui/Loader";
 import Modal from "@/components/ui/Modal";
 import { format, subDays, addDays } from "date-fns";
+import DashboardHeader from "@/components/modules/dashboard/DashboardHeader";
+
+
 
 export default function NutritionPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -66,29 +69,17 @@ export default function NutritionPage() {
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700 max-w-7xl mx-auto">
       {/* Header Section */}
-      <div className="relative overflow-hidden rounded-2xl bg-linear-to-r from-primary/10 via-background to-secondary/30 border border-primary/20 shadow-sm p-6">
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center justify-center p-1.5 rounded-lg bg-primary/20 text-primary">
-                <UtensilsCrossed className="w-5 h-5" />
-              </span>
-              <span className="text-sm font-semibold tracking-wide text-primary uppercase">
-                Diet Planning
-              </span>
-            </div>
-
-            <h1 className="text-3xl md:text-4xl font-heading font-extrabold tracking-tight text-foreground">
-              Fuel Your <span className="text-secondary">Body</span>
-            </h1>
-
-            <p className="text-muted-foreground text-sm md:text-base font-medium max-w-xl">
-              Log your meals daily and monitor your intake of macro nutrients to
-              perfectly match your caloric needs.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+      <DashboardHeader
+        icon={UtensilsCrossed}
+        category="Diet Planning"
+        title={
+          <>
+            Fuel Your <span className="text-secondary">Body</span>
+          </>
+        }
+        description="Log your meals daily and monitor your intake of macro nutrients to perfectly match your caloric needs."
+        rightContent={
+          <div className="flex flex-col sm:flex-row items-center gap-3">
             {/* Date Navigator */}
             <div className="flex items-center gap-3 bg-secondary/5 border border-border/50 rounded-xl p-1">
               <button
@@ -119,8 +110,9 @@ export default function NutritionPage() {
               Log Meal
             </Button>
           </div>
-        </div>
-      </div>
+        }
+      />
+
 
       <MealLoggerModal
         isOpen={isModalOpen}

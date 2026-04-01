@@ -77,75 +77,74 @@ function BmiGauge({ bmi }) {
   );
 }
 
-export default function DashboardHeader() {
-  const { data: user, isLoading } = useUser();
+function HeaderDate({ date }) {
+  return (
+    <div className="flex items-center gap-2 px-4 py-2.5 bg-background rounded-xl border border-border shadow-sm">
+      <CalendarDays className="w-4 h-4 text-primary" />
+      <span className="text-sm font-semibold text-foreground">
+        {date}
+      </span>
+    </div>
+  );
+}
 
-  const firstName = user?.name ? user.name.split(" ")[0] : "there";
-  const bmi = user?.calculatedMetrics?.bmi || 0;
-  const today = new Date().toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-  });
-
+export default function DashboardHeader({
+  icon: Icon,
+  category,
+  title,
+  description,
+  rightContent,
+  isLoading = false,
+}) {
   return (
     <div className="relative overflow-hidden rounded-2xl bg-linear-to-r from-primary/10 via-background to-secondary/30 border border-primary/20 shadow-sm p-6">
       <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center p-1.5 rounded-lg bg-primary/20 text-primary">
-              <Sparkles className="w-5 h-5 animate-pulse" />
-            </span>
-            <span className="text-sm font-semibold tracking-wide text-primary uppercase">
-              Dashboard Overview
-            </span>
+            {Icon && (
+              <span className="inline-flex items-center justify-center p-1.5 rounded-lg bg-primary/20 text-primary">
+                {typeof Icon === "function" ? (
+                  <Icon className="w-5 h-5" />
+                ) : (
+                  <Icon className="w-5 h-5" />
+                )}
+              </span>
+            )}
+            {category && (
+              <span className="text-sm font-semibold tracking-wide text-primary uppercase">
+                {category}
+              </span>
+            )}
           </div>
 
           <h1 className="text-3xl md:text-4xl font-heading font-extrabold tracking-tight text-foreground">
-            Welcome onboard,{" "}
-            {isLoading ? (
-              <span className="inline-block w-32 h-10 bg-secondary/50 rounded-lg align-bottom ml-1" />
-            ) : (
-              <span className="text-primary">{firstName}</span>
-            )}
-            !
+            {title}
           </h1>
 
-          <p className="text-muted-foreground text-sm md:text-base font-medium max-w-xl">
-            Your fitness journey starts today. Track your progress, smash your
-            goals, and become the best version of yourself.
-          </p>
-        </div>
-
-        {/* Right side: BMI Gauge + Date */}
-        <div className="flex flex-row items-center gap-8 shrink-0">
-          {isLoading ? (
-            <div className="flex flex-row items-center gap-4">
-              <div className="flex flex-col items-center gap-2 p-4 bg-background rounded-xl border border-border shadow-sm">
-                <div className="w-32 h-16 bg-secondary/50 rounded-t-full animate-pulse" />
-                <div className="h-6 w-12 bg-secondary/50 rounded animate-pulse" />
-              </div>
-              <div className="h-10 w-32 bg-secondary/50 rounded-xl animate-pulse" />
-            </div>
-          ) : (
-            <>
-              {bmi > 0 && (
-                <div className="p-4 bg-background rounded-xl border border-border shadow-sm">
-                  <BmiGauge bmi={bmi} />
-                </div>
-              )}
-
-              <div className="flex items-center gap-2 px-4 py-2.5 bg-background rounded-xl border border-border shadow-sm">
-                <CalendarDays className="w-4 h-4 text-primary" />
-                <span className="text-sm font-semibold text-foreground">
-                  {today}
-                </span>
-              </div>
-            </>
+          {description && (
+            <p className="text-muted-foreground text-sm md:text-base font-medium max-w-xl">
+              {description}
+            </p>
           )}
         </div>
 
+        {/* Right side: Actions or Gauge */}
+        <div className="flex flex-row items-center gap-8 shrink-0">
+          {isLoading ? (
+            <div className="flex flex-row items-center gap-4">
+              <div className="h-10 w-32 bg-secondary/50 rounded-xl animate-pulse" />
+              <div className="h-10 w-32 bg-secondary/50 rounded-xl animate-pulse" />
+            </div>
+          ) : (
+            rightContent
+          )}
+        </div>
       </div>
     </div>
   );
 }
+
+// Export sub-components
+export { BmiGauge, HeaderDate };
+
+

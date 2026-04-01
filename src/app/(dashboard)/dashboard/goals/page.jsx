@@ -6,6 +6,7 @@ import { GoalCTASection } from "@/components/modules/dashboard/DashboardAnimated
 import GoalSetupModal from "@/components/modules/dashboard/GoalSetupModal";
 import ActiveGoalCard from "@/components/modules/dashboard/ActiveGoalCard";
 import { useUser } from "@/hooks/useAuth";
+import DashboardHeader from "@/components/modules/dashboard/DashboardHeader";
 
 export default function GoalsPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -14,29 +15,16 @@ export default function GoalsPage() {
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700 max-w-7xl mx-auto">
       {/* Header Section */}
-      <div className="relative overflow-hidden rounded-2xl bg-linear-to-r from-primary/10 via-background to-secondary/30 border border-primary/20 shadow-sm p-6">
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center justify-center p-1.5 rounded-lg bg-primary/20 text-primary">
-                <Target className="w-5 h-5" />
-              </span>
-              <span className="text-sm font-semibold tracking-wide text-primary uppercase">
-                Goals Command Center
-              </span>
-            </div>
-
-            <h1 className="text-3xl md:text-4xl font-heading font-extrabold tracking-tight text-foreground">
-              Define Your <span className="text-primary">Destination</span>
-            </h1>
-
-            <p className="text-muted-foreground text-sm md:text-base font-medium max-w-xl">
-              Setting a concrete goal is the first step to success. Review your
-              progress or pivot to a new objective here.
-            </p>
-          </div>
-        </div>
-      </div>
+      <DashboardHeader
+        icon={Target}
+        category="Goals Command Center"
+        title={
+          <>
+            Define Your <span className="text-primary">Destination</span>
+          </>
+        }
+        description="Setting a concrete goal is the first step to success. Review your progress or pivot to a new objective here."
+      />
 
       {/* Main Goal Management Area */}
       <div className="mx-auto w-full max-w-4xl pt-4">

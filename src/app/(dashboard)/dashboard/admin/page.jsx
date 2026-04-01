@@ -7,31 +7,35 @@ import { UserManagementTable } from "@/components/modules/dashboard/admin/UserMa
 import { ShieldAlert, Plus, Users, LayoutDashboard, Settings, Download } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
+import DashboardHeader from "@/components/modules/dashboard/DashboardHeader";
+
 export default function AdminDashboardPage() {
     const { data: statsData, isLoading: isStatsLoading } = useAdminStats();
 
     return (
         <div className="space-y-8 pb-12">
             {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div>
-                    <h1 className="text-4xl font-black tracking-tight text-foreground leading-tight">
-                        Admin <span className="text-red-500 text-5xl italic">Console</span>
-                    </h1>
-                    <p className="text-muted-foreground font-medium mt-1">
-                        Manage users, monitor platform health, and oversee the FitFlow Pro ecosystem.
-                    </p>
-                </div>
+            <DashboardHeader
+                icon={LayoutDashboard}
+                category="Platform Control"
+                title={
+                    <>
+                        Admin <span className="text-red-500 italic">Console</span>
+                    </>
+                }
+                description="Manage users, monitor platform health, and oversee the FitFlow Pro ecosystem."
+                rightContent={
+                    <div className="flex flex-wrap gap-3">
+                        <Button variant="outline" className="rounded-2xl font-black uppercase text-[10px] tracking-widest gap-2">
+                            <Download className="w-4 h-4" /> Export Data
+                        </Button>
+                        <Button variant="primary" className="rounded-2xl font-black uppercase text-[10px] tracking-widest gap-2">
+                            <Plus className="w-4 h-4" /> Add Trainer
+                        </Button>
+                    </div>
+                }
+            />
 
-                <div className="flex flex-wrap gap-3">
-                    <Button variant="outline" className="rounded-2xl font-black uppercase text-[10px] tracking-widest gap-2">
-                        <Download className="w-4 h-4" /> Export Data
-                    </Button>
-                    <Button variant="primary" className="rounded-2xl font-black uppercase text-[10px] tracking-widest gap-2">
-                        <Plus className="w-4 h-4" /> Add Trainer
-                    </Button>
-                </div>
-            </div>
 
             {/* Quick Stats */}
             <AdminStatsGrid stats={statsData} isLoading={isStatsLoading} />

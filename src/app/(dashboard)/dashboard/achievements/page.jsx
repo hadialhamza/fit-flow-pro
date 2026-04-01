@@ -6,6 +6,8 @@ import StreakCard from "@/components/modules/gamification/StreakCard";
 import BadgeGrid from "@/components/modules/gamification/BadgeGrid";
 import { useGamification } from "@/hooks/useGamification";
 
+import DashboardHeader from "@/components/modules/dashboard/DashboardHeader";
+
 export default function AchievementsPage() {
   const { useUserProgress } = useGamification();
   const { data, isLoading } = useUserProgress();
@@ -13,28 +15,17 @@ export default function AchievementsPage() {
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700 max-w-7xl mx-auto">
       {/* Header Section */}
-      <div className="relative overflow-hidden rounded-2xl bg-linear-to-r from-primary/10 via-background to-secondary/30 border border-primary/20 shadow-sm p-6 lg:p-10">
-        <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-3">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="inline-flex items-center justify-center p-1.5 rounded-lg bg-primary/20 text-primary">
-                <Trophy className="w-5 h-5" />
-              </span>
-              <span className="text-sm font-semibold tracking-wide text-primary uppercase">
-                Instant Rewards
-              </span>
-            </div>
-            <h1 className="text-3xl md:text-5xl font-heading font-extrabold tracking-tight text-foreground">
-              Your <span className="text-primary">Achievements</span>
-            </h1>
-            <p className="text-muted-foreground text-sm md:text-base font-medium max-w-2xl">
-              Track your dedication and consistency. Earn points, level up,
-              build your daily streak, and unlock special badges as you reach
-              your fitness goals.
-            </p>
-          </div>
-        </div>
-      </div>
+      <DashboardHeader
+        icon={Trophy}
+        category="Instant Rewards"
+        title={
+          <>
+            Your <span className="text-primary">Achievements</span>
+          </>
+        }
+        description="Track your dedication and consistency. Earn points, level up, build your daily streak, and unlock special badges as you reach your fitness goals."
+      />
+
 
       {/* Overview Top Section */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8">

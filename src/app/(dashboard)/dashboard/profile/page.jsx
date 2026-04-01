@@ -38,6 +38,8 @@ import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import Loader from "@/components/ui/Loader";
 
+import DashboardHeader from "@/components/modules/dashboard/DashboardHeader";
+
 export default function ProfilePage() {
   const { data: user, isLoading: isUserLoading } = useUser();
   const { data: fullProfile, isLoading: isFullLoading } = useFullProfile();
@@ -99,15 +101,19 @@ export default function ProfilePage() {
 
   return (
       <Container className="pt-32 pb-20 max-w-6xl">
-        <div className="relative mb-12">
-          <div className="absolute -left-4 top-0 w-1 h-12 bg-primary rounded-full" />
-          <h1 className="text-4xl font-black tracking-tight text-foreground uppercase italic tracking-tighter">
-            Command Center
-          </h1>
-          <p className="text-muted-foreground text-[10px] font-black uppercase tracking-[0.4em] mt-2 opacity-50">
-            Operational Data & Biometric Management
-          </p>
+        <div className="mb-12">
+          <DashboardHeader
+            icon={Activity}
+            category="Operational Data & Biometric Management"
+            title={
+              <>
+                Command <span className="text-primary italic">Center</span>
+              </>
+            }
+            description="Manage your personal identity, track overall biometric progress, and oversee your community transmissions."
+          />
         </div>
+
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Sidebar: Bio-Card & Navigation */}

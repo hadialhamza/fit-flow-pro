@@ -27,6 +27,8 @@ import axiosInstance from "@/lib/axios";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 
+import DashboardHeader from "@/components/modules/dashboard/DashboardHeader";
+
 const SettingsPage = () => {
   const { data: user } = useUser();
   const [activeTab, setActiveTab] = useState("profile");
@@ -60,15 +62,17 @@ const SettingsPage = () => {
     <Container className="pt-32 pb-12 max-w-4xl">
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700 pb-20">
           {/* Header */}
-          <div>
-            <h1 className="text-3xl md:text-4xl font-black tracking-tight text-foreground">
-              Account Settings
-            </h1>
-            <p className="text-muted-foreground mt-2 font-medium">
-              Manage your personal information, security preferences, and
-              account settings.
-            </p>
-          </div>
+          <DashboardHeader
+            icon={Settings}
+            category="Account Configuration"
+            title={
+              <>
+                Account <span className="text-primary italic">Settings</span>
+              </>
+            }
+            description="Manage your personal information, security preferences, and account settings for a tailored experience."
+          />
+
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Sidebar Navigation */}

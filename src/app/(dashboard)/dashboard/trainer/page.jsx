@@ -34,6 +34,8 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import Image from "next/image";
 
+import DashboardHeader from "@/components/modules/dashboard/DashboardHeader";
+
 export default function TrainerDashboardPage() {
     const router = useRouter();
     const { data: user } = useUser();
@@ -93,31 +95,22 @@ export default function TrainerDashboardPage() {
         return (
             <div className="space-y-8 animate-in fade-in duration-700 slide-in-from-bottom-4 pb-12">
                 {/* Header Section */}
-                <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-blue-500/10 via-background to-purple-500/10 border border-blue-500/20 shadow-xl p-8">
-                    <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                        <div className="space-y-2">
-                            <div className="flex items-center gap-2">
-                                <span className="inline-flex items-center justify-center p-1.5 rounded-lg bg-blue-500/20 text-blue-500">
-                                    <Activity className="w-5 h-5 animate-pulse" />
-                                </span>
-                                <span className="text-sm font-bold tracking-widest text-blue-500 uppercase">
-                                    Trainer Command Center
-                                </span>
-                            </div>
-                            <h1 className="text-3xl md:text-5xl font-black tracking-tight text-foreground">
-                                Welcome back, Coach <span className="text-blue-500">{user?.name?.split(" ")[0]}</span>
-                            </h1>
-                            <p className="text-muted-foreground text-sm md:text-base font-medium max-w-xl">
-                                You have {stats.upcomingSessions || 0} sessions scheduled. Your clients are making great progress!
-                            </p>
-                        </div>
-                        <div className="flex gap-4">
-                            <Link href="/dashboard/trainer/chat" className="px-6 py-3 rounded-xl bg-blue-600 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-blue-600/20 hover:scale-105 transition-transform flex items-center gap-2">
-                                <MessageSquare className="w-4 h-4" /> Client Chat
-                            </Link>
-                        </div>
-                    </div>
-                </div>
+                <DashboardHeader
+                    icon={() => <Activity className="w-5 h-5 animate-pulse" />}
+                    category="Trainer Command Center"
+                    title={
+                        <>
+                            Welcome back, Coach <span className="text-blue-500">{user?.name?.split(" ")[0]}</span>
+                        </>
+                    }
+                    description={`You have ${stats.upcomingSessions || 0} sessions scheduled. Your clients are making great progress!`}
+                    rightContent={
+                        <Link href="/dashboard/trainer/chat" className="px-6 py-3 rounded-xl bg-blue-600 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-blue-600/20 hover:scale-105 transition-transform flex items-center gap-2">
+                            <MessageSquare className="w-4 h-4" /> Client Chat
+                        </Link>
+                    }
+                />
+
 
                 {/* Stats Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
