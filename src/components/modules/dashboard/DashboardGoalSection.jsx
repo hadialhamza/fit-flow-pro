@@ -13,7 +13,7 @@ export default function DashboardGoalSection() {
     <>
       {/* Show CTA if no goal, or Active Goal card if goal exists */}
       {user?.fitnessGoal ? (
-        <ActiveGoalCard />
+        <ActiveGoalCard onLogWeightClick={() => router.push("/dashboard/goals")} />
       ) : (
         <GoalCTASection onOpenModal={() => router.push("/dashboard/goals")} />
       )}

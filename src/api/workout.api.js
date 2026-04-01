@@ -5,7 +5,7 @@ import axiosInstance from "@/lib/axios";
  * @param {Object} workoutData - Data containing exerciseName, sets, reps, duration, calories.
  */
 export const logWorkout = async (workoutData) => {
-  const response = await axiosInstance.post("/workouts", workoutData);
+  const response = await axiosInstance.post("workouts", workoutData);
   return response.data;
 };
 
@@ -13,7 +13,7 @@ export const logWorkout = async (workoutData) => {
  * Fetch today's workouts.
  */
 export const getTodayWorkouts = async () => {
-  const response = await axiosInstance.get("/workouts/today");
+  const response = await axiosInstance.get("workouts/today");
   return response.data;
 };
 
@@ -21,7 +21,7 @@ export const getTodayWorkouts = async () => {
  * Fetch user's workout history.
  */
 export const getWorkoutHistory = async () => {
-  const response = await axiosInstance.get("/workouts/history");
+  const response = await axiosInstance.get("workouts/history");
   return response.data;
 };
 
@@ -29,7 +29,7 @@ export const getWorkoutHistory = async () => {
  * Fetch user's weekly workout summary.
  */
 export const getWeeklySummary = async () => {
-  const response = await axiosInstance.get("/workouts/summary");
+  const response = await axiosInstance.get("workouts/summary");
   return response.data;
 };
 
@@ -38,6 +38,6 @@ export const getWeeklySummary = async () => {
  * @param {string} workoutId - The ID of the workout to delete.
  */
 export const deleteWorkout = async (workoutId) => {
-  const response = await axiosInstance.delete(`/workouts/${workoutId}`);
+  const response = await axiosInstance.delete(`workouts/${workoutId}`);
   return response.data;
 };

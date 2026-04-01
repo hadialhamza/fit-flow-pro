@@ -30,13 +30,21 @@ export function proxy(request) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 
-  // Trainer routes (Trainers and Admins allowed)
-  if (
-    pathname.startsWith("/dashboard/trainer") &&
-    userRole !== "trainer" &&
-    userRole !== "admin"
-  ) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
+  // Trainer & Coaching routes
+  if (pathname.startsWith("/dashboard/trainer")) {
+    const trainerOnlyRoutes = [
+      "/dashboard/trainer/clients",
+      "/dashboard/trainer/schedule",
+    ];
+
+    const isTrainerOnly = trainerOnlyRoutes.some(route => pathname.startsWith(route));
+
+    // If it's a trainer-only route, block regular users
+    if (isTrainerOnly && userRole !== "trainer" && userRole !== "admin") {
+      return NextResponse.redirect(new URL("/dashboard", request.url));
+    }
+    
+    // If it's the base trainer route or common routes (find, chat), allowed for all authenticated users
   }
 
   return NextResponse.next();

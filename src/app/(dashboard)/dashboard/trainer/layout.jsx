@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Users, Calendar } from "lucide-react";
+import { LayoutDashboard, Users, Calendar, UserPlus } from "lucide-react";
 
 export default function TrainerLayout({ children }) {
     const pathname = usePathname();
@@ -23,6 +23,11 @@ export default function TrainerLayout({ children }) {
             href: "/dashboard/trainer/schedule",
             label: "Schedule",
             icon: <Calendar className="w-4 h-4" />,
+        },
+        {
+            href: "/dashboard/trainer/find",
+            label: "Find Coach",
+            icon: <UserPlus className="w-4 h-4" />,
         },
     ];
 

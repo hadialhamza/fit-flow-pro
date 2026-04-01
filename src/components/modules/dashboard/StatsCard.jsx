@@ -62,43 +62,43 @@ const StatsCard = ({
 
   return (
     <Card
-      hoverEffect={true}
+      hoverEffect={false}
       padding="sm"
       className={cn(
-        "h-full relative overflow-hidden group border-border/50",
+        "h-full relative overflow-hidden border-border/50",
         className,
       )}
     >
       {/* Background subtle gradient */}
       <div
         className={cn(
-          "absolute inset-0 bg-linear-to-br opacity-50 transition-opacity duration-300 group-hover:opacity-100",
+          "absolute inset-0 bg-linear-to-br opacity-40",
           bgGradient,
         )}
       />
 
-      <CardContent className="space-y-4 p-5 relative z-10">
+      <CardContent className="space-y-3 p-4 relative z-10 h-full flex flex-col justify-between">
         <div className="flex items-center justify-between">
-          <span className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">
+          <span className="text-[11px] font-bold tracking-widest text-muted-foreground uppercase opacity-80">
             {title}
           </span>
           <div
             className={cn(
-              "p-2.5 rounded-xl bg-linear-to-br border shadow-xs backdrop-blur-sm transition-transform duration-300 group-hover:scale-110",
+              "p-2 rounded-lg bg-linear-to-br border shadow-xs backdrop-blur-sm",
               iconGradient,
             )}
           >
-            {Icon && <Icon className="h-5 w-5" strokeWidth={2.5} />}
+            {Icon && <Icon className="h-4 w-4" strokeWidth={2.5} />}
           </div>
         </div>
 
-        <div className="space-y-2">
-          <h3 className="text-3xl font-heading font-extrabold tracking-tight text-foreground">
+        <div className="space-y-1.5">
+          <h3 className="text-2xl font-heading font-bold tracking-tight text-foreground">
             {value}
           </h3>
 
           {change && (
-            <div className="flex items-center gap-1.5 text-sm">
+            <div className="flex items-center gap-1.5 text-xs">
               <span
                 className={cn(
                   "flex items-center font-bold px-1.5 py-0.5 rounded-md",
@@ -108,14 +108,11 @@ const StatsCard = ({
                 )}
               >
                 {isPositive ? (
-                  <ArrowUp className="h-3.5 w-3.5 mr-0.5" />
+                  <ArrowUp className="h-3 w-3 mr-0.5" />
                 ) : (
-                  <ArrowDown className="h-3.5 w-3.5 mr-0.5" />
+                  <ArrowDown className="h-3 w-3 mr-0.5" />
                 )}
                 {change}
-              </span>
-              <span className="text-muted-foreground font-medium text-xs">
-                vs last month
               </span>
             </div>
           )}

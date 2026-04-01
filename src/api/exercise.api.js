@@ -6,7 +6,7 @@ import axiosInstance from "@/lib/axios";
  * @returns {Promise<Object>} - { exercises, pagination }
  */
 export const getAllExercises = async (params = {}) => {
-  const response = await axiosInstance.get("/exercises", { params });
+  const response = await axiosInstance.get("exercises", { params });
   return {
     exercises: response.data?.data || [],
     pagination: response.data?.pagination || {},
@@ -17,7 +17,7 @@ export const getAllExercises = async (params = {}) => {
  * Creates a new exercise. (Admin only)
  */
 export const createExercise = async (exerciseData) => {
-  const response = await axiosInstance.post("/exercises", exerciseData);
+  const response = await axiosInstance.post("exercises", exerciseData);
   return response.data?.data;
 };
 
@@ -25,7 +25,7 @@ export const createExercise = async (exerciseData) => {
  * Updates an existing exercise. (Admin only)
  */
 export const updateExercise = async ({ id, ...updateData }) => {
-  const response = await axiosInstance.put(`/exercises/${id}`, updateData);
+  const response = await axiosInstance.put(`exercises/${id}`, updateData);
   return response.data?.data;
 };
 
@@ -33,6 +33,6 @@ export const updateExercise = async ({ id, ...updateData }) => {
  * Deletes an exercise. (Admin only)
  */
 export const deleteExercise = async (id) => {
-  const response = await axiosInstance.delete(`/exercises/${id}`);
+  const response = await axiosInstance.delete(`exercises/${id}`);
   return response.data;
 };

@@ -154,7 +154,7 @@ const UserDropdown = () => {
                 Dashboard
               </Link>
               <Link
-                href="/profile"
+                href="/dashboard/profile"
                 onClick={() => setIsOpen(false)}
                 className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary rounded-xl transition-colors"
               >
@@ -162,7 +162,7 @@ const UserDropdown = () => {
                 Profile
               </Link>
               <Link
-                href="/settings"
+                href="/dashboard/settings"
                 onClick={() => setIsOpen(false)}
                 className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary rounded-xl transition-colors"
               >

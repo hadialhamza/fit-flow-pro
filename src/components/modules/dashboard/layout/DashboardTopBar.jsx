@@ -2,12 +2,13 @@
 
 import React from "react";
 import Image from "next/image";
-import { Search, Bell, Menu } from "lucide-react";
+import { Search, Menu } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import UserDropdown from "@/app/(main)/_components/navbar/UserDropdown";
 import { cn } from "@/lib/utils";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import { NotificationCenter } from "./NotificationCenter";
 
 const DashboardTopBar = ({ className, onMenuToggle }) => {
   return (
@@ -53,17 +54,8 @@ const DashboardTopBar = ({ className, onMenuToggle }) => {
           </div>
         </form>
 
-        {/* Notifications */}
-        <Button
-          variant="ghost"
-          size="icon"
-          className="relative group"
-          aria-label="Notifications"
-        >
-          <Bell className="h-5 w-5 group-hover:text-primary transition-colors" />
-          <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-red-500 animate-pulse" />
-          <span className="sr-only">Notifications</span>
-        </Button>
+        {/* Notification Center */}
+        <NotificationCenter />
 
         {/* Theme Toggle */}
         <ThemeToggle />

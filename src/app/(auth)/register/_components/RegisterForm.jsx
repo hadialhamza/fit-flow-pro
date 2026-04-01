@@ -9,11 +9,38 @@ import { customToast } from "@/components/ui/customToast";
 
 import { Button } from "@/components/ui/Button";
 import InputGroup from "@/components/ui/InputGroup";
-import { useRegister } from "@/hooks/useAuth";
+import { useRegister, useGoogleLogin } from "@/hooks/useAuth";
+import { useGoogleLogin as useGoogleAuth } from "@react-oauth/google";
 
 const RegisterForm = () => {
   const router = useRouter();
   const { mutateAsync: registerMutation, isPending: isLoading } = useRegister();
+  const { mutateAsync: googleLoginMutation, isPending: isGoogleLoading } = useGoogleLogin();
+
+  const handleGoogleLogin = useGoogleAuth({
+    onSuccess: async (tokenResponse) => {
+      try {
+        const user = await googleLoginMutation(tokenResponse.credential || tokenResponse.access_token);
+        customToast.success("Registration successful!", "Welcome to FitFlow Pro!");
+        // Since Google login also authenticates, we should redirect
+        const secureFlag = window.location.protocol === "https:" ? "Secure;" : "";
+        document.cookie = `is_authenticated=true; path=/; max-age=604800; SameSite=Lax; ${secureFlag}`;
+        document.cookie = `user_role=${user?.role || "user"}; path=/; max-age=604800; SameSite=Lax; ${secureFlag}`;
+        document.cookie = `is_profile_complete=${Boolean(user?.isProfileComplete)}; path=/; max-age=604800; SameSite=Lax; ${secureFlag}`;
+
+        if (!user?.isProfileComplete) {
+          window.location.href = "/onboarding";
+        } else {
+          window.location.href = "/dashboard";
+        }
+      } catch (error) {
+        customToast.error("Google login failed", error?.response?.data?.message || "Please try again.");
+      }
+    },
+    onError: () => {
+      customToast.error("Google login failed", "An error occurred with Google Sign-In.");
+    }
+  });
 
   const { register, handleSubmit, getValues, formState: { errors } } = useForm({
     defaultValues: { fullName: "", email: "", password: "", confirmPassword: "", agreeTerms: false }
@@ -146,10 +173,9 @@ const RegisterForm = () => {
           type="button"
           variant="outline"
           className="w-full"
-          onClick={() =>
-            customToast.info("Coming Soon", "Google registration coming soon!")
-          }
-          disabled={isLoading}
+          onClick={() => handleGoogleLogin()}
+          isLoading={isGoogleLoading}
+          disabled={isLoading || isGoogleLoading}
         >
           Google
         </Button>

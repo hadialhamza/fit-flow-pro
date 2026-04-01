@@ -6,6 +6,8 @@ export const useGamification = () => {
     return useQuery({
       queryKey: ["gamification", "progress"],
       queryFn: gamificationApi.getUserProgress,
+      refetchInterval: 30000, // Refetch every 30 seconds
+      refetchOnWindowFocus: true,
     });
   };
 
@@ -13,6 +15,8 @@ export const useGamification = () => {
     return useQuery({
       queryKey: ["gamification", "leaderboard"],
       queryFn: gamificationApi.getLeaderboard,
+      refetchInterval: 60000, // Refetch every minute
+      refetchOnWindowFocus: true,
     });
   };
 
