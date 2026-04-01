@@ -118,23 +118,33 @@ export default function DashboardHeader() {
         </div>
 
         {/* Right side: BMI Gauge + Date */}
-        <div className="flex flex-col items-center gap-3 shrink-0">
+        <div className="flex flex-row items-center gap-8 shrink-0">
           {isLoading ? (
-            <div className="flex flex-col items-center gap-2">
-              <div className="w-32 h-16 bg-secondary/50 rounded-t-full animate-pulse" />
-              <div className="h-6 w-12 bg-secondary/50 rounded animate-pulse" />
+            <div className="flex flex-row items-center gap-4">
+              <div className="flex flex-col items-center gap-2 p-4 bg-background rounded-xl border border-border shadow-sm">
+                <div className="w-32 h-16 bg-secondary/50 rounded-t-full animate-pulse" />
+                <div className="h-6 w-12 bg-secondary/50 rounded animate-pulse" />
+              </div>
+              <div className="h-10 w-32 bg-secondary/50 rounded-xl animate-pulse" />
             </div>
           ) : (
-            bmi > 0 && <BmiGauge bmi={bmi} />
-          )}
+            <>
+              {bmi > 0 && (
+                <div className="p-4 bg-background rounded-xl border border-border shadow-sm">
+                  <BmiGauge bmi={bmi} />
+                </div>
+              )}
 
-          <div className="flex items-center gap-2 px-4 py-2.5 bg-background rounded-xl border border-border shadow-sm">
-            <CalendarDays className="w-4 h-4 text-primary" />
-            <span className="text-sm font-semibold text-foreground">
-              {today}
-            </span>
-          </div>
+              <div className="flex items-center gap-2 px-4 py-2.5 bg-background rounded-xl border border-border shadow-sm">
+                <CalendarDays className="w-4 h-4 text-primary" />
+                <span className="text-sm font-semibold text-foreground">
+                  {today}
+                </span>
+              </div>
+            </>
+          )}
         </div>
+
       </div>
     </div>
   );
