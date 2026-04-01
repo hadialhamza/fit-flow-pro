@@ -27,6 +27,7 @@ import axiosInstance from "@/lib/axios";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 
+import Image from "next/image";
 import DashboardHeader from "@/components/modules/dashboard/DashboardHeader";
 
 const SettingsPage = () => {
@@ -59,7 +60,7 @@ const SettingsPage = () => {
   };
 
   return (
-    <Container className="pt-32 pb-12 max-w-4xl">
+    <Container fluid className="pt-32 pb-12">
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700 pb-20">
           {/* Header */}
           <DashboardHeader
@@ -173,10 +174,11 @@ const ProfileSettings = ({ user: initialUser }) => {
           <div className="relative group cursor-pointer">
             <div className="w-24 h-24 rounded-full bg-primary/10 border-4 border-background flex items-center justify-center overflow-hidden shadow-xl ring-2 ring-primary/20">
               {user?.profilePicture ? (
-                <img
+                <Image
                   src={user.profilePicture}
                   alt="Avatar"
-                  className="w-full h-full object-cover"
+                  fill
+                  className="object-cover"
                 />
               ) : (
                 <User className="w-10 h-10 text-primary" />

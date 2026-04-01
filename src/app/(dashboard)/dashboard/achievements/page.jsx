@@ -13,7 +13,7 @@ export default function AchievementsPage() {
   const { data, isLoading } = useUserProgress();
 
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700 max-w-7xl mx-auto">
+    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700">
       {/* Header Section */}
       <DashboardHeader
         icon={Trophy}
