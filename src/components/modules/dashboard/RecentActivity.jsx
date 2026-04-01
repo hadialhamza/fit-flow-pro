@@ -4,7 +4,7 @@ import React from "react";
 import { format, isToday, isYesterday } from "date-fns";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
 import Loader from "@/components/ui/Loader";
-import { Dumbbell, Clock, Flame, Activity } from "lucide-react";
+import { Dumbbell, Clock, Flame, Activity, History } from "lucide-react";
 import { useWorkoutHistory } from "@/hooks/useWorkout";
 
 const formatWorkoutDate = (dateString) => {
@@ -33,8 +33,11 @@ const RecentActivity = () => {
 
   return (
     <Card animate={false} className="h-full flex flex-col">
-      <CardHeader className="shrink-0">
-        <CardTitle>Recent Activity</CardTitle>
+      <CardHeader className="shrink-0 flex flex-row items-center justify-between pb-6">
+        <CardTitle className="flex items-center gap-2 text-xl font-bold">
+          <History className="h-5.5 w-5.5 text-primary" />
+          Recent Activity
+        </CardTitle>
       </CardHeader>
       <CardContent className="flex-1 overflow-y-auto">
         {isLoading ? (
@@ -58,14 +61,14 @@ const RecentActivity = () => {
               return (
                 <div
                   key={activity._id}
-                  className="flex items-center justify-between p-3 rounded-xl bg-background border border-border hover:bg-accent/50 transition-colors"
+                  className="group flex items-center justify-between p-3 rounded-xl bg-background border border-border hover:bg-primary/5 hover:border-primary/30 transition-all cursor-default"
                 >
                   <div className="flex items-center gap-4">
-                    <div className="p-2.5 bg-primary/10 rounded-full text-primary">
+                    <div className="p-2.5 bg-primary/10 rounded-full text-primary group-hover:scale-105 transition-transform">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-sm capitalize">
+                      <h4 className="font-semibold text-sm capitalize group-hover:text-primary transition-colors">
                         {activity.exerciseName}
                       </h4>
                       <p className="text-xs text-muted-foreground">
