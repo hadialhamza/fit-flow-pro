@@ -5,8 +5,7 @@ import { Sparkles, CalendarDays } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const getBmiStatus = (val) => {
-  if (val < 18.5)
-    return { label: "Underweight", color: "text-blue-500" };
+  if (val < 18.5) return { label: "Underweight", color: "text-blue-500" };
   if (val >= 18.5 && val <= 24.9)
     return { label: "Healthy Weight", color: "text-green-500" };
   if (val >= 25 && val <= 29.9)
@@ -65,7 +64,12 @@ function BmiGauge({ bmi }) {
         <h3 className="text-2xl font-heading font-bold tracking-tight text-foreground leading-none">
           {bmi}
         </h3>
-        <p className={cn("text-[10px] font-bold mt-0.5 uppercase tracking-wider", status.color)}>
+        <p
+          className={cn(
+            "text-[10px] font-bold mt-0.5 uppercase tracking-wider",
+            status.color,
+          )}
+        >
           {status.label}
         </p>
       </div>
@@ -115,7 +119,14 @@ export default function DashboardHeader() {
 
         {/* Right side: BMI Gauge + Date */}
         <div className="flex flex-col items-center gap-3 shrink-0">
-          {!isLoading && bmi > 0 && <BmiGauge bmi={bmi} />}
+          {isLoading ? (
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-32 h-16 bg-secondary/50 rounded-t-full animate-pulse" />
+              <div className="h-6 w-12 bg-secondary/50 rounded animate-pulse" />
+            </div>
+          ) : (
+            bmi > 0 && <BmiGauge bmi={bmi} />
+          )}
 
           <div className="flex items-center gap-2 px-4 py-2.5 bg-background rounded-xl border border-border shadow-sm">
             <CalendarDays className="w-4 h-4 text-primary" />

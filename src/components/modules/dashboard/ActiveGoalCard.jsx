@@ -42,9 +42,35 @@ const GOAL_META = {
   },
 };
 
-export default function ActiveGoalCard({ onLogWeightClick }) {
+export default function ActiveGoalCard({ onLogWeightClick, loading = false }) {
   const { data: user } = useUser();
-  const { data: progressData } = useGoalProgress();
+  const { data: progressData, isLoading: isProgressLoading } =
+    useGoalProgress();
+
+  if (loading || isProgressLoading) {
+    return (
+      <Card className="border-border/60 bg-background/80 backdrop-blur-md overflow-hidden animate-pulse">
+        <div className="h-1 w-full bg-secondary opacity-50" />
+        <CardContent className="p-5 space-y-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-secondary" />
+              <div className="space-y-2">
+                <div className="h-3 w-20 bg-secondary rounded" />
+                <div className="h-4 w-24 bg-secondary rounded" />
+              </div>
+            </div>
+            <div className="h-8 w-24 bg-secondary rounded-full" />
+          </div>
+          <div className="space-y-3">
+            <div className="h-2 w-full bg-secondary rounded-full" />
+            <div className="h-4 w-1/3 bg-secondary rounded ml-auto" />
+          </div>
+          <div className="h-12 w-full bg-secondary/30 rounded-xl" />
+        </CardContent>
+      </Card>
+    );
+  }
 
   if (!user?.fitnessGoal) return null;
 
@@ -81,12 +107,14 @@ export default function ActiveGoalCard({ onLogWeightClick }) {
     : Math.abs(realCurrentWeight - targetWeight).toFixed(1);
 
   // Minimal chart config
-  const minWeight = weightTrend.length > 0 
-    ? Math.min(...weightTrend.map(w => w.weight)) - 2
-    : 0;
-  const maxWeight = weightTrend.length > 0
-    ? Math.max(...weightTrend.map(w => w.weight)) + 2
-    : 100;
+  const minWeight =
+    weightTrend.length > 0
+      ? Math.min(...weightTrend.map((w) => w.weight)) - 2
+      : 0;
+  const maxWeight =
+    weightTrend.length > 0
+      ? Math.max(...weightTrend.map((w) => w.weight)) + 2
+      : 100;
 
   return (
     <Card
@@ -124,7 +152,7 @@ export default function ActiveGoalCard({ onLogWeightClick }) {
                 </span>
               </div>
             )}
-            
+
             {/* The Log Weight Button */}
             {onLogWeightClick && (
               <button
@@ -148,7 +176,9 @@ export default function ActiveGoalCard({ onLogWeightClick }) {
               </p>
             </div>
             <div className="flex-1 flex flex-col items-center justify-center -mt-2">
-              <span className="text-xs font-bold text-primary mb-1">{realCurrentWeight} kg</span>
+              <span className="text-xs font-bold text-primary mb-1">
+                {realCurrentWeight} kg
+              </span>
               <div className="w-full h-px bg-border max-w-25" />
             </div>
             <div className="text-center">
@@ -164,11 +194,11 @@ export default function ActiveGoalCard({ onLogWeightClick }) {
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={weightTrend}>
                 <YAxis domain={[minWeight, maxWeight]} hide />
-                <Line 
-                  type="monotone" 
-                  dataKey="weight" 
-                  stroke="var(--primary)" 
-                  strokeWidth={2} 
+                <Line
+                  type="monotone"
+                  dataKey="weight"
+                  stroke="var(--primary)"
+                  strokeWidth={2}
                   dot={false}
                 />
               </LineChart>
@@ -180,7 +210,9 @@ export default function ActiveGoalCard({ onLogWeightClick }) {
         <div className="space-y-1.5">
           <div className="flex justify-between items-center text-xs">
             <span className="text-muted-foreground font-medium">Progress</span>
-            <span className={`font-bold ${meta.color}`}>{progressPercentage}%</span>
+            <span className={`font-bold ${meta.color}`}>
+              {progressPercentage}%
+            </span>
           </div>
           <div className="h-2.5 w-full bg-secondary/60 rounded-full overflow-hidden">
             <div

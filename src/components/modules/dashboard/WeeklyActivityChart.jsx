@@ -56,6 +56,21 @@ export default function WeeklyActivityChart() {
     return result;
   }, [reportData]);
 
+  if (isLoading) {
+    return (
+      <div className="h-full w-full bg-secondary/20 animate-pulse rounded-xl flex items-end justify-around p-4 gap-2">
+        {[40, 70, 45, 90, 65, 50, 80].map((h, i) => (
+          <div
+            key={i}
+            className="w-8 bg-secondary/50 rounded-t-lg"
+            style={{ height: `${h}%` }}
+          />
+        ))}
+      </div>
+    );
+  }
+
+
   return (
     <div className="h-full w-full">
       <ResponsiveContainer width="100%" height="100%">

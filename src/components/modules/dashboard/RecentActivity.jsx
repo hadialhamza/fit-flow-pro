@@ -41,8 +41,25 @@ const RecentActivity = () => {
       </CardHeader>
       <CardContent className="flex-1 overflow-y-auto">
         {isLoading ? (
-          <div className="flex justify-center items-center h-40">
-            <Loader size="sm" text="Loading workouts" />
+          <div className="space-y-4">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <div
+                key={i}
+                className="flex items-center justify-between p-3 rounded-xl border border-border animate-pulse"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-full bg-secondary" />
+                  <div className="space-y-2">
+                    <div className="h-4 w-32 bg-secondary rounded" />
+                    <div className="h-3 w-20 bg-secondary rounded" />
+                  </div>
+                </div>
+                <div className="space-y-1.5">
+                  <div className="h-4 w-12 bg-secondary rounded ml-auto" />
+                  <div className="h-3 w-8 bg-secondary rounded ml-auto" />
+                </div>
+              </div>
+            ))}
           </div>
         ) : isError ? (
           <div className="text-center text-sm text-destructive py-8">

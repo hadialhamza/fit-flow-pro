@@ -34,13 +34,14 @@ export default function DashboardPage() {
 
   // Always show Loader during SSR & hydration to prevent mismatch
   if (!mounted || isLoading) {
-    return <Loader fullScreen={false} />;
+    return <Loader fullScreen={true} />;
   }
 
   // If role is user (or during the split second before redirect), show the user dashboard
   if (user?.role !== "user" && user?.role !== undefined) {
-    return <Loader fullScreen={false} />; // Stay on loader for trainers/admins till they jump
+    return <Loader fullScreen={true} />; // Stay on loader for trainers/admins till they jump
   }
+
 
   return (
     <div className="space-y-8 pb-8">
