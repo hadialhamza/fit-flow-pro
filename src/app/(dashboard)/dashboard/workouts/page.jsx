@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import WorkoutLoggerModal from "@/components/modules/dashboard/WorkoutLoggerModal";
 import DashboardHeader, { HeaderDate } from "@/components/modules/dashboard/DashboardHeader";
 import RecentActivity from "@/components/modules/dashboard/RecentActivity";
+import AIWorkoutPlanCard from "@/components/modules/dashboard/AIWorkoutPlanCard";
 
 
 export default function WorkoutsPage() {
@@ -18,7 +19,7 @@ export default function WorkoutsPage() {
   });
 
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700">
+    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700 pb-8">
       {/* Header Section */}
       <DashboardHeader
         icon={Dumbbell}
@@ -50,6 +51,9 @@ export default function WorkoutsPage() {
 
       {/* Main Content Area */}
       <div className="grid grid-cols-1 gap-6 items-start">
+        <div className="w-full">
+          <AIWorkoutPlanCard />
+        </div>
         {/* We can use the fully featured RecentActivity component here as the main history log */}
         <div className="w-full">
           <RecentActivity />
