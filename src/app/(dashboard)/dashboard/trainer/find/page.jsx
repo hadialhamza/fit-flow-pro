@@ -4,12 +4,24 @@ import React from "react";
 import { useTrainers, useJoinTrainer, useUser } from "@/hooks/useAuth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { Star, Users, Award, ShieldCheck, Loader2, Search, ArrowRight, UserPlus } from "lucide-react";
-import { motion } from "motion/react";
+import { 
+    Star, 
+    Users, 
+    Award, 
+    ShieldCheck, 
+    Loader2, 
+    Search, 
+    ArrowRight, 
+    UserPlus,
+    Zap,
+    Trophy,
+    CheckCircle2
+} from "lucide-react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import DashboardHeader from "@/components/modules/dashboard/DashboardHeader";
 
 export default function FindTrainerPage() {
     const router = useRouter();
@@ -37,88 +49,104 @@ export default function FindTrainerPage() {
     if (isLoading) {
         return (
             <div className="h-[60vh] flex flex-col items-center justify-center gap-4">
-                <Loader2 className="w-10 h-10 text-primary animate-spin" />
-                <p className="text-muted-foreground font-medium animate-pulse">Finding best coaches for you...</p>
+                <div className="w-16 h-16 rounded-full border-4 border-primary border-t-transparent animate-spin" />
+                <p className="text-muted-foreground font-medium italic">Scanning for world-class coaches...</p>
             </div>
         );
     }
 
     return (
-        <div className="space-y-8 pb-12">
+        <div className="space-y-12 pb-12">
             {/* Header */}
-            <div className="relative overflow-hidden rounded-[2.5rem] bg-linear-to-br from-primary/10 via-background to-blue-500/10 border border-primary/20 p-8 md:p-12">
-                <div className="relative z-10 max-w-2xl space-y-4">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-black uppercase tracking-widest">
-                        <Star className="w-3 h-3 fill-current" />
-                        Expert Coaching
+            <DashboardHeader
+                icon={Search}
+                category="Elite Network"
+                title={
+                    <>
+                        Find Your <span className="text-primary italic">Perfect Coach</span>
+                    </>
+                }
+                description="Your transformation deserves the best. Choose from our hand-picked experts to accelerate your results."
+                rightContent={
+                    <div className="flex -space-x-3">
+                        {[1, 2, 3, 4].map((i) => (
+                            <div key={i} className="w-10 h-10 rounded-full border-2 border-background bg-secondary overflow-hidden shadow-sm">
+                                <Image 
+                                    src={`https://i.pravatar.cc/100?u=${i + 10}`} 
+                                    alt="User avatar" 
+                                    width={40} 
+                                    height={40} 
+                                    className="object-cover"
+                                />
+                            </div>
+                        ))}
+                        <div className="w-10 h-10 rounded-full border-2 border-background bg-primary text-[8px] font-black flex items-center justify-center text-primary-foreground shadow-sm">
+                            50+
+                        </div>
                     </div>
-                    <h1 className="text-4xl md:text-6xl font-black tracking-tight text-foreground leading-[0.9]">
-                        Find Your <span className="text-primary">Perfect Coach</span>
-                    </h1>
-                    <p className="text-muted-foreground text-sm md:text-base font-medium">
-                        Every transformation starts with a plan. Choose a world-class trainer to guide you through your fitness journey.
-                    </p>
-                </div>
-                
-                {/* Decorative Elements */}
-                <div className="absolute top-0 right-0 w-1/3 h-full bg-linear-to-l from-primary/5 to-transparent pointer-events-none" />
-            </div>
+                }
+            />
 
             {/* Trainer Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {trainers?.map((trainer, index) => (
-                    <motion.div
-                        key={trainer._id}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: index * 0.1 }}
-                    >
-                        <Card className="group h-full flex flex-col overflow-hidden border-border/50 bg-card/50 backdrop-blur-xl hover:border-primary/40 transition-all duration-500 rounded-4xl hover:shadow-2xl hover:shadow-primary/5">
-                            <div className="relative h-48 overflow-hidden">
+                {trainers?.map((trainer) => (
+                    <div key={trainer._id}>
+                        <Card className="group h-full flex flex-col overflow-hidden border-border bg-card rounded-[2.5rem] shadow-sm hover:border-primary/40 transition-all duration-300">
+                            {/* Card Image Section */}
+                            <div className="relative h-64 overflow-hidden">
                                 <Image 
-                                    src={trainer.profilePicture || "/assets/placeholder-avatar.png"} 
+                                    src={trainer.profilePicture || "https://images.unsplash.com/photo-1544005313-94ddf0286df2"} 
                                     alt={trainer.name}
                                     fill
-                                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                                    className="object-cover"
                                 />
-                                <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent opacity-60" />
-                                <div className="absolute bottom-4 left-4 flex gap-2">
-                                    <div className="flex items-center gap-1 px-2 py-1 bg-white/20 backdrop-blur-md rounded-lg text-white text-[10px] font-bold">
-                                        <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                                        {trainer.rating || "4.5"}
+                                <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-transparent opacity-80" />
+                                
+                                <div className="absolute top-4 left-4">
+                                    <div className="flex items-center gap-2 px-3 py-1.5 bg-background border border-border rounded-xl shadow-sm">
+                                        <Star className="w-3.5 h-3.5 fill-yellow-500 text-yellow-500" />
+                                        <span className="text-xs font-black">{trainer.rating || "4.9"}</span>
                                     </div>
-                                    <div className="flex items-center gap-1 px-2 py-1 bg-white/20 backdrop-blur-md rounded-lg text-white text-[10px] font-bold">
-                                        <Users className="w-3 h-3" />
-                                        {trainer.clientsCount || "0"} Clients
+                                </div>
+
+                                <div className="absolute bottom-4 left-4 right-4">
+                                    <div className="flex flex-wrap gap-2">
+                                        <div className="flex items-center gap-1.5 px-3 py-1 bg-primary text-primary-foreground rounded-full text-[10px] font-black uppercase tracking-widest shadow-sm">
+                                            <ShieldCheck className="w-3 h-3" /> Certified
+                                        </div>
+                                        <div className="flex items-center gap-1.5 px-3 py-1 bg-secondary border border-border text-foreground rounded-full text-[10px] font-black uppercase tracking-widest shadow-sm">
+                                            <Users className="w-3 h-3" /> {trainer.clientsCount || "0"} Clients
+                                        </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <CardContent className="p-6 flex-1 flex flex-col pt-4">
-                                <div className="space-y-1 mb-4">
-                                    <h3 className="text-xl font-black tracking-tight">{trainer.name}</h3>
-                                    <p className="text-[10px] font-black uppercase tracking-widest text-primary flex items-center gap-2">
-                                        <Award className="w-3 h-3" />
-                                        {trainer.specialization || "General Fitness"}
+                            {/* Card Content Section */}
+                            <CardContent className="p-8 flex-1 flex flex-col pt-6 bg-card">
+                                <div className="space-y-1.5 mb-6">
+                                    <h3 className="text-2xl font-black tracking-tight">{trainer.name}</h3>
+                                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-primary flex items-center gap-2">
+                                        <Trophy className="w-3.5 h-3.5" />
+                                        {trainer.specialization || "Fitness Specialist"}
                                     </p>
                                 </div>
 
-                                <p className="text-muted-foreground text-xs leading-relaxed mb-6 font-medium line-clamp-3">
-                                    {trainer.bio || "No bio available."}
+                                <p className="text-muted-foreground text-sm leading-relaxed mb-8 font-medium line-clamp-3 italic">
+                                    &quot;{trainer.bio || "Dedicated coach focused on holistic health and high-performance training."}&quot;
                                 </p>
 
-                                <div className="mt-auto space-y-4">
-                                    <div className="flex items-center gap-4 py-3 border-y border-border/50">
-                                        <div className="flex-1 space-y-1">
-                                            <p className="text-[10px] font-black uppercase text-muted-foreground tracking-tighter">Availability</p>
-                                            <p className="text-xs font-bold text-green-500 flex items-center gap-1">
-                                                <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                                                Spot Available
-                                            </p>
+                                <div className="mt-auto space-y-6">
+                                    <div className="grid grid-cols-2 gap-4 py-6 border-y border-border">
+                                        <div className="space-y-1">
+                                            <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Status</p>
+                                            <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-600">
+                                                <div className="w-2 h-2 rounded-full bg-emerald-600" />
+                                                Taking Clients
+                                            </div>
                                         </div>
-                                        <div className="flex-1 space-y-1 text-right">
-                                            <p className="text-[10px] font-black uppercase text-muted-foreground tracking-tighter">Plan Starts at</p>
-                                            <p className="text-xs font-bold">$49/mo</p>
+                                        <div className="space-y-1 text-right">
+                                            <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Pricing</p>
+                                            <p className="text-sm font-black text-foreground">$49 <span className="text-[10px] font-medium text-muted-foreground italic">/mo</span></p>
                                         </div>
                                     </div>
 
@@ -126,33 +154,37 @@ export default function FindTrainerPage() {
                                         onClick={() => handleJoin(trainer._id)}
                                         disabled={joinMutation.isPending || user?.trainerId === trainer._id}
                                         className={cn(
-                                            "w-full rounded-xl py-6 font-black uppercase tracking-widest text-xs shadow-lg transition-all",
-                                            user?.trainerId === trainer._id ? "bg-green-500 hover:bg-green-600" : "shadow-primary/20"
+                                            "w-full rounded-2xl py-7 font-black uppercase tracking-widest text-[11px] h-auto group",
+                                            user?.trainerId === trainer._id ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-primary text-primary-foreground"
                                         )}
                                     >
                                         {joinMutation.isPending ? (
-                                            <Loader2 className="w-4 h-4 animate-spin" />
+                                            <Loader2 className="w-5 h-5 animate-spin" />
                                         ) : user?.trainerId === trainer._id ? (
-                                            <>Joined ✓</>
+                                            <span className="flex items-center gap-2">Joined My Program <CheckCircle2 className="w-5 h-5" /></span>
                                         ) : (
-                                            <>Start Transformation <UserPlus className="w-4 h-4 ml-2" /></>
+                                            <span className="flex items-center gap-3">
+                                                Choose Coach
+                                                <ArrowRight className="w-4 h-4" />
+                                            </span>
                                         )}
                                     </Button>
                                 </div>
                             </CardContent>
                         </Card>
-                    </motion.div>
+                    </div>
                 ))}
             </div>
 
+            {/* Empty State */}
             {!trainers?.length && !isLoading && (
-                <div className="text-center py-20 bg-secondary/20 rounded-[3rem] border-2 border-dashed border-border/50">
-                    <div className="w-20 h-20 bg-secondary/50 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <Search className="w-10 h-10 text-muted-foreground" />
+                <div className="text-center py-24 bg-secondary rounded-[3rem] border-2 border-dashed border-border flex flex-col items-center">
+                    <div className="w-24 h-24 bg-background rounded-full flex items-center justify-center mb-8 border border-border">
+                        <Search className="w-10 h-10 text-primary" />
                     </div>
-                    <h3 className="text-2xl font-black mb-2">No Trainers Found</h3>
-                    <p className="text-muted-foreground max-w-md mx-auto font-medium">
-                        We couldn&apos;t find any trainers matching your criteria. Check back later or adjust your filters.
+                    <h3 className="text-3xl font-black mb-4">No Coaches Available</h3>
+                    <p className="text-muted-foreground max-w-md mx-auto font-medium leading-relaxed">
+                        Our elite network is currently at capacity or matching your preferences. We add new world-class talent every week.
                     </p>
                 </div>
             )}
