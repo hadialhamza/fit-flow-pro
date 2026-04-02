@@ -18,8 +18,7 @@ import Loader from "@/components/ui/Loader";
 import Modal from "@/components/ui/Modal";
 import { format, subDays, addDays } from "date-fns";
 import DashboardHeader from "@/components/modules/dashboard/DashboardHeader";
-
-
+import AINutritionPlanCard from "@/components/modules/dashboard/AINutritionPlanCard";
 
 export default function NutritionPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -67,7 +66,7 @@ export default function NutritionPage() {
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700">
+    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700 pb-8">
       {/* Header Section */}
       <DashboardHeader
         icon={UtensilsCrossed}
@@ -113,6 +112,7 @@ export default function NutritionPage() {
         }
       />
 
+      <AINutritionPlanCard />
 
       <MealLoggerModal
         isOpen={isModalOpen}
@@ -152,9 +152,9 @@ export default function NutritionPage() {
           <Loader fullScreen={false} />
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
           {/* Left Col: Daily Macros */}
-          <div className="lg:col-span-1">
+          <div>
             <DailyMacrosCard
               targets={dailyData?.targets}
               consumed={dailyData?.consumed}
@@ -162,7 +162,7 @@ export default function NutritionPage() {
           </div>
 
           {/* Right Col: Meal History */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="space-y-4">
             <div className="flex items-center justify-between px-1">
               <h3 className="text-lg font-bold font-heading">Logged Meals</h3>
               <div className="flex items-center gap-1 text-xs text-muted-foreground bg-muted px-2 py-1 rounded-md">
@@ -209,7 +209,7 @@ export default function NutritionPage() {
 
                       <div className="flex flex-wrap items-center gap-3 sm:gap-6 shrink-0">
                         <div className="flex flex-col">
-                          <span className="text-lg font-black font-heading leading-none text-secondary tracking-tight">
+                          <span className="text-lg font-black font-heading leading-none text-primary tracking-tight">
                             {meal.calories}
                           </span>
                           <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider mt-0.5">
