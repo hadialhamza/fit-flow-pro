@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Logo from "@/components/ui/Logo";
@@ -42,10 +42,16 @@ const navigation = [
 ];
 
 const DashboardSidebar = ({ className }) => {
+  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
   const { data: user } = useUser();
   const { mutateAsync: logout } = useLogout();
+
+  useEffect(() => {
+    const t = setTimeout(() => setMounted(true), 0);
+    return () => clearTimeout(t);
+  }, []);
 
   const handleLogout = async () => {
     try {
@@ -71,7 +77,7 @@ const DashboardSidebar = ({ className }) => {
       {/* Navigation */}
       <div className="flex-1 overflow-y-auto py-6 px-4">
         <nav className="flex flex-col gap-1">
-          {user?.role === "user" &&
+          {mounted && user?.role === "user" &&
             navigation.map((item, index) => {
               if (item.type === "separator") {
                 return (
@@ -110,7 +116,7 @@ const DashboardSidebar = ({ className }) => {
               );
             })}
 
-          {user?.role === "trainer" && (
+          {mounted && user?.role === "trainer" && (
             <div className="space-y-1">
               <div className="px-3 mb-2">
                 <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">
@@ -144,7 +150,7 @@ const DashboardSidebar = ({ className }) => {
             </div>
           )}
 
-          {user?.role === "admin" && (
+          {mounted && user?.role === "admin" && (
             <div className="space-y-1">
               <div className="px-3 mb-2">
                 <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">
@@ -242,35 +248,37 @@ const DashboardSidebar = ({ className }) => {
 
       {/* User / Footer */}
       <div className="border-t border-border/50 p-4">
-        <div
-          className="bg-background rounded-xl p-3 flex items-center gap-3 cursor-pointer hover:bg-muted border border-transparent hover:border-border transition-all group"
-          onClick={handleLogout}
-          role="button"
-          aria-label="Log out"
-        >
-          <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold group-hover:bg-primary group-hover:text-primary-foreground transition-colors overflow-hidden">
-            {user?.profilePicture ? (
-              <Image
-                src={user.profilePicture}
-                alt="User"
-                width={40}
-                height={40}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              user?.name?.charAt(0).toUpperCase() || "U"
-            )}
+        {mounted && (
+          <div
+            className="bg-background rounded-xl p-3 flex items-center gap-3 cursor-pointer hover:bg-muted border border-transparent hover:border-border transition-all group"
+            onClick={handleLogout}
+            role="button"
+            aria-label="Log out"
+          >
+            <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold group-hover:bg-primary group-hover:text-primary-foreground transition-colors overflow-hidden">
+              {user?.profilePicture ? (
+                <Image
+                  src={user.profilePicture}
+                  alt="User"
+                  width={40}
+                  height={40}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                user?.name?.charAt(0).toUpperCase() || "U"
+              )}
+            </div>
+            <div className="flex-1 overflow-hidden">
+              <h4 className="text-sm font-medium truncate text-foreground group-hover:text-primary transition-colors">
+                {user?.name || "My Account"}
+              </h4>
+              <p className="text-xs text-muted-foreground truncate group-hover:text-foreground transition-colors">
+                {user?.email || "Click to log out"}
+              </p>
+            </div>
+            <LogOut className="h-4 w-4 text-muted-foreground group-hover:text-destructive transition-colors shrink-0" />
           </div>
-          <div className="flex-1 overflow-hidden">
-            <h4 className="text-sm font-medium truncate text-foreground group-hover:text-primary transition-colors">
-              {user?.name || "My Account"}
-            </h4>
-            <p className="text-xs text-muted-foreground truncate group-hover:text-foreground transition-colors">
-              {user?.email || "Click to log out"}
-            </p>
-          </div>
-          <LogOut className="h-4 w-4 text-muted-foreground group-hover:text-destructive transition-colors shrink-0" />
-        </div>
+        )}
       </div>
     </div>
   );

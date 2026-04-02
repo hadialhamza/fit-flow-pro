@@ -11,21 +11,35 @@ export default function AIFitnessCoachCard({ user }) {
   const bmi = user?.calculatedMetrics?.bmi;
   const tdee = user?.calculatedMetrics?.tdee;
 
-  const fetchAISuggestion = useCallback(async () => {
+  const fetchAISuggestion = useCallback(async (force = false) => {
     if (!bmi || !tdee) return;
+
+    const today = new Date().toLocaleDateString("en-US");
+    const cacheKey = `ai_tip_${user?._id}_${today}`;
+
+    if (!force) {
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) {
+        setSuggestion(cached);
+        setLoading(false);
+        return;
+      }
+    }
 
     setLoading(true);
     try {
       const response = await axiosInstance.post("/ai/suggest", {
         bmi: bmi,
         tdee: tdee,
-        goal: user.fitnessGoal,
-        age: user.age,
-        gender: user.gender,
+        goal: user?.goalType || user?.fitnessGoal || "", // Pass goal if exists
+        age: user?.age,
+        gender: user?.gender,
       });
 
       if (response.data?.success) {
-        setSuggestion(response.data.data);
+        const newTip = response.data.data;
+        setSuggestion(newTip);
+        localStorage.setItem(cacheKey, newTip);
       }
     } catch (error) {
       console.error("Failed to fetch AI suggestion:", error);
@@ -61,7 +75,7 @@ export default function AIFitnessCoachCard({ user }) {
             </div>
             
             <button 
-              onClick={fetchAISuggestion}
+              onClick={() => fetchAISuggestion(true)}
               disabled={loading}
               className="p-2 rounded-full hover:bg-white/5 transition text-muted-foreground hover:text-foreground disabled:opacity-50"
               title="Get a new tip"

@@ -11,16 +11,15 @@ export default function DashboardGoalSection() {
   const { data: user } = useUser();
 
   return (
-    <>
+    <div className="space-y-6">
+      <AIFitnessCoachCard user={user} />
+      
       {/* Show CTA if no goal, or Active Goal card if goal exists */}
       {user?.fitnessGoal ? (
-        <div className="space-y-6">
-          <AIFitnessCoachCard user={user} />
-          <ActiveGoalCard onLogWeightClick={() => router.push("/dashboard/goals")} />
-        </div>
+        <ActiveGoalCard onLogWeightClick={() => router.push("/dashboard/goals")} />
       ) : (
         <GoalCTASection onOpenModal={() => router.push("/dashboard/goals")} />
       )}
-    </>
+    </div>
   );
 }
