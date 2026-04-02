@@ -12,6 +12,7 @@ const InputGroup = React.forwardRef(
       error, // Validation Error Message
       icon, // Icon
       iconPlacement = "left", // "left" | "right"
+      iconClassName, // Custom class for icon
       type = "text",
       className,
       containerClassName,
@@ -52,7 +53,8 @@ const InputGroup = React.forwardRef(
             <div
               className={cn(
                 "absolute top-1/2 -translate-y-1/2 text-muted-foreground transition-colors duration-200 group-focus-within:text-primary z-10 pointer-events-none",
-                iconPlacement === "right" ? "right-3" : "left-3"
+                iconPlacement === "right" ? "right-3" : "left-3",
+                iconClassName
               )}
             >
               {React.isValidElement(icon)

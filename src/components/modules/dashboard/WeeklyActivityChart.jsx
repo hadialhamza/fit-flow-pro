@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import {
   BarChart,
   Bar,
@@ -10,16 +11,7 @@ import {
   ResponsiveContainer,
   Cell,
 } from "recharts";
-
-const data = [
-  { day: "Mon", calories: 350 },
-  { day: "Tue", calories: 480 },
-  { day: "Wed", calories: 250 },
-  { day: "Thu", calories: 600 },
-  { day: "Fri", calories: 520 },
-  { day: "Sat", calories: 750 },
-  { day: "Sun", calories: 300 },
-];
+import { useWeeklyReport } from "@/hooks/usePerformance";
 
 const CustomTooltip = ({ active, payload }) => {
   if (active && payload && payload.length) {
@@ -36,11 +28,54 @@ const CustomTooltip = ({ active, payload }) => {
 };
 
 export default function WeeklyActivityChart() {
+  const { data: reportData, isLoading } = useWeeklyReport();
+
+  const chartData = useMemo(() => {
+    const dailyData = reportData?.dailyData || [];
+    const result = [];
+
+    // Generate data for the last 7 days
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      const formattedDate = `${year}-${month}-${day}`;
+
+      const dayName = d.toLocaleDateString("en-US", { weekday: "short" });
+
+      const found = dailyData.find((item) => item._id === formattedDate);
+      result.push({
+        day: dayName,
+        calories: found ? Math.round(found.totalCalories) : 0,
+      });
+    }
+
+    return result;
+  }, [reportData]);
+
+  if (isLoading) {
+    return (
+      <div className="h-full w-full bg-secondary/20 animate-pulse rounded-xl flex items-end justify-around p-4 gap-2">
+        {[40, 70, 45, 90, 65, 50, 80].map((h, i) => (
+          <div
+            key={i}
+            className="w-8 bg-secondary/50 rounded-t-lg"
+            style={{ height: `${h}%` }}
+          />
+        ))}
+      </div>
+    );
+  }
+
+
   return (
     <div className="h-full w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
-          data={data}
+          data={chartData}
           margin={{ top: 20, right: 30, left: 0, bottom: 0 }}
         >
           <defs>
@@ -94,7 +129,7 @@ export default function WeeklyActivityChart() {
             fill="url(#barGradient)"
             style={{ filter: "url(#shadow)" }}
           >
-            {data.map((entry, index) => (
+            {chartData.map((entry, index) => (
               <Cell
                 key={`cell-${index}`}
                 className="transition-all duration-300 hover:opacity-80"

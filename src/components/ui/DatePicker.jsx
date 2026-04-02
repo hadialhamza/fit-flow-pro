@@ -8,14 +8,26 @@ import { Button } from "@/components/ui/Button";
 import { Calendar } from "@/components/ui/Calendar";
 import { motion, AnimatePresence } from "motion/react";
 
-export function DatePicker({ date, setDate, placeholder = "Pick a date", label }) {
+export function DatePicker({
+  date,
+  setDate,
+  placeholder = "Pick a date",
+  label,
+  fromYear = 1900,
+  toYear = new Date().getFullYear(),
+  position = "bottom",
+  ...props
+}) {
   const [isOpen, setIsOpen] = React.useState(false);
   const containerRef = React.useRef(null);
 
   // Close when clicking outside
   React.useEffect(() => {
     function handleClickOutside(event) {
-      if (containerRef.current && !containerRef.current.contains(event.target)) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target)
+      ) {
         setIsOpen(false);
       }
     }
@@ -41,7 +53,7 @@ export function DatePicker({ date, setDate, placeholder = "Pick a date", label }
           type="button"
           className={cn(
             "w-full h-11 justify-start text-left font-normal rounded-xl border-input bg-transparent hover:bg-secondary/20",
-            !date && "text-muted-foreground"
+            !date && "text-muted-foreground",
           )}
           onClick={() => setIsOpen(!isOpen)}
           icon={<CalendarIcon className="mr-2 h-4 w-4" />}
@@ -57,7 +69,8 @@ export function DatePicker({ date, setDate, placeholder = "Pick a date", label }
               animate={{ opacity: 1, y: 8, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.95 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="absolute z-100 mt-2 left-0 sm:left-auto right-0 sm:right-auto bg-background rounded-2xl shadow-xs border border-border"
+              className={`absolute left-0 sm:left-auto right-0 sm:right-auto bg-background rounded-2xl shadow-lg border border-border ${position === "top" ? "bottom-[110%] mb-2" : "mt-2"}`}
+              style={{ zIndex: 9999 }}
             >
               <Calendar
                 mode="single"
@@ -65,8 +78,9 @@ export function DatePicker({ date, setDate, placeholder = "Pick a date", label }
                 onSelect={handleSelect}
                 initialFocus
                 captionLayout="dropdown"
-                fromYear={1900}
-                toYear={new Date().getFullYear()}
+                fromYear={fromYear}
+                toYear={toYear}
+                {...props}
               />
             </motion.div>
           )}

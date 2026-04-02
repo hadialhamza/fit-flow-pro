@@ -4,7 +4,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Mail, Lock, ArrowRight } from "lucide-react";
+import { Mail, Lock, ArrowRight, User, ShieldCheck, Zap } from "lucide-react";
 import { customToast } from "@/components/ui/customToast";
 
 import { Button } from "@/components/ui/Button";
@@ -32,7 +32,7 @@ const LoginForm = () => {
     }
   });
 
-  const { register, handleSubmit, formState: { errors } } = useForm({
+  const { register, handleSubmit, setValue, formState: { errors } } = useForm({
     defaultValues: { email: "", password: "" }
   });
 
@@ -86,60 +86,104 @@ const LoginForm = () => {
     }
   };
 
-  return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      {/* Email Input */}
-      <InputGroup
-        label="Email"
-        type="email"
-        placeholder="name@example.com"
-        icon={Mail}
-        {...register("email", { 
-          required: "Email is required",
-          pattern: { value: /\S+@\S+\.\S+/, message: "Email is invalid" }
-        })}
-        error={errors.email?.message}
-        disabled={isLoading}
-      />
+  const fillDemo = (email, password) => {
+    setValue("email", email, { shouldValidate: true });
+    setValue("password", password, { shouldValidate: true });
+    customToast.info("Credentials filled", "Now click Sign In to continue.");
+  };
 
-      {/* Password Input */}
-      <div className="space-y-1">
+  return (
+    <div className="space-y-6">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        {/* Email Input */}
         <InputGroup
-          label="Password"
-          type="password"
-          placeholder="••••••••"
-          icon={Lock}
-          {...register("password", { 
-            required: "Password is required",
-            minLength: { value: 6, message: "Password must be at least 6 characters" }
+          label="Email"
+          type="email"
+          placeholder="name@example.com"
+          icon={Mail}
+          {...register("email", { 
+            required: "Email is required",
+            pattern: { value: /\S+@\S+\.\S+/, message: "Email is invalid" }
           })}
-          error={errors.password?.message}
+          error={errors.email?.message}
           disabled={isLoading}
         />
-        <div className="flex justify-end">
-          <Link
-            href={`/forgot-password`}
-            className="text-xs text-muted-foreground hover:text-primary transition-colors"
+
+        {/* Password Input */}
+        <div className="space-y-1">
+          <InputGroup
+            label="Password"
+            type="password"
+            placeholder="••••••••"
+            icon={Lock}
+            {...register("password", { 
+              required: "Password is required",
+              minLength: { value: 6, message: "Password must be at least 6 characters" }
+            })}
+            error={errors.password?.message}
+            disabled={isLoading}
+          />
+          <div className="flex justify-end">
+            <Link
+              href={`/forgot-password`}
+              className="text-xs text-muted-foreground hover:text-primary transition-colors"
+            >
+              Forgot password?
+            </Link>
+          </div>
+        </div>
+
+        {/* Submit Button */}
+        <Button
+          type="submit"
+          variant="primary"
+          className="w-full mt-2"
+          isLoading={isLoading}
+          icon={!isLoading ? ArrowRight : undefined}
+          iconPlacement="right"
+        >
+          Sign In
+        </Button>
+      </form>
+
+      {/* Demo Credentials Section */}
+      <div className="space-y-3 pt-2">
+        <div className="relative flex justify-center text-[10px] uppercase font-black tracking-widest text-muted-foreground">
+          <span className="bg-background px-2">Quick Demo Access</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            className="flex flex-col h-auto py-2 gap-1 rounded-xl hover:bg-primary/5 hover:border-primary/30 transition-all border-dashed"
+            onClick={() => fillDemo("user@fitflowpro.com", "Abc@123")}
           >
-            Forgot password?
-          </Link>
+            <User className="w-3.5 h-3.5 text-primary" />
+            <span className="text-[10px] font-black uppercase tracking-tighter">User</span>
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            className="flex flex-col h-auto py-2 gap-1 rounded-xl hover:bg-emerald-500/5 hover:border-emerald-500/30 transition-all border-dashed"
+            onClick={() => fillDemo("trainer@fitflowpro.com", "Trainer123@")}
+          >
+            <Zap className="w-3.5 h-3.5 text-emerald-500" />
+            <span className="text-[10px] font-black uppercase tracking-tighter">Trainer</span>
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            className="flex flex-col h-auto py-2 gap-1 rounded-xl hover:bg-orange-500/5 hover:border-orange-500/30 transition-all border-dashed"
+            onClick={() => fillDemo("admin@fitflowpro.com", "Admin123@")}
+          >
+            <ShieldCheck className="w-3.5 h-3.5 text-orange-500" />
+            <span className="text-[10px] font-black uppercase tracking-tighter">Admin</span>
+          </Button>
         </div>
       </div>
 
-      {/* Submit Button */}
-      <Button
-        type="submit"
-        variant="primary"
-        className="w-full mt-2"
-        isLoading={isLoading}
-        icon={!isLoading ? ArrowRight : undefined}
-        iconPlacement="right"
-      >
-        Sign In
-      </Button>
-
       {/* Social Login Separator */}
-      <div className="relative my-6">
+      <div className="relative">
         <div className="absolute inset-0 flex items-center">
           <span className="w-full border-t border-border" />
         </div>
@@ -155,7 +199,7 @@ const LoginForm = () => {
         <Button
           type="button"
           variant="outline"
-          className="w-full"
+          className="w-full rounded-xl"
           disabled={isLoading || isGoogleLoading}
           isLoading={isGoogleLoading}
           onClick={() => handleGoogleLogin()}
@@ -165,7 +209,7 @@ const LoginForm = () => {
         <Button
           type="button"
           variant="outline"
-          className="w-full"
+          className="w-full rounded-xl"
           disabled={isLoading}
           onClick={() =>
             customToast.info("Coming Soon", "GitHub login coming soon!")
@@ -174,8 +218,9 @@ const LoginForm = () => {
           GitHub
         </Button>
       </div>
-    </form>
+    </div>
   );
 };
 
 export default LoginForm;
+

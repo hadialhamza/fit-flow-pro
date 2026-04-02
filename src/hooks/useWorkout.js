@@ -58,6 +58,7 @@ export const useLogWorkoutMutation = () => {
       
       // Invalidate performance queries for real-time updates
       queryClient.invalidateQueries({ queryKey: ["performance"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       queryClient.invalidateQueries({ queryKey: ["exercise-breakdown"] });
       
       customToast.success("Success", "Workout logged successfully!");
@@ -86,6 +87,7 @@ export const useDeleteWorkoutMutation = () => {
       
       // Invalidate performance queries for real-time updates
       queryClient.invalidateQueries({ queryKey: ["performance"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       queryClient.invalidateQueries({ queryKey: ["exercise-breakdown"] });
       
       customToast.success("Success", "Workout deleted!");

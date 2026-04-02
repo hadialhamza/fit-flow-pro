@@ -6,6 +6,7 @@ import { Moon, Save, Star } from "lucide-react";
 import { useLifestyle } from "@/hooks/useLifestyle";
 import Loader from "@/components/ui/Loader";
 import { Button } from "@/components/ui/Button";
+import SelectGroup from "@/components/ui/SelectGroup";
 
 export default function SleepCard({ date, data, isLoading }) {
   const { useUpdateSleep } = useLifestyle();
@@ -15,6 +16,12 @@ export default function SleepCard({ date, data, isLoading }) {
   const [quality, setQuality] = useState("");
 
   const qualities = ["Poor", "Fair", "Good", "Excellent"];
+
+  // Generate options for Sleep Hours (4 to 12 in 0.5 steps)
+  const hourOptions = [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12].map(h => ({
+    label: `${h} Hours`,
+    value: h.toString()
+  }));
 
   useEffect(() => {
     if (data?.sleep) {
@@ -47,7 +54,7 @@ export default function SleepCard({ date, data, isLoading }) {
   };
 
   return (
-    <Card className="h-full border-border/50 bg-card/40 backdrop-blur-xl shadow-lg relative overflow-hidden group">
+    <Card className="h-full border-border/50 bg-card/40 backdrop-blur-xl shadow-sm relative overflow-hidden group">
       <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 rounded-full blur-3xl -mr-10 -mt-10" />
 
       <CardHeader className="relative z-10 flex flex-row items-center justify-between pb-2">
@@ -70,28 +77,18 @@ export default function SleepCard({ date, data, isLoading }) {
         ) : (
           <>
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-foreground flex items-center gap-2">
-                Hours Slept <span className="text-red-500">*</span>
-              </label>
-              <div className="relative">
-                <input
-                  type="number"
-                  min="0"
-                  max="24"
-                  step="0.5"
-                  placeholder="e.g. 7.5"
-                  value={hours}
-                  onChange={(e) => setHours(e.target.value)}
-                  className="w-full bg-background border border-border/50 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all font-medium"
-                />
-                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-muted-foreground pointer-events-none">
-                  hrs
-                </span>
-              </div>
+              <SelectGroup
+                label="Hours Slept"
+                value={hours}
+                onChange={setHours}
+                options={hourOptions}
+                placeholder="Select duration"
+                icon={Moon}
+              />
             </div>
 
             <div className="space-y-3">
-              <label className="text-sm font-semibold text-foreground flex items-center gap-2">
+              <label className="text-sm font-semibold text-foreground flex items-center gap-2 px-1">
                 <Star className="w-4 h-4 text-primary" />
                 Sleep Quality <span className="text-red-500">*</span>
               </label>
@@ -117,7 +114,7 @@ export default function SleepCard({ date, data, isLoading }) {
               <Button
                 onClick={handleSave}
                 disabled={isPending || !hours || !quality}
-                className="w-full gap-2 shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all"
+                className="w-full gap-2 shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all font-bold"
               >
                 {isPending ? (
                   <Loader size="sm" />

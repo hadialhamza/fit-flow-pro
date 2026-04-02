@@ -34,16 +34,30 @@ const cardVariants = cva(
 
 const Card = React.forwardRef(
   (
-    { children, variant, padding, className, hoverEffect = false, ...props },
+    {
+      children,
+      variant,
+      padding,
+      className,
+      hoverEffect = false,
+      animate = true,
+      ...props
+    },
     ref,
   ) => {
+    const animationProps = animate
+      ? {
+          initial: { opacity: 0, y: 10 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true },
+          transition: { duration: 0.3, ease: "easeOut" },
+        }
+      : {};
+
     return (
       <motion.div
         ref={ref}
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.3, ease: "easeOut" }}
+        {...animationProps}
         className={cn(
           cardVariants({ variant, padding }),
           hoverEffect && "hover:shadow-md hover:border-primary/30",

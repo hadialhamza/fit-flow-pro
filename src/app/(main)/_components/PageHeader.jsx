@@ -14,7 +14,7 @@ const PageHeader = ({
   icon2,
 }) => {
   return (
-    <section className="relative w-full min-h-96 flex items-center bg-[url('https://res.cloudinary.com/djmfhatti/image/upload/v1773862948/page-header_veth1t.jpg')] bg-cover bg-center bg-no-repeat pt-24 overflow-hidden">
+    <section className="relative w-full max-h-96 flex items-center bg-[url('https://res.cloudinary.com/djmfhatti/image/upload/v1773862948/page-header_veth1t.jpg')] bg-cover bg-center bg-no-repeat pt-24 overflow-hidden">
       <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/50 to-transparent pointer-events-none z-0"></div>
 
       {/* Icon 1 */}
@@ -80,13 +80,13 @@ const PageHeader = ({
           </div>
 
           {/* Right Side: Dynamic Illustration Image */}
-          <div className="flex justify-center md:justify-end">
+          <div className="flex justify-center md:justify-end p-5">
             <ScrollAnimation direction="right" delay={0.2}>
               <Image
                 src={imageSrc}
                 alt={imageAlt}
-                width={550}
-                height={550}
+                width={450}
+                height={450}
                 className="object-contain"
                 priority
               />

@@ -58,32 +58,32 @@ const ReportsPage = () => {
 
   const metrics = [
     {
-      label: "User Retention",
-      value: platformStats?.retentionRate || "82.4%",
-      trend: "+2.1%",
+      label: "Total Users",
+      value: platformStats?.totalUsers?.toLocaleString() || "0",
+      trend: "Live",
       positive: true,
       icon: Users,
     },
     {
-      label: "Platform Value",
-      value: platformStats?.totalRevenue || "$42,850",
-      trend: "+12.5%",
+      label: "User Retention",
+      value: platformStats?.retentionRate || "0.0%",
+      trend: "+2.1%",
       positive: true,
-      icon: Zap,
+      icon: TrendingUp,
     },
     {
       label: "Session Completion",
-      value: platformStats?.completionRate || "76.2%",
-      trend: "-0.5%",
-      positive: false,
+      value: platformStats?.completionRate || "0.0%",
+      trend: "Overall",
+      positive: true,
       icon: BarChart3,
     },
     {
-      label: "Conversion Rate",
-      value: platformStats?.conversionRate || "6.8%",
-      trend: "+0.4%",
+      label: "Total Trainers",
+      value: platformStats?.totalTrainers?.toLocaleString() || "0",
+      trend: "Verified",
       positive: true,
-      icon: MousePointer2,
+      icon: Zap,
     },
   ];
 
@@ -187,6 +187,7 @@ const ReportsPage = () => {
                 <Area
                   type="monotone"
                   dataKey="users"
+                  name="Users"
                   stroke="hsl(var(--primary))"
                   strokeWidth={3}
                   fill="url(#colorUsers)"
@@ -194,10 +195,20 @@ const ReportsPage = () => {
                 <Area
                   type="monotone"
                   dataKey="engagement"
+                  name="Workouts"
                   stroke="#3b82f6"
                   strokeWidth={2}
                   fill="transparent"
                   strokeDasharray="5 5"
+                />
+                <Area
+                  type="monotone"
+                  dataKey="trainers"
+                  name="Trainers"
+                  stroke="#fbbf24"
+                  strokeWidth={2}
+                  fill="transparent"
+                  strokeDasharray="3 3"
                 />
               </AreaChart>
             </ResponsiveContainer>

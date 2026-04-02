@@ -3,13 +3,33 @@
 import React from "react";
 import { Card, CardContent } from "@/components/ui/Card";
 import { Flame, Trophy, Star } from "lucide-react";
-import Loader from "@/components/ui/Loader";
-
 export default function StreakCard({ data, isLoading }) {
   if (isLoading) {
     return (
-      <Card className="border-border/50 bg-card/40 backdrop-blur-xl shadow-lg h-48 flex items-center justify-center">
-        <Loader fullScreen={false} />
+      <Card className="overflow-hidden border-border/50 bg-card/40 backdrop-blur-xl shadow-sm relative h-full animate-pulse">
+        <CardContent className="p-6 space-y-8 h-full flex flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <div className="space-y-3">
+              <div className="h-4 w-24 bg-secondary/50 rounded-md" />
+              <div className="flex items-baseline gap-2">
+                <div className="h-12 w-16 bg-secondary/50 rounded-xl" />
+                <div className="h-6 w-12 bg-secondary/30 rounded-md" />
+              </div>
+            </div>
+            <div className="w-16 h-16 rounded-2xl bg-secondary/40" />
+          </div>
+
+        <div className="grid grid-cols-1 gap-4 mt-6">
+          <div className="bg-secondary/20 rounded-xl p-4 border border-border/50 space-y-3">
+            <div className="h-3 w-16 bg-secondary/50 rounded-md" />
+            <div className="h-2 w-full bg-secondary/30 rounded-full" />
+          </div>
+          <div className="bg-secondary/20 rounded-xl p-4 border border-border/50 space-y-3">
+            <div className="h-3 w-20 bg-secondary/50 rounded-md" />
+            <div className="h-6 w-12 bg-secondary/50 rounded-md" />
+          </div>
+        </div>
+        </CardContent>
       </Card>
     );
   }
@@ -24,7 +44,7 @@ export default function StreakCard({ data, isLoading }) {
   const progressPercentage = ((100 - pointsToNextLevel) / 100) * 100;
 
   return (
-    <Card className="overflow-hidden border-border/50 bg-card/40 backdrop-blur-xl shadow-lg relative group h-full">
+    <Card className="overflow-hidden border-border/50 bg-card/40 backdrop-blur-xl shadow-sm relative group h-full">
       {/* Background decoration */}
       <div className="absolute top-0 right-0 w-48 h-48 bg-orange-500/10 rounded-full blur-3xl -mr-20 -mt-20 group-hover:bg-orange-500/20 transition-all duration-700" />
       <div className="absolute bottom-0 left-0 w-32 h-32 bg-yellow-500/10 rounded-full blur-3xl -ml-10 -mb-10 group-hover:bg-yellow-500/20 transition-all duration-700" />
@@ -58,29 +78,29 @@ export default function StreakCard({ data, isLoading }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
-          <div className="bg-secondary/20 rounded-xl p-4 border border-border/50 flex flex-col items-start gap-2">
+        <div className="grid grid-cols-1 gap-4 mt-auto pt-6">
+          <div className="bg-secondary/20 rounded-xl p-4 border border-border/50 flex flex-col items-start gap-2 shadow-sm">
             <div className="flex items-center gap-2 text-primary">
               <Trophy className="w-4 h-4" />
-              <span className="text-xs font-bold uppercase">Level {level}</span>
+              <span className="text-xs font-bold uppercase tracking-wide">Level {level}</span>
             </div>
-            <div className="w-full space-y-1.5">
-              <div className="w-full h-2 rounded-full bg-secondary/40 overflow-hidden">
+            <div className="w-full space-y-2">
+              <div className="w-full h-2 rounded-full bg-secondary/40 overflow-hidden shadow-inner">
                 <div
                   className="h-full bg-primary transition-all duration-1000 ease-out"
                   style={{ width: `${progressPercentage}%` }}
                 />
               </div>
-              <p className="text-[10px] font-semibold text-muted-foreground text-right w-full">
+              <p className="text-[10px] font-bold text-muted-foreground text-right w-full">
                 {pointsToNextLevel} pts to level up
               </p>
             </div>
           </div>
 
-          <div className="bg-secondary/20 rounded-xl p-4 border border-border/50 flex flex-col justify-center items-start gap-1">
+          <div className="bg-secondary/20 rounded-xl p-4 border border-border/50 flex flex-col items-start gap-2 shadow-sm">
             <div className="flex items-center gap-2 text-yellow-500">
               <Star className="w-4 h-4" />
-              <span className="text-xs font-bold uppercase">Total Points</span>
+              <span className="text-xs font-bold uppercase tracking-wide">Total Points</span>
             </div>
             <span className="text-2xl font-black text-foreground">
               {points.toLocaleString()}

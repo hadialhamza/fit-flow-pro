@@ -17,6 +17,8 @@ import { Card, CardContent } from "@/components/ui/Card";
 import Loader from "@/components/ui/Loader";
 import Modal from "@/components/ui/Modal";
 import { format, subDays, addDays } from "date-fns";
+import DashboardHeader from "@/components/modules/dashboard/DashboardHeader";
+import AINutritionPlanCard from "@/components/modules/dashboard/AINutritionPlanCard";
 
 export default function NutritionPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -64,31 +66,19 @@ export default function NutritionPage() {
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700 max-w-7xl mx-auto">
+    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700 pb-8">
       {/* Header Section */}
-      <div className="relative overflow-hidden rounded-2xl bg-linear-to-r from-primary/10 via-background to-secondary/30 border border-primary/20 shadow-sm p-6">
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center justify-center p-1.5 rounded-lg bg-primary/20 text-primary">
-                <UtensilsCrossed className="w-5 h-5" />
-              </span>
-              <span className="text-sm font-semibold tracking-wide text-primary uppercase">
-                Diet Planning
-              </span>
-            </div>
-
-            <h1 className="text-3xl md:text-4xl font-heading font-extrabold tracking-tight text-foreground">
-              Fuel Your <span className="text-secondary">Body</span>
-            </h1>
-
-            <p className="text-muted-foreground text-sm md:text-base font-medium max-w-xl">
-              Log your meals daily and monitor your intake of macro nutrients to
-              perfectly match your caloric needs.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+      <DashboardHeader
+        icon={UtensilsCrossed}
+        category="Diet Planning"
+        title={
+          <>
+            Fuel Your <span className="text-primary">Body</span>
+          </>
+        }
+        description="Log your meals daily and monitor your intake of macro nutrients to perfectly match your caloric needs."
+        rightContent={
+          <div className="flex flex-col sm:flex-row items-center gap-3">
             {/* Date Navigator */}
             <div className="flex items-center gap-3 bg-secondary/5 border border-border/50 rounded-xl p-1">
               <button
@@ -119,8 +109,10 @@ export default function NutritionPage() {
               Log Meal
             </Button>
           </div>
-        </div>
-      </div>
+        }
+      />
+
+      <AINutritionPlanCard />
 
       <MealLoggerModal
         isOpen={isModalOpen}
@@ -160,9 +152,9 @@ export default function NutritionPage() {
           <Loader fullScreen={false} />
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
           {/* Left Col: Daily Macros */}
-          <div className="lg:col-span-1">
+          <div>
             <DailyMacrosCard
               targets={dailyData?.targets}
               consumed={dailyData?.consumed}
@@ -170,7 +162,7 @@ export default function NutritionPage() {
           </div>
 
           {/* Right Col: Meal History */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="space-y-4">
             <div className="flex items-center justify-between px-1">
               <h3 className="text-lg font-bold font-heading">Logged Meals</h3>
               <div className="flex items-center gap-1 text-xs text-muted-foreground bg-muted px-2 py-1 rounded-md">
@@ -217,7 +209,7 @@ export default function NutritionPage() {
 
                       <div className="flex flex-wrap items-center gap-3 sm:gap-6 shrink-0">
                         <div className="flex flex-col">
-                          <span className="text-lg font-black font-heading leading-none text-secondary tracking-tight">
+                          <span className="text-lg font-black font-heading leading-none text-primary tracking-tight">
                             {meal.calories}
                           </span>
                           <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider mt-0.5">

@@ -19,6 +19,7 @@ import {
   FileText,
   Award,
   Send,
+  Layout,
 } from "lucide-react";
 
 import Container from "@/components/ui/Container";
@@ -68,10 +69,10 @@ const Footer = () => {
               </p>
 
               <div className="flex justify-center md:justify-start items-center gap-3 pt-6">
-                <SocialLink icon={Facebook} href="https://facebook.com/fitflowpro" />
-                <SocialLink icon={Twitter} href="https://twitter.com/fitflowpro" />
-                <SocialLink icon={Instagram} href="https://instagram.com/fitflowpro" />
-                <SocialLink icon={Linkedin} href="https://linkedin.com/company/fitflowpro" />
+                <SocialLink icon={Facebook} href="https://www.facebook.com/fitflowprobd/" />
+                <SocialLink icon={Instagram} href="https://www.instagram.com/fitflowprobd/" />
+                <SocialLink icon={Linkedin} href="https://www.linkedin.com/groups/18996041/" />
+                <SocialLink icon={Layout} href="https://team-codecrafters.netlify.app/" />
               </div>
             </div>
 
