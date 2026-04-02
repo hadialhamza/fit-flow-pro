@@ -28,10 +28,10 @@ const navigation = [
   { name: "Overview", href: "/dashboard", icon: LayoutDashboard },
   { name: "Goals", href: "/dashboard/goals", icon: Target },
   { name: "Workouts", href: "/dashboard/workouts", icon: Dumbbell },
-  { name: "Exercises", href: "/dashboard/exercises", icon: Dumbbell },
   { name: "Nutrition", href: "/dashboard/nutrition", icon: UtensilsCrossed },
-  { name: "Lifestyle", href: "/dashboard/lifestyle", icon: Activity },
+  { name: "Habits", href: "/dashboard/lifestyle", icon: Activity },
   { type: "separator" },
+  { name: "Exercises", href: "/dashboard/exercises", icon: LayoutTemplate },
   { name: "Achievements", href: "/dashboard/achievements", icon: Trophy },
   { name: "Performance", href: "/dashboard/performance", icon: BarChart3 },
   { type: "separator" },
@@ -77,7 +77,8 @@ const DashboardSidebar = ({ className }) => {
       {/* Navigation */}
       <div className="flex-1 overflow-y-auto py-6 px-4">
         <nav className="flex flex-col gap-1">
-          {mounted && user?.role === "user" &&
+          {mounted &&
+            user?.role === "user" &&
             navigation.map((item, index) => {
               if (item.type === "separator") {
                 return (
