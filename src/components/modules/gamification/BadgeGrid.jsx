@@ -13,17 +13,19 @@ import {
   Utensils,
   Droplet,
 } from "lucide-react";
-import Loader from "@/components/ui/Loader";
-
 // Map string icon names from backend to respective Lucide components
 const IconMap = {
-  Dumbbell,
-  Utensils,
+  Dumbbell: Dumbbell,
+  Utensils: Utensils,
+  meals: Utensils,
+  workouts: Dumbbell,
+  lifestyle: Droplet,
+  streak: Flame,
   Droplets: Droplet,
-  Droplet,
-  Moon,
-  Flame,
-  Trophy,
+  Droplet: Droplet,
+  Moon: Moon,
+  Flame: Flame,
+  Trophy: Trophy,
 };
 
 const TIER_COLORS = {
@@ -43,8 +45,25 @@ const TIER_GLOW = {
 export default function BadgeGrid({ data, isLoading }) {
   if (isLoading) {
     return (
-      <Card className="border-border/50 bg-card/40 backdrop-blur-xl shadow-lg h-64 flex items-center justify-center">
-        <Loader fullScreen={false} />
+      <Card className="border-border/50 bg-card/40 backdrop-blur-xl shadow-sm h-full animate-pulse">
+        <CardHeader className="pb-2">
+          <div className="h-7 w-40 bg-secondary/50 rounded-lg mb-2" />
+          <div className="h-4 w-3/4 bg-secondary/30 rounded-md" />
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mt-6">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div
+                key={i}
+                className="flex flex-col items-center justify-center p-4 rounded-2xl border border-border/50 bg-secondary/10"
+              >
+                <div className="w-14 h-14 rounded-full bg-secondary/50 mb-3" />
+                <div className="h-4 w-20 bg-secondary/50 rounded-md mb-2" />
+                <div className="h-3 w-16 bg-secondary/30 rounded-md" />
+              </div>
+            ))}
+          </div>
+        </CardContent>
       </Card>
     );
   }
@@ -52,7 +71,7 @@ export default function BadgeGrid({ data, isLoading }) {
   const badges = data?.badges || [];
 
   return (
-    <Card className="border-border/50 bg-card/40 backdrop-blur-xl shadow-lg h-full">
+    <Card className="border-border/50 bg-card/40 backdrop-blur-xl shadow-sm h-full">
       <CardHeader className="pb-2">
         <CardTitle className="text-xl font-bold flex items-center gap-2">
           Your Badges

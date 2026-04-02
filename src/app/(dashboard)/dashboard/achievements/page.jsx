@@ -28,14 +28,14 @@ export default function AchievementsPage() {
 
 
       {/* Overview Top Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8">
-        {/* Streak and Points summary taking 1 column out of 4 on very large screens but spanning fully on smaller */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+        {/* Streak and Points summary taking 33% space */}
         <div className="lg:col-span-1 flex flex-col gap-6">
           <StreakCard data={data} isLoading={isLoading} />
         </div>
 
-        {/* Badges Grid taking remaining space */}
-        <div className="lg:col-span-3 h-full">
+        {/* Badges Grid taking 66% space */}
+        <div className="lg:col-span-2 h-full">
           <BadgeGrid data={data} isLoading={isLoading} />
         </div>
       </div>
