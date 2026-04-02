@@ -1,19 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { Target, Lightbulb, Map } from "lucide-react";
+import { Target, Lightbulb } from "lucide-react";
 import GoalCTASection from "@/components/modules/dashboard/GoalCTASection";
 import GoalSetupModal from "@/components/modules/dashboard/GoalSetupModal";
 import ActiveGoalCard from "@/components/modules/dashboard/ActiveGoalCard";
 import { useUser } from "@/hooks/useAuth";
 import DashboardHeader from "@/components/modules/dashboard/DashboardHeader";
+import AIFitnessCoachCard from "@/components/modules/dashboard/AIFitnessCoachCard";
 
 export default function GoalsPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { data: user } = useUser();
 
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700">
+    <div className="space-y-5 animate-in fade-in slide-in-from-bottom-5 duration-700">
       {/* Header Section */}
       <DashboardHeader
         icon={Target}
@@ -26,10 +27,15 @@ export default function GoalsPage() {
         description="Setting a concrete goal is the first step to success. Review your progress or pivot to a new objective here."
       />
 
+      {/* AI Fitness Coach Card */}
+      <div className="w-full">
+        <AIFitnessCoachCard user={user} />
+      </div>
+
       {/* Main Goal Management Area */}
-      <div className="w-full pt-4">
+      <div className="w-full">
         {user?.fitnessGoal ? (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <ActiveGoalCard />
             <div className="flex items-center justify-center bg-secondary/5 rounded-2xl border border-dashed border-border p-8 text-center text-muted-foreground">
               <div className="max-w-md space-y-3">
@@ -51,18 +57,7 @@ export default function GoalsPage() {
             </div>
           </div>
         ) : (
-          <div className="space-y-6">
-            {/* CTA Section centered and larger */}
-            <div className="text-center pb-4">
-              <Map className="w-12 h-12 mx-auto text-muted-foreground mb-4 opacity-30" />
-              <h2 className="text-2xl font-bold bg-clip-text text-transparent bg-linear-to-r from-primary to-purple-500">
-                No Journey Selected Yet
-              </h2>
-              <p className="text-muted-foreground mt-2 max-w-lg mx-auto">
-                It looks like you haven&apos;t decided what you&apos;re working towards.
-                Let&apos;s fix that!
-              </p>
-            </div>
+          <div className="space-y-4">
             <GoalCTASection onOpenModal={() => setIsModalOpen(true)} />
           </div>
         )}

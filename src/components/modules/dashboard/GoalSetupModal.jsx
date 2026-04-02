@@ -17,6 +17,7 @@ import {
   Zap,
   Turtle,
   Gauge,
+  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useUser } from "@/hooks/useAuth";
@@ -24,6 +25,40 @@ import { useSaveGoal, useLogWeight } from "@/hooks/useGoalSetup";
 import { customToast } from "@/components/ui/customToast";
 import Modal from "@/components/ui/Modal";
 import InputGroup from "@/components/ui/InputGroup";
+import { DatePicker } from "@/components/ui/DatePicker";
+import axiosInstance from "@/lib/axios";
+
+// Helper component for rendering AI hints within the steps
+function AIPredictionHint({ loading, text }) {
+  if (loading) {
+    return (
+      <div className="flex gap-3 items-center bg-blue-500/5 p-3.5 rounded-xl border border-blue-500/10 animate-pulse mt-4">
+        <Sparkles size={16} className="text-blue-400 shrink-0" />
+        <div className="space-y-2 flex-1">
+          <div className="h-2.5 bg-blue-500/20 rounded w-full"></div>
+          <div className="h-2.5 bg-blue-500/20 rounded w-4/5"></div>
+        </div>
+      </div>
+    );
+  }
+  if (!text) return null;
+
+  return (
+    <div className="flex gap-3 items-start bg-blue-500/5 p-3.5 rounded-xl border border-blue-500/10 mt-4 relative overflow-hidden group transition-all hover:bg-blue-500/10">
+      <div className="absolute top-0 right-0 w-24 h-24 bg-blue-400/10 rounded-full blur-2xl -mt-8 -mr-8 pointer-events-none" />
+      <Sparkles
+        size={18}
+        className="text-blue-500 dark:text-blue-400 shrink-0 mt-0.5 relative z-10"
+      />
+      <p className="text-xs text-muted-foreground leading-relaxed relative z-10">
+        <strong className="text-blue-600 dark:text-blue-400 font-bold block mb-0.5">
+          AI Suggests ✨
+        </strong>
+        {text}
+      </p>
+    </div>
+  );
+}
 
 const GOAL_TYPES = [
   {
@@ -129,6 +164,42 @@ export default function GoalSetupModal({ isOpen, onClose }) {
     weeklyPace: 0.5,
   });
 
+  const [prediction, setPrediction] = useState(null);
+  const [loadingAi, setLoadingAi] = useState(false);
+
+  useEffect(() => {
+    if (
+      isOpen &&
+      currentWeight &&
+      tdee &&
+      gender &&
+      !prediction &&
+      !user?.fitnessGoal
+    ) {
+      const loadPrediction = async () => {
+        setLoadingAi(true);
+        try {
+          const res = await axiosInstance.post("/ai/goal-predictions", {
+            weight: currentWeight,
+            height: heightCm,
+            bmi: user?.calculatedMetrics?.bmi,
+            tdee: tdee,
+            gender: gender,
+            age: user?.age,
+          });
+          if (res.data?.success) {
+            setPrediction(res.data.data);
+          }
+        } catch (e) {
+          console.error(e);
+        } finally {
+          setLoadingAi(false);
+        }
+      };
+      loadPrediction();
+    }
+  }, [isOpen, currentWeight, tdee, gender, user, heightCm, prediction]);
+
   // Track previous state for render-cycle adjustments (Fixes cascading render lint errors)
   const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
   if (isOpen !== prevIsOpen) {
@@ -139,15 +210,20 @@ export default function GoalSetupModal({ isOpen, onClose }) {
       setFormData({
         goalType: user?.fitnessGoal?.goalType || "lose_weight",
         targetWeight: user?.fitnessGoal?.targetWeight || currentWeight,
-        deadline: user?.fitnessGoal?.deadline ? new Date(user.fitnessGoal.deadline).toISOString().split('T')[0] : "",
+        deadline: user?.fitnessGoal?.deadline
+          ? new Date(user.fitnessGoal.deadline).toISOString().split("T")[0]
+          : "",
         weeklyPace: user?.fitnessGoal?.weeklyPace || 0.5,
       });
     }
   }
 
   // Auto-sync target weight for maintain mode during render
-  if (formData.goalType === "maintain_weight" && formData.targetWeight !== currentWeight) {
-    setFormData(p => ({ ...p, targetWeight: currentWeight }));
+  if (
+    formData.goalType === "maintain_weight" &&
+    formData.targetWeight !== currentWeight
+  ) {
+    setFormData((p) => ({ ...p, targetWeight: currentWeight }));
   }
 
   const goNext = () => {
@@ -183,8 +259,8 @@ export default function GoalSetupModal({ isOpen, onClose }) {
       : Math.ceil((weightDiff / weeklyPaceNum) * 7);
   const selectedDays = formData.deadline
     ? Math.ceil(
-      (new Date(formData.deadline) - new Date()) / (1000 * 60 * 60 * 24),
-    )
+        (new Date(formData.deadline) - new Date()) / (1000 * 60 * 60 * 24),
+      )
     : 0;
   const isUnrealistic =
     formData.goalType !== "maintain_weight" &&
@@ -253,8 +329,9 @@ export default function GoalSetupModal({ isOpen, onClose }) {
             {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
               <div
                 key={i}
-                className={`h-1 flex-1 rounded-full transition-all duration-500 ${i + 1 <= step ? "bg-primary" : "bg-border"
-                  }`}
+                className={`h-1 flex-1 rounded-full transition-all duration-500 ${
+                  i + 1 <= step ? "bg-primary" : "bg-border"
+                }`}
               />
             ))}
           </div>
@@ -262,7 +339,7 @@ export default function GoalSetupModal({ isOpen, onClose }) {
       )}
 
       {/* Step Content */}
-      <div className="overflow-hidden px-6 py-5 min-h-72">
+      <div className="relative px-6 py-5 min-h-72">
         <AnimatePresence mode="wait" custom={dir}>
           <motion.div
             key={step}
@@ -274,14 +351,22 @@ export default function GoalSetupModal({ isOpen, onClose }) {
             transition={{ duration: 0.25, ease: "easeInOut" }}
           >
             {step === 0 && (
-               <StepZero 
-                 currentWeight={currentWeight} 
-                 onClose={onClose} 
-                 onResetGoal={() => { setDir(1); setStep(1); }} 
-               />
+              <StepZero
+                currentWeight={currentWeight}
+                onClose={onClose}
+                onResetGoal={() => {
+                  setDir(1);
+                  setStep(1);
+                }}
+              />
             )}
             {step === 1 && (
-              <StepOne formData={formData} setFormData={setFormData} />
+              <StepOne
+                formData={formData}
+                setFormData={setFormData}
+                prediction={prediction}
+                loadingAi={loadingAi}
+              />
             )}
             {step === 2 && (
               <StepTwo
@@ -291,12 +376,16 @@ export default function GoalSetupModal({ isOpen, onClose }) {
                 idealMin={idealMin}
                 idealMax={idealMax}
                 minDateStr={minDateStr}
+                prediction={prediction}
+                loadingAi={loadingAi}
               />
             )}
             {step === 3 && (
               <StepThree
                 formData={formData}
                 setFormData={setFormData}
+                prediction={prediction}
+                loadingAi={loadingAi}
               />
             )}
             {step === 4 && (
@@ -329,40 +418,53 @@ export default function GoalSetupModal({ isOpen, onClose }) {
             </button>
           ) : (
             <button
-               // If they have a goal, "Back" from Step 1 goes to Step 0 (Weight Log)
-               onClick={() => { if (user?.fitnessGoal) { setDir(-1); setStep(0); } else { onClose(); } }}
-               className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              // If they have a goal, "Back" from Step 1 goes to Step 0 (Weight Log)
+              onClick={() => {
+                if (user?.fitnessGoal) {
+                  setDir(-1);
+                  setStep(0);
+                } else {
+                  onClose();
+                }
+              }}
+              className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             >
-               {user?.fitnessGoal ? <><ChevronLeft size={16} /> Back</> : "Cancel"}
+              {user?.fitnessGoal ? (
+                <>
+                  <ChevronLeft size={16} /> Back
+                </>
+              ) : (
+                "Cancel"
+              )}
             </button>
           )}
 
-        {step < TOTAL_STEPS ? (
-          <Button
-            onClick={goNext}
-            className="ml-auto px-6"
-            disabled={
-              step === 2 &&
-              formData.goalType !== "maintain_weight" &&
-              !formData.deadline
-            }
-          >
-            Continue
-            <ChevronRight size={16} className="ml-1" />
-          </Button>
-        ) : (
-          <Button
-            onClick={handleConfirm}
-            className="ml-auto px-6"
-            isLoading={isPending}
-            icon={<Target size={16} />}
-            iconPlacement="right"
-            disabled={isUnrealistic}
-          >
-            Confirm Goal
-          </Button>
-        )}
-      </div>
+          {step < TOTAL_STEPS ? (
+            <Button
+              onClick={goNext}
+              className="ml-auto px-6"
+              disabled={
+                step === 2 &&
+                formData.goalType !== "maintain_weight" &&
+                !formData.deadline
+              }
+            >
+              Continue
+              <ChevronRight size={16} className="ml-1" />
+            </Button>
+          ) : (
+            <Button
+              onClick={handleConfirm}
+              className="ml-auto px-6"
+              isLoading={isPending}
+              icon={<Target size={16} />}
+              iconPlacement="right"
+              disabled={isUnrealistic}
+            >
+              Confirm Goal
+            </Button>
+          )}
+        </div>
       )}
     </Modal>
   );
@@ -382,7 +484,7 @@ function StepZero({ currentWeight, onClose, onResetGoal }) {
           customToast.success("Success", "Daily weight logged!");
           onClose(); // Close modal immediately after logging
         },
-      }
+      },
     );
   };
 
@@ -392,7 +494,9 @@ function StepZero({ currentWeight, onClose, onResetGoal }) {
         <Scale size={32} />
       </div>
       <div>
-        <h3 className="text-lg font-bold text-foreground">Track Your Progress</h3>
+        <h3 className="text-lg font-bold text-foreground">
+          Track Your Progress
+        </h3>
         <p className="text-sm text-muted-foreground mt-1 max-w-xs mx-auto mb-6">
           Log your weight today to keep your goal tracking accurate.
         </p>
@@ -407,9 +511,9 @@ function StepZero({ currentWeight, onClose, onResetGoal }) {
           onChange={(e) => setWeight(e.target.value)}
           icon={<Scale />}
         />
-        <Button 
-          className="w-full font-bold" 
-          onClick={handleLogWeight} 
+        <Button
+          className="w-full font-bold"
+          onClick={handleLogWeight}
           isLoading={isPending}
           disabled={!weight || Number(weight) <= 20 || Number(weight) >= 300}
         >
@@ -418,8 +522,14 @@ function StepZero({ currentWeight, onClose, onResetGoal }) {
       </div>
 
       <div className="pt-6 mt-6 border-t border-border/50">
-        <p className="text-xs text-muted-foreground mb-3">Want to change your target?</p>
-        <Button variant="outline" className="w-full text-xs h-9" onClick={onResetGoal}>
+        <p className="text-xs text-muted-foreground mb-3">
+          Want to change your target?
+        </p>
+        <Button
+          variant="outline"
+          className="w-full text-xs h-9"
+          onClick={onResetGoal}
+        >
           Update Fitness Goal
         </Button>
       </div>
@@ -428,7 +538,7 @@ function StepZero({ currentWeight, onClose, onResetGoal }) {
 }
 
 /* ─── Step 1: Goal Type ─────────────────────────────────── */
-function StepOne({ formData, setFormData }) {
+function StepOne({ formData, setFormData, prediction, loadingAi }) {
   return (
     <div className="space-y-4">
       <div>
@@ -447,14 +557,16 @@ function StepOne({ formData, setFormData }) {
             <div
               key={g.id}
               onClick={() => setFormData((p) => ({ ...p, goalType: g.id }))}
-              className={`cursor-pointer flex items-center gap-4 p-4 rounded-xl border-2 transition-all duration-200 ${isActive
-                ? `${g.border} ${g.activeBg} shadow-lg ${g.glow}`
-                : "border-border/50 hover:border-border hover:bg-secondary/20"
-                }`}
+              className={`cursor-pointer flex items-center gap-4 p-4 rounded-xl border-2 transition-all duration-200 ${
+                isActive
+                  ? `${g.border} ${g.activeBg} shadow-lg ${g.glow}`
+                  : "border-border/50 hover:border-border hover:bg-secondary/20"
+              }`}
             >
               <div
-                className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${isActive ? g.bg : "bg-secondary/40"
-                  }`}
+                className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
+                  isActive ? g.bg : "bg-secondary/40"
+                }`}
               >
                 <Icon
                   size={22}
@@ -463,23 +575,22 @@ function StepOne({ formData, setFormData }) {
               </div>
               <div className="flex-1 min-w-0">
                 <p
-                  className={`font-semibold text-sm ${isActive ? g.color : "text-foreground"
-                    }`}
+                  className={`font-semibold text-sm ${
+                    isActive ? g.color : "text-foreground"
+                  }`}
                 >
                   {g.label}
                 </p>
                 <p className="text-xs text-muted-foreground">{g.desc}</p>
               </div>
               {isActive && (
-                <CheckCircle2
-                  size={18}
-                  className={`shrink-0 ${g.color}`}
-                />
+                <CheckCircle2 size={18} className={`shrink-0 ${g.color}`} />
               )}
             </div>
           );
         })}
       </div>
+      <AIPredictionHint loading={loadingAi} text={prediction?.reasoningGoal} />
     </div>
   );
 }
@@ -492,6 +603,8 @@ function StepTwo({
   idealMin,
   idealMax,
   minDateStr,
+  prediction,
+  loadingAi,
 }) {
   const isMaintain = formData.goalType === "maintain_weight";
   const minW = Math.max(30, currentWeight - 40);
@@ -541,12 +654,19 @@ function StepTwo({
           step={0.5}
           value={isMaintain ? currentWeight : formData.targetWeight}
           disabled={isMaintain}
-          onChange={(e) =>
+          onChange={(e) => {
+            const newTarget = Number(e.target.value);
+            const weightDiff = Math.abs(newTarget - currentWeight);
+            const requiredDays = Math.ceil((weightDiff / 0.5) * 7);
+            const d = new Date();
+            d.setDate(d.getDate() + (requiredDays > 0 ? requiredDays : 7));
+
             setFormData((p) => ({
               ...p,
-              targetWeight: Number(e.target.value),
-            }))
-          }
+              targetWeight: newTarget,
+              deadline: d.toISOString().split("T")[0],
+            }));
+          }}
           className="w-full h-2 rounded-full appearance-none cursor-pointer accent-primary disabled:opacity-50 disabled:cursor-not-allowed"
         />
         <div className="flex justify-between text-xs text-muted-foreground">
@@ -560,28 +680,46 @@ function StepTwo({
 
       {/* Date Picker */}
       {!isMaintain && (
-        <div className="space-y-2">
-          <label className="text-sm font-semibold text-foreground flex items-center gap-1.5">
-            <Calendar size={14} className="text-primary" />
-            Target Date
-          </label>
-          <input
-            type="date"
-            min={minDateStr}
-            value={formData.deadline}
-            onChange={(e) =>
-              setFormData((p) => ({ ...p, deadline: e.target.value }))
+        <DatePicker
+          date={
+            formData.deadline ? new Date(formData.deadline + "T00:00:00") : null
+          }
+          setDate={(newDate) => {
+            if (newDate) {
+              const offset = newDate.getTimezoneOffset();
+              const adjustedDate = new Date(
+                newDate.getTime() - offset * 60 * 1000,
+              );
+              setFormData((p) => ({
+                ...p,
+                deadline: adjustedDate.toISOString().split("T")[0],
+              }));
+            } else {
+              setFormData((p) => ({ ...p, deadline: "" }));
             }
-            className="w-full px-4 py-2.5 rounded-xl border border-border bg-secondary/20 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all"
-          />
-        </div>
+          }}
+          placeholder="Select target date"
+          position="bottom"
+          label={
+            <span className="flex items-center gap-1.5 font-semibold text-foreground text-sm mb-1">
+              <Calendar size={14} className="text-primary" /> Target Date
+            </span>
+          }
+          fromYear={new Date().getFullYear()}
+          toYear={new Date().getFullYear() + 2}
+          disabled={(date) => date < new Date().setHours(0, 0, 0, 0)}
+        />
       )}
+      <AIPredictionHint
+        loading={loadingAi}
+        text={prediction?.reasoningTarget}
+      />
     </div>
   );
 }
 
 /* ─── Step 3: Weekly Pace ───────────────────────────────── */
-function StepThree({ formData, setFormData }) {
+function StepThree({ formData, setFormData, prediction, loadingAi }) {
   const isMaintain = formData.goalType === "maintain_weight";
 
   if (isMaintain) {
@@ -623,14 +761,16 @@ function StepThree({ formData, setFormData }) {
               onClick={() =>
                 setFormData((prev) => ({ ...prev, weeklyPace: p.val }))
               }
-              className={`cursor-pointer flex items-center gap-4 p-4 rounded-xl border-2 transition-all duration-200 ${isActive
-                ? `border-primary bg-primary/5 shadow-md shadow-primary/10`
-                : `border-border/50 hover:border-border hover:bg-secondary/20`
-                }`}
+              className={`cursor-pointer flex items-center gap-4 p-4 rounded-xl border-2 transition-all duration-200 ${
+                isActive
+                  ? `border-primary bg-primary/5 shadow-md shadow-primary/10`
+                  : `border-border/50 hover:border-border hover:bg-secondary/20`
+              }`}
             >
               <div
-                className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isActive ? "bg-primary text-primary-foreground" : p.bg
-                  }`}
+                className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                  isActive ? "bg-primary text-primary-foreground" : p.bg
+                }`}
               >
                 <Icon size={20} className={isActive ? "" : p.color} />
               </div>
@@ -645,15 +785,13 @@ function StepThree({ formData, setFormData }) {
                 </p>
               </div>
               {isActive && (
-                <CheckCircle2
-                  size={18}
-                  className="shrink-0 text-primary"
-                />
+                <CheckCircle2 size={18} className="shrink-0 text-primary" />
               )}
             </div>
           );
         })}
       </div>
+      <AIPredictionHint loading={loadingAi} text={prediction?.reasoningPace} />
     </div>
   );
 }
