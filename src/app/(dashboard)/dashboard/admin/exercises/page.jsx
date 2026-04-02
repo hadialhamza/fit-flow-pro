@@ -30,6 +30,14 @@ import Modal from "@/components/ui/Modal";
 
 const ITEMS_PER_PAGE = 12;
 
+const getCloudinaryThumbnail = (url) => {
+  if (!url) return null;
+  if (url.includes('cloudinary') && url.toLowerCase().endsWith('.gif')) {
+    return url.replace(/\.gif$/i, '.jpg');
+  }
+  return url;
+};
+
 const ExerciseLibraryPage = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
@@ -387,7 +395,7 @@ const ExerciseLibraryPage = () => {
                   <div className="relative h-44 overflow-hidden bg-muted">
                     <Image
                       src={
-                        exercise.media?.gifUrl ||
+                        getCloudinaryThumbnail(exercise.media?.gifUrl) ||
                         (Array.isArray(exercise.images) ? exercise.images[0] : exercise.images) ||
                         "https://res.cloudinary.com/djmfhatti/image/upload/v1774424791/josh-duke-RNbKTcDdTp8-unsplash_let15f.jpg"
                       }
@@ -532,7 +540,7 @@ const ExerciseLibraryPage = () => {
 
       {/* Add/Edit Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 animate-fadeIn">
+        <div className="fixed inset-0 z-100 flex items-center justify-center p-4 animate-fadeIn">
 
           {/* Backdrop */}
           <div
