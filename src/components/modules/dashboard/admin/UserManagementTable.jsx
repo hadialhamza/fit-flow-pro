@@ -98,7 +98,7 @@ export const UserManagementTable = () => {
                         <Image
                           src={
                             user.profilePicture ||
-                            "/assets/placeholder-avatar.png"
+                            "/assets/placeholder-avatar.webp"
                           }
                           alt={user.name}
                           fill

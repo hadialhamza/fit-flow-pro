@@ -73,7 +73,7 @@ export default function NutritionPage() {
         category="Diet Planning"
         title={
           <>
-            Fuel Your <span className="text-secondary">Body</span>
+            Fuel Your <span className="text-primary">Body</span>
           </>
         }
         description="Log your meals daily and monitor your intake of macro nutrients to perfectly match your caloric needs."
