@@ -16,11 +16,20 @@ import { Card, CardContent } from "@/components/ui/Card";
 import { useExercise } from "@/hooks/useExercise";
 import Loader from "@/components/ui/Loader";
 import Image from "next/image";
-import ExerciseDetailsModal from "@/components/modules/exercises/ExerciseDetailsModal";
+import ExerciseDetails from "@/app/(main)/exercises/_components/ExerciseDetails";
 
 const ITEMS_PER_PAGE = 12;
 
 import DashboardHeader from "@/components/modules/dashboard/DashboardHeader";
+
+const getCloudinaryThumbnail = (url) => {
+  if (!url) return null;
+  // If it's a Cloudinary GIF, replace .gif with .jpg to instantly get a static frame without downloading the heavy GIF
+  if (url.includes('cloudinary') && url.toLowerCase().endsWith('.gif')) {
+    return url.replace(/\.gif$/i, '.jpg');
+  }
+  return url;
+};
 
 export default function UserExerciseLibraryPage() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -82,7 +91,7 @@ export default function UserExerciseLibraryPage() {
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700">
+    <div className="space-y-8 pb-8">
       {/* Header Section */}
       <DashboardHeader
         icon={Dumbbell}
@@ -105,9 +114,9 @@ export default function UserExerciseLibraryPage() {
             <button
               key={cat}
               onClick={() => handleCategoryChange(cat)}
-              className={`px-4 py-2 rounded-xl text-sm font-bold capitalize transition-all whitespace-nowrap ${
+              className={`px-4 py-2 rounded-xl text-sm font-bold capitalize whitespace-nowrap ${
                 activeCategory === cat
-                  ? "bg-primary text-primary-foreground shadow-md shadow-primary/20 scale-105"
+                  ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
                   : "bg-background text-muted-foreground hover:bg-secondary/10 hover:text-foreground"
               }`}
             >
@@ -123,7 +132,7 @@ export default function UserExerciseLibraryPage() {
             placeholder="Search movements..."
             value={searchQuery}
             onChange={handleSearchChange}
-            className="w-full pl-10 pr-4 py-2.5 bg-background border border-border/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all shadow-sm"
+            className="w-full pl-10 pr-4 py-2.5 bg-background border border-border/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 shadow-sm"
           />
         </div>
       </div>
@@ -153,31 +162,30 @@ export default function UserExerciseLibraryPage() {
       ) : (
         <>
           {/* Loading overlay for page transitions */}
-          <div className={`relative ${isFetching && !isLoading ? "opacity-60 pointer-events-none" : ""} transition-opacity duration-300`}>
+          <div className={`relative ${isFetching && !isLoading ? "opacity-60 pointer-events-none" : ""}`}>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {exercises.map((exercise) => (
                 <Card
                   key={exercise._id}
-                  className="group overflow-hidden rounded-2xl border-border/40 bg-card/60 backdrop-blur-xl shadow-lg hover:shadow-primary/5 hover:border-primary/30 transition-all duration-500 flex flex-col cursor-pointer"
+                  className="group overflow-hidden rounded-2xl border-border/40 bg-card/60 backdrop-blur-xl shadow-lg hover:border-primary/30 flex flex-col cursor-pointer"
                   onClick={() => setSelectedExercise(exercise)}
                 >
                   {/* Thumbnail Container */}
                   <div className="relative aspect-video overflow-hidden bg-muted">
                     <Image
                       src={
-                        exercise.media?.gifUrl ||
+                        getCloudinaryThumbnail(exercise.media?.gifUrl) ||
                         "https://images.unsplash.com/photo-1517836357463-d25dfeac3438"
                       }
                       alt={exercise.name || "Exercise"}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out"
-                      unoptimized={!!exercise.media?.gifUrl}
+                      className="object-cover"
                     />
 
                     {exercise.media?.gifUrl && (
-                      <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100 duration-300">
-                        <div className="w-12 h-12 rounded-full bg-primary/90 text-white flex items-center justify-center shadow-[0_0_15px_rgba(255,255,255,0.3)] transform scale-75 group-hover:scale-100 transition-all duration-500">
+                      <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <div className="w-12 h-12 rounded-full bg-primary/90 text-white flex items-center justify-center shadow-[0_0_15px_rgba(255,255,255,0.3)]">
                           <MonitorPlay className="w-5 h-5 ml-0.5" />
                         </div>
                       </div>
@@ -192,7 +200,7 @@ export default function UserExerciseLibraryPage() {
 
                   <CardContent className="p-5 flex-1 flex flex-col">
                     <div className="mb-4 flex-1">
-                      <h3 className="font-bold text-lg text-foreground mb-1 line-clamp-1 group-hover:text-primary transition-colors capitalize">
+                      <h3 className="font-bold text-lg text-foreground mb-1 line-clamp-1 group-hover:text-primary capitalize">
                         {exercise.name}
                       </h3>
                       <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground/80 capitalize">
@@ -204,10 +212,10 @@ export default function UserExerciseLibraryPage() {
 
                     {/* Footer Action */}
                     <div className="flex items-center justify-between pt-4 border-t border-border/40">
-                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground group-hover:text-primary transition-colors">
+                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground group-hover:text-primary">
                         View Guide
                       </span>
-                      <div className="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center group-hover:bg-primary group-hover:text-white text-muted-foreground transition-all duration-300">
+                      <div className="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center group-hover:bg-primary group-hover:text-white text-muted-foreground">
                         <MoveUpRight className="w-4 h-4" />
                       </div>
                     </div>
@@ -246,7 +254,7 @@ export default function UserExerciseLibraryPage() {
                 <button
                   onClick={() => setCurrentPage(1)}
                   disabled={!pagination.hasPrevPage}
-                  className="p-2 rounded-lg border border-border/50 bg-background text-muted-foreground hover:bg-primary hover:text-white hover:border-primary disabled:opacity-30 disabled:pointer-events-none transition-all"
+                  className="p-2 rounded-lg border border-border/50 bg-background text-muted-foreground hover:bg-primary hover:text-white hover:border-primary disabled:opacity-30 disabled:pointer-events-none"
                   title="First page"
                 >
                   <ChevronsLeft className="w-4 h-4" />
@@ -256,7 +264,7 @@ export default function UserExerciseLibraryPage() {
                 <button
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   disabled={!pagination.hasPrevPage}
-                  className="p-2 rounded-lg border border-border/50 bg-background text-muted-foreground hover:bg-primary hover:text-white hover:border-primary disabled:opacity-30 disabled:pointer-events-none transition-all"
+                  className="p-2 rounded-lg border border-border/50 bg-background text-muted-foreground hover:bg-primary hover:text-white hover:border-primary disabled:opacity-30 disabled:pointer-events-none"
                   title="Previous page"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -267,9 +275,9 @@ export default function UserExerciseLibraryPage() {
                   <button
                     key={pageNum}
                     onClick={() => setCurrentPage(pageNum)}
-                    className={`min-w-10 h-10 rounded-lg text-sm font-bold transition-all ${
+                    className={`min-w-10 h-10 rounded-lg text-sm font-bold ${
                       pageNum === pagination.currentPage
-                        ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-105"
+                        ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
                         : "border border-border/50 bg-background text-muted-foreground hover:bg-secondary hover:text-foreground"
                     }`}
                   >
@@ -285,7 +293,7 @@ export default function UserExerciseLibraryPage() {
                     )
                   }
                   disabled={!pagination.hasNextPage}
-                  className="p-2 rounded-lg border border-border/50 bg-background text-muted-foreground hover:bg-primary hover:text-white hover:border-primary disabled:opacity-30 disabled:pointer-events-none transition-all"
+                  className="p-2 rounded-lg border border-border/50 bg-background text-muted-foreground hover:bg-primary hover:text-white hover:border-primary disabled:opacity-30 disabled:pointer-events-none"
                   title="Next page"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -295,7 +303,7 @@ export default function UserExerciseLibraryPage() {
                 <button
                   onClick={() => setCurrentPage(pagination.totalPages)}
                   disabled={!pagination.hasNextPage}
-                  className="p-2 rounded-lg border border-border/50 bg-background text-muted-foreground hover:bg-primary hover:text-white hover:border-primary disabled:opacity-30 disabled:pointer-events-none transition-all"
+                  className="p-2 rounded-lg border border-border/50 bg-background text-muted-foreground hover:bg-primary hover:text-white hover:border-primary disabled:opacity-30 disabled:pointer-events-none"
                   title="Last page"
                 >
                   <ChevronsRight className="w-4 h-4" />
@@ -307,11 +315,13 @@ export default function UserExerciseLibraryPage() {
       )}
 
       {/* Detail Modal */}
-      <ExerciseDetailsModal
-        isOpen={!!selectedExercise}
-        onClose={() => setSelectedExercise(null)}
-        exercise={selectedExercise}
-      />
+      {selectedExercise && (
+        <ExerciseDetails
+          exercise={selectedExercise}
+          exercises={exercises}
+          onClose={() => setSelectedExercise(null)}
+        />
+      )}
     </div>
   );
 }
