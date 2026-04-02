@@ -17,6 +17,7 @@ import {
   Award,
   Trash2,
 } from "lucide-react";
+import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import InputGroup from "@/components/ui/InputGroup";
@@ -26,6 +27,15 @@ import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
 import { useChallenge } from "@/hooks/useChallenge";
 import { useBadge } from "@/hooks/useBadge";
+
+const getChallengeImage = (type, title = "") => {
+  const t = (type || title || "").toLowerCase();
+  if (t.includes("workout") || t.includes("strength") || t.includes("gym") || t.includes("pushup") || t.includes("squat")) return "/images/challenges/strength.png";
+  if (t.includes("cardio") || t.includes("run") || t.includes("walk") || t.includes("step") || t.includes("cycle")) return "/images/challenges/cardio.png";
+  if (t.includes("water") || t.includes("hydrat") || t.includes("drink")) return "/images/challenges/hydration.png";
+  if (t.includes("meal") || t.includes("food") || t.includes("diet") || t.includes("nutrition")) return "/images/challenges/nutrition.png";
+  return "/images/challenges/strength.png";
+};
 
 const ChallengesManagementPage = () => {
   const [view, setView] = useState("challenges");
@@ -129,7 +139,7 @@ const ChallengesManagementPage = () => {
       setBadgeFormData({
         name: badge.name || "",
         rarity: badge.rarity || "Common",
-        criteria: badge.criteria || "",
+        criteria: typeof badge.criteria === "object" ? JSON.stringify(badge.criteria) : (badge.criteria || ""),
         category: badge.category || "General",
       });
     } else {
@@ -239,76 +249,83 @@ const ChallengesManagementPage = () => {
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ delay: i * 0.1 }}
                   >
-                    <Card className="border-border/50 bg-card/60 backdrop-blur-xl relative overflow-hidden group hover:border-primary/40 transition-all duration-500">
-                      <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <Trophy className="h-20 w-20 text-primary" />
+                    <Card
+                      padding="none"
+                      animate={false}
+                      className="relative group h-full overflow-hidden bg-background/50 border-white/10 dark:border-white/5 shadow-sm transition-shadow duration-300"
+                    >
+                      {/* Background Image with Overlay */}
+                      <div className="absolute inset-0 z-0">
+                        <Image
+                          src={getChallengeImage(challenge.type, challenge.title)}
+                          alt={challenge.title}
+                          fill
+                          className="object-cover opacity-30 group-hover:opacity-50 transition-opacity duration-500"
+                        />
+                        <div className="absolute inset-0 bg-linear-to-t from-background via-background/80 to-transparent z-1" />
                       </div>
-                      <CardHeader className="pb-2">
-                        <div className="flex justify-between items-start">
-                          <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-                            {challenge.type}
-                          </span>
-                          <div className="flex items-center gap-1 text-[10px] text-muted-foreground font-black uppercase tracking-tighter">
-                            <Clock className="h-3 w-3" strokeWidth={3} />
-                            {challenge.daysLeft}d Remaining
+
+                      <div className="relative z-10 p-5 h-full flex flex-col">
+                        <CardHeader className="pb-2 mb-0">
+                          <div className="flex justify-between items-start mb-3">
+                            <div className="p-2.5 rounded-xl bg-primary text-primary-foreground border border-primary/20 shadow-md">
+                              <Zap size={18} />
+                            </div>
+                            <div className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-primary/10 text-primary border border-primary/30 shadow-sm">
+                              {challenge.type}
+                            </div>
                           </div>
-                        </div>
-                        <CardTitle className="text-lg font-black mt-4 tracking-tight group-hover:text-primary transition-colors">
-                          {challenge.title}
-                        </CardTitle>
-                        <p className="text-xs text-muted-foreground line-clamp-2 mt-2 leading-relaxed font-medium">
-                          {challenge.description}
-                        </p>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-4">
-                          <div className="flex items-center gap-4 py-3 border-y border-border/50">
-                            <div className="flex-1">
-                              <p className="text-[10px] font-bold text-muted-foreground uppercase mb-1">
-                                Participants
-                              </p>
-                              <div className="flex items-center gap-2">
-                                <Users className="h-4 w-4 text-blue-500" />
-                                <span className="text-sm font-black tracking-tighter">
-                                  {challenge.participants?.toLocaleString() || 0}
-                                </span>
+                          <CardTitle className="text-xl font-black uppercase tracking-tighter leading-tight drop-shadow-md group-hover:text-primary transition-colors">
+                            {challenge.title}
+                          </CardTitle>
+                          <p className="text-xs text-muted-foreground/90 font-medium line-clamp-2 mt-2 min-h-8">
+                            {challenge.description}
+                          </p>
+                        </CardHeader>
+
+                        <CardContent className="flex-1 flex flex-col justify-between pt-4">
+                          <div className="flex items-center gap-6 text-[11px] font-bold uppercase tracking-wider mb-6">
+                            <div className="flex items-center gap-2 text-foreground/80">
+                              <div className="w-8 h-8 rounded-full bg-background/50 flex items-center justify-center border border-white/10">
+                                <Users size={14} className="text-primary" />
+                              </div>
+                              <div>
+                                <p className="text-foreground leading-none">{challenge.participants || 0}</p>
+                                <p className="text-[9px] text-muted-foreground mt-0.5 whitespace-nowrap">Joined</p>
                               </div>
                             </div>
-                            <div className="flex-1 border-l border-border/50 pl-4">
-                              <p className="text-[10px] font-bold text-muted-foreground uppercase mb-1">
-                                Intensity
-                              </p>
-                              <div className="flex items-center gap-2">
-                                <Zap
-                                  className={cn(
-                                    "h-4 w-4",
-                                    challenge.intensity === "High"
-                                      ? "text-red-500"
-                                      : "text-green-500",
-                                  )}
-                                />
-                                <span className="text-sm font-black">
-                                  {challenge.intensity}
-                                </span>
+                            <div className="flex items-center gap-2 text-foreground/80">
+                              <div className="w-8 h-8 rounded-full bg-background/50 flex items-center justify-center border border-white/10">
+                                <Clock size={14} className="text-primary" />
+                              </div>
+                              <div>
+                                <p className="text-foreground leading-none">
+                                  {challenge.daysLeft} Days
+                                </p>
+                                <p className="text-[9px] text-muted-foreground mt-0.5 whitespace-nowrap">Remaining</p>
                               </div>
                             </div>
                           </div>
-                          <div className="flex gap-2">
-                            <button
+
+                          <div className="flex gap-2 mt-auto">
+                            <Button
+                              variant="secondary"
+                              size="sm"
+                              icon={<MoreHorizontal className="w-4 h-4" />}
                               onClick={() => handleOpenModal(challenge)}
-                              className="flex-1 py-2 rounded-lg bg-secondary hover:bg-primary hover:text-white text-xs font-bold transition-all"
+                              className="flex-1 font-black uppercase text-[10px] tracking-widest h-10"
                             >
-                              Edit
-                            </button>
+                              Edit Event
+                            </Button>
                             <button
                               onClick={() => handleDeleteClick(challenge._id)}
-                              className="px-3 py-2 rounded-lg bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-all"
+                              className="w-10 h-10 flex items-center justify-center rounded-lg bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-all border border-red-500/20"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
                           </div>
-                        </div>
-                      </CardContent>
+                        </CardContent>
+                      </div>
                     </Card>
                   </motion.div>
                 ))}
@@ -395,7 +412,9 @@ const ChallengesManagementPage = () => {
                         </div>
                       </div>
                       <div className="mt-4 pt-4 border-t border-border/50 text-xs font-medium text-muted-foreground leading-relaxed min-h-[3rem]">
-                        {badge.criteria}
+                        {typeof badge.criteria === "object" && badge.criteria !== null
+                          ? `Goal: ${badge.criteria.threshold || 0} ${badge.criteria.type || "Units"}`
+                          : badge.criteria || "No criteria specified"}
                       </div>
                     </Card>
                   </motion.div>

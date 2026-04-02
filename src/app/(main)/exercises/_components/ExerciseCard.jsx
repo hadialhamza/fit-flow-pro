@@ -21,10 +21,19 @@ export default function ExerciseCard({ exercise, onClick }) {
             {/* Image */}
             <div className="relative h-44 overflow-hidden bg-muted flex items-center justify-center">
                 <Image
-                    src={getCloudinaryThumbnail(exercise.media?.gifUrl) || exercise.media?.videoUrl || exercise.images || "https://images.unsplash.com/photo-1517836357463-d25dfeac3438"}
+                    src={
+                        getCloudinaryThumbnail(exercise.media?.gifUrl) ||
+                        exercise.media?.videoUrl ||
+                        (Array.isArray(exercise.images) ? exercise.images[0] : exercise.images) ||
+                        "https://res.cloudinary.com/djmfhatti/image/upload/v1774424791/josh-duke-RNbKTcDdTp8-unsplash_let15f.jpg"
+                    }
                     alt={exercise.name || exercise.title || "Exercise"}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    onError={(e) => {
+                        e.currentTarget.src = "https://res.cloudinary.com/djmfhatti/image/upload/v1774424791/josh-duke-RNbKTcDdTp8-unsplash_let15f.jpg";
+                        e.currentTarget.srcset = "";
+                    }}
                     className="object-cover group-hover:scale-110 transition-transform duration-500"
                 />
 

@@ -19,6 +19,14 @@ export const getAllUsers = async (page = 1, limit = 10) => {
 };
 
 /**
+ * Fetch a paginated list of all trainers.
+ */
+export const getAllTrainers = async (page = 1, limit = 10) => {
+    const response = await axiosInstance.get(`admin/trainers?page=${page}&limit=${limit}`);
+    return response.data.data;
+};
+
+/**
  * Update a user's role by admin.
  * @param {string} userId - ID of the user to update.
  * @param {string} role - New role for the user.

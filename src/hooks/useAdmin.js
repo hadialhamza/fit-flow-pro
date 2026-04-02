@@ -22,7 +22,18 @@ export const useAllUsers = (page, limit) => {
     return useQuery({
         queryKey: ["allUsers", page, limit],
         queryFn: () => adminApi.getAllUsers(page, limit),
-        keepPreviousData: true,
+        placeholderData: (previousData) => previousData,
+    });
+};
+
+/**
+ * Hook to fetch all trainers with pagination.
+ */
+export const useAllTrainers = (page, limit) => {
+    return useQuery({
+        queryKey: ["allTrainers", page, limit],
+        queryFn: () => adminApi.getAllTrainers(page, limit),
+        placeholderData: (previousData) => previousData,
     });
 };
 
