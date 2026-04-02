@@ -31,7 +31,7 @@ export default function AIFitnessCoachCard({ user }) {
       const response = await axiosInstance.post("/ai/suggest", {
         bmi: bmi,
         tdee: tdee,
-        goal: user?.goalType || user?.fitnessGoal || "", // Pass goal if exists
+        goal: user?.goalType || user?.fitnessGoal?.goalType || (typeof user?.fitnessGoal === 'string' ? user?.fitnessGoal : ""), 
         age: user?.age,
         gender: user?.gender,
       });

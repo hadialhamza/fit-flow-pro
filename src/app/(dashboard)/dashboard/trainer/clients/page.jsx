@@ -25,7 +25,7 @@ export default function TrainerClientsPage() {
     return <Loader fullScreen={false} />;
   }
 
-  const clients = clientsData?.data || [];
+  const clients = Array.isArray(clientsData) ? clientsData : [];
 
   // Filter clients
   const filteredClients = clients.filter((client) => {
@@ -52,7 +52,7 @@ export default function TrainerClientsPage() {
             My Clients
           </h1>
           <p className="text-muted-foreground mt-1">
-            Manage and track your clients' progress
+            Manage and track your clients&apos; progress
           </p>
         </div>
 
