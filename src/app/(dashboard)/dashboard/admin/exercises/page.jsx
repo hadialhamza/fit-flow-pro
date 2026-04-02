@@ -30,6 +30,14 @@ import Modal from "@/components/ui/Modal";
 
 const ITEMS_PER_PAGE = 12;
 
+const getCloudinaryThumbnail = (url) => {
+  if (!url) return null;
+  if (url.includes('cloudinary') && url.toLowerCase().endsWith('.gif')) {
+    return url.replace(/\.gif$/i, '.jpg');
+  }
+  return url;
+};
+
 const ExerciseLibraryPage = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
@@ -387,7 +395,7 @@ const ExerciseLibraryPage = () => {
                   <div className="relative h-44 overflow-hidden bg-muted">
                     <Image
                       src={
-                        exercise.media?.gifUrl ||
+                        getCloudinaryThumbnail(exercise.media?.gifUrl) ||
                         (Array.isArray(exercise.images) ? exercise.images[0] : exercise.images) ||
                         "https://res.cloudinary.com/djmfhatti/image/upload/v1774424791/josh-duke-RNbKTcDdTp8-unsplash_let15f.jpg"
                       }
@@ -408,8 +416,8 @@ const ExerciseLibraryPage = () => {
                     <div
                       className="absolute top-3 left-3 flex flex-wrap gap-1.5 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-0"
                     >
-                      {exercise.category.map(cat => (
-                        <span key={cat} className="text-xs px-2.5 py-1 bg-linear-to-r from-black/40 to-black/50 text-white font-semibold rounded-full">
+                      {(Array.isArray(exercise.category) ? exercise.category : (exercise.category ? [exercise.category] : [])).map(cat => (
+                        <span key={cat} className="text-xs px-2.5 py-1 bg-linear-to-r from-black/40 to-black/50 text-white font-semibold rounded-full uppercase tracking-tighter">
                           {cat}
                         </span>
                       ))}
@@ -421,19 +429,19 @@ const ExerciseLibraryPage = () => {
                       {exercise.title}
                     </h3>
 
-                    <div className="flex items-center gap-1">
-                      <Activity className="h-3.5 w-3.5" />
-                      {exercise.bodyParts?.map(part => (
-                        <span key={part} className="text-xs px-2.5 py-1 bg-linear-to-r from-purple-400/10 to-purple-400/30 text-foreground rounded">
+                    <div className="flex flex-wrap items-center gap-1">
+                      <Activity className="h-3.5 w-3.5 shrink-0" />
+                      {(Array.isArray(exercise.bodyParts) ? exercise.bodyParts : (exercise.bodyParts ? [exercise.bodyParts] : [])).map(part => (
+                        <span key={part} className="text-[10px] px-2 py-0.5 bg-linear-to-r from-purple-400/10 to-purple-400/30 text-foreground rounded font-bold uppercase">
                           {part}
                         </span>
                       ))}
                     </div>
 
-                    <div className="flex items-center gap-1">
-                      <Dumbbell className="h-3.5 w-3.5" />
-                      {exercise.equipment.map(eq => (
-                        <span key={eq} className="text-xs px-2.5 py-1 bg-linear-to-r from-indigo-400/10 to-indigo-400/30 text-foreground rounded">
+                    <div className="flex flex-wrap items-center gap-1">
+                      <Dumbbell className="h-3.5 w-3.5 shrink-0" />
+                      {(Array.isArray(exercise.equipment) ? exercise.equipment : (exercise.equipment ? [exercise.equipment] : [])).map(eq => (
+                        <span key={eq} className="text-[10px] px-2 py-0.5 bg-linear-to-r from-indigo-400/10 to-indigo-400/30 text-foreground rounded font-bold uppercase">
                           {eq}
                         </span>
                       ))}
@@ -532,7 +540,7 @@ const ExerciseLibraryPage = () => {
 
       {/* Add/Edit Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 animate-fadeIn">
+        <div className="fixed inset-0 z-100 flex items-center justify-center p-4 animate-fadeIn">
 
           {/* Backdrop */}
           <div

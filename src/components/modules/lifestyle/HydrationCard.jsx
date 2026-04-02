@@ -24,7 +24,7 @@ export default function HydrationCard({ date, data, isLoading }) {
   );
 
   return (
-    <Card className="h-full border-border/50 bg-card/40 backdrop-blur-xl shadow-lg relative overflow-hidden group">
+    <Card className="h-full border-border/50 bg-card/40 backdrop-blur-xl shadow-sm relative overflow-hidden group">
       {/* Background decoration */}
       <div
         className="absolute bottom-0 left-0 w-full bg-blue-500/10 transition-all duration-700 ease-in-out"

@@ -34,8 +34,23 @@ export default function AdminUserManagementPage() {
 
     if (isLoading) return <Loader fullScreen={false} />;
     if (error) return <div className="p-8 text-destructive">Error: {error.message}</div>;
+    
+    // The API returns the data directly through the hook
+    const users = usersData?.users || [];
+    const totalPages = usersData?.totalPages || usersData?.pagination?.pages || 1;
+    const totalUsers = usersData?.totalUsers || usersData?.pagination?.total || 0;
 
-    const { users, totalPages, totalUsers } = usersData.data;
+    if (!isLoading && users.length === 0) {
+        return (
+            <div className="h-[60vh] flex flex-col items-center justify-center p-8 bg-card/40 backdrop-blur-xl border border-dashed border-border/50 rounded-[3rem] text-center">
+                <div className="bg-primary/10 p-6 rounded-full mb-6">
+                    <UserX className="h-12 w-12 text-primary" />
+                </div>
+                <h3 className="text-2xl font-black mb-2">No Registered Entities</h3>
+                <p className="text-muted-foreground max-w-sm italic">The system database is currently empty or matching no data segments for your request.</p>
+            </div>
+        );
+    }
 
     const filteredUsers = users.filter(user =>
         user.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||

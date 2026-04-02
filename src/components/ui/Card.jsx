@@ -7,21 +7,21 @@ import { cn } from "@/lib/utils";
 
 // Card Variants
 const cardVariants = cva(
-  "relative w-full rounded-2xl transition-all duration-300 overflow-hidden",
+  "relative w-full rounded-2xl transition-all duration-200 overflow-hidden",
   {
     variants: {
       variant: {
-        default: "bg-background border border-border shadow-sm hover:shadow-md",
+        default: "bg-background border border-border shadow-sm",
         outline:
-          "bg-transparent border-2 border-border hover:border-primary/50",
+          "bg-transparent border-2 border-border",
         glass:
           "bg-white/10 dark:bg-black/10 backdrop-blur-md border border-white/20 shadow-sm",
         flat: "bg-secondary/50 border-none shadow-none",
       },
       padding: {
         none: "p-0",
-        sm: "p-4",
-        md: "p-6",
+        sm: "p-3",
+        md: "p-5",
         lg: "p-8",
       },
     },
@@ -34,19 +34,33 @@ const cardVariants = cva(
 
 const Card = React.forwardRef(
   (
-    { children, variant, padding, className, hoverEffect = true, ...props },
+    {
+      children,
+      variant,
+      padding,
+      className,
+      hoverEffect = false,
+      animate = true,
+      ...props
+    },
     ref,
   ) => {
+    const animationProps = animate
+      ? {
+          initial: { opacity: 0, y: 10 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true },
+          transition: { duration: 0.3, ease: "easeOut" },
+        }
+      : {};
+
     return (
       <motion.div
         ref={ref}
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.3, ease: "easeOut" }}
+        {...animationProps}
         className={cn(
           cardVariants({ variant, padding }),
-          hoverEffect && "hover:-translate-y-1 hover:shadow-md",
+          hoverEffect && "hover:shadow-md hover:border-primary/30",
           className,
         )}
         {...props}

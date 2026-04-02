@@ -15,6 +15,7 @@ import {
   AlertCircle,
   ChevronRight,
   Camera,
+  Settings,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
@@ -26,6 +27,9 @@ import Container from "@/components/ui/Container";
 import axiosInstance from "@/lib/axios";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+
+import Image from "next/image";
+import DashboardHeader from "@/components/modules/dashboard/DashboardHeader";
 
 const SettingsPage = () => {
   const { data: user } = useUser();
@@ -57,18 +61,20 @@ const SettingsPage = () => {
   };
 
   return (
-    <Container className="pt-32 pb-12 max-w-4xl">
+    <Container fluid className="pt-32 pb-12">
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700 pb-20">
           {/* Header */}
-          <div>
-            <h1 className="text-3xl md:text-4xl font-black tracking-tight text-foreground">
-              Account Settings
-            </h1>
-            <p className="text-muted-foreground mt-2 font-medium">
-              Manage your personal information, security preferences, and
-              account settings.
-            </p>
-          </div>
+          <DashboardHeader
+            icon={Settings}
+            category="Account Configuration"
+            title={
+              <>
+                Account <span className="text-primary italic">Settings</span>
+              </>
+            }
+            description="Manage your personal information, security preferences, and account settings for a tailored experience."
+          />
+
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Sidebar Navigation */}
@@ -169,10 +175,11 @@ const ProfileSettings = ({ user: initialUser }) => {
           <div className="relative group cursor-pointer">
             <div className="w-24 h-24 rounded-full bg-primary/10 border-4 border-background flex items-center justify-center overflow-hidden shadow-xl ring-2 ring-primary/20">
               {user?.profilePicture ? (
-                <img
+                <Image
                   src={user.profilePicture}
                   alt="Avatar"
-                  className="w-full h-full object-cover"
+                  fill
+                  className="object-cover"
                 />
               ) : (
                 <User className="w-10 h-10 text-primary" />

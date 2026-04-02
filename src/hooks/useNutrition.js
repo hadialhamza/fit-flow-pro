@@ -47,6 +47,7 @@ export const useNutrition = () => {
           queryKey: ["dailySummary", variables.date],
         });
         queryClient.invalidateQueries({ queryKey: ["gamification"] });
+        queryClient.invalidateQueries({ queryKey: ["challenges-my"] });
       },
       onError: (error) => {
         const message =
@@ -81,6 +82,7 @@ export const useNutrition = () => {
           queryKey: ["dailyNutrition", variables.date],
         });
         queryClient.invalidateQueries({ queryKey: ["gamification"] });
+        queryClient.invalidateQueries({ queryKey: ["challenges-my"] });
       },
       onError: (error) => {
         const message = error.response?.data?.message || "Failed to log meal.";
@@ -109,6 +111,7 @@ export const useNutrition = () => {
         queryClient.invalidateQueries({ queryKey: ["dailyNutrition"] });
         queryClient.invalidateQueries({ queryKey: ["dailySummary"] });
         queryClient.invalidateQueries({ queryKey: ["gamification"] });
+        queryClient.invalidateQueries({ queryKey: ["challenges-my"] });
       },
       onError: (error) => {
         const message =

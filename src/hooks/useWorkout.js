@@ -54,9 +54,11 @@ export const useLogWorkoutMutation = () => {
       queryClient.invalidateQueries({ queryKey: workoutKeys.summary() });
       queryClient.invalidateQueries({ queryKey: workoutKeys.history() });
       queryClient.invalidateQueries({ queryKey: ["gamification"] });
+      queryClient.invalidateQueries({ queryKey: ["challenges-my"] });
       
       // Invalidate performance queries for real-time updates
       queryClient.invalidateQueries({ queryKey: ["performance"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       queryClient.invalidateQueries({ queryKey: ["exercise-breakdown"] });
       
       customToast.success("Success", "Workout logged successfully!");
@@ -81,9 +83,11 @@ export const useDeleteWorkoutMutation = () => {
       queryClient.invalidateQueries({ queryKey: workoutKeys.summary() });
       queryClient.invalidateQueries({ queryKey: workoutKeys.history() });
       queryClient.invalidateQueries({ queryKey: ["gamification"] });
+      queryClient.invalidateQueries({ queryKey: ["challenges-my"] });
       
       // Invalidate performance queries for real-time updates
       queryClient.invalidateQueries({ queryKey: ["performance"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       queryClient.invalidateQueries({ queryKey: ["exercise-breakdown"] });
       
       customToast.success("Success", "Workout deleted!");

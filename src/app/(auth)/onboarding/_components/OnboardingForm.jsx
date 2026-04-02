@@ -154,7 +154,7 @@ export default function OnboardingForm() {
           </div>
         </CardHeader>
 
-        <CardContent className="min-h-80 relative overflow-hidden px-8">
+        <CardContent className="min-h-80 relative px-8 z-10">
           <AnimatePresence mode="wait">
             {step === 0 && <WelcomeStep />}
             {step === 1 && (
@@ -181,7 +181,7 @@ export default function OnboardingForm() {
         </CardContent>
 
         <CardFooter
-          className={`border-t border-border px-8 pt-6 ${
+          className={`border-t border-border px-8 pt-6 relative z-0 ${
             step === 0 ? "flex flex-col" : "flex items-center justify-between"
           }`}
         >

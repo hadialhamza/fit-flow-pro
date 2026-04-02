@@ -1,23 +1,23 @@
 import axiosInstance from "@/lib/axios";
 
 export const getPlatformStats = async () => {
-    const response = await axiosInstance.get("/analytics/platform-stats");
+    const response = await axiosInstance.get("analytics/platform-stats");
     return response.data.data;
 };
 
 export const getGrowthData = async () => {
-    const response = await axiosInstance.get("/analytics/growth-data");
+    const response = await axiosInstance.get("analytics/growth-data");
     return response.data.data;
 };
 
 export const getWorkoutTrends = async () => {
-    const response = await axiosInstance.get("/analytics/workout-trends");
+    const response = await axiosInstance.get("analytics/workout-trends");
     return response.data.data;
 };
 
 export const exportReport = async (type) => {
     try {
-        const response = await axiosInstance.get(`/analytics/export/${type}`, {
+        const response = await axiosInstance.get(`analytics/export/${type}`, {
             responseType: "blob",
         });
 

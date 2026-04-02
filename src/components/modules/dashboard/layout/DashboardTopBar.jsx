@@ -2,14 +2,61 @@
 
 import React from "react";
 import Image from "next/image";
-import { Search, Bell, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
+import { usePathname } from "next/navigation";
 import Logo from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import UserDropdown from "@/app/(main)/_components/navbar/UserDropdown";
 import { cn } from "@/lib/utils";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import { NotificationCenter } from "./NotificationCenter";
 
 const DashboardTopBar = ({ className, onMenuToggle }) => {
+  const pathname = usePathname();
+
+  const getTitle = (path) => {
+    if (path === "/dashboard") return "Dashboard Overview";
+
+    const segments = path.split("/").filter(Boolean);
+
+    // Dynamic handling for Admin routes
+    if (segments.includes("admin")) {
+      const last = segments[segments.length - 1];
+      if (last === "admin") return "Admin Control Panel";
+      return `Admin: ${last.charAt(0).toUpperCase() + last.slice(1).replace(/-/g, " ")}`;
+    }
+
+    // Dynamic handling for Trainer routes
+    if (segments.includes("trainer")) {
+      const last = segments[segments.length - 1];
+      if (last === "trainer") return "Trainer Dashboard";
+      return `Trainer: ${last.charAt(0).toUpperCase() + last.slice(1).replace(/-/g, " ")}`;
+    }
+
+    // Map for primary user routes
+    const routeTitles = {
+      workouts: "Workouts & Programs",
+      nutrition: "Nutrition Tracking",
+      performance: "Performance Analytics",
+      goals: "Fitness Goals",
+      lifestyle: "Lifestyle & Habits",
+      achievements: "Achievements System",
+      exercises: "Exercise Library",
+      settings: "Account Settings",
+      profile: "Your Profile",
+    };
+
+    for (const segment of segments) {
+      if (routeTitles[segment]) return routeTitles[segment];
+    }
+
+    // Default fallback: Capitalize the last part of the path
+    const lastPart = segments[segments.length - 1];
+    return lastPart
+      ? lastPart.charAt(0).toUpperCase() + lastPart.slice(1).replace(/-/g, " ")
+      : "Dashboard";
+  };
+
   return (
     <header
       className={cn(
@@ -34,36 +81,14 @@ const DashboardTopBar = ({ className, onMenuToggle }) => {
 
       {/* Breadcrumb / Title */}
       <div className="hidden md:flex items-center gap-2">
-        <h1 className="text-xl font-bold tracking-tight">Dashboard Overview</h1>
+        <h1 className="text-xl font-bold tracking-tight">
+          {getTitle(pathname)}
+        </h1>
       </div>
 
       <div className="flex flex-1 items-center justify-end gap-4 md:ml-auto md:gap-2 lg:gap-4">
-        {/* Search */}
-        <form
-          className="ml-auto flex-1 sm:flex-initial"
-          onSubmit={(e) => e.preventDefault()}
-        >
-          <div className="relative">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-            <input
-              type="search"
-              placeholder="Search..."
-              className="flex h-9 w-full sm:w-75 rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 pl-8"
-            />
-          </div>
-        </form>
-
-        {/* Notifications */}
-        <Button
-          variant="ghost"
-          size="icon"
-          className="relative group"
-          aria-label="Notifications"
-        >
-          <Bell className="h-5 w-5 group-hover:text-primary transition-colors" />
-          <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-red-500 animate-pulse" />
-          <span className="sr-only">Notifications</span>
-        </Button>
+        {/* Notification Center */}
+        <NotificationCenter />
 
         {/* Theme Toggle */}
         <ThemeToggle />

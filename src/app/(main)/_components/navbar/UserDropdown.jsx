@@ -22,7 +22,17 @@ const UserDropdown = () => {
   const { mutateAsync: logoutMutation } = useLogout();
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setMounted(true);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
+
+
 
   // Close on click outside
   useEffect(() => {
@@ -55,12 +65,13 @@ const UserDropdown = () => {
     return "/dashboard";
   };
 
-  // If loading session, show a skeleton or nothing
-  if (isLoading) {
+  // If loading session or not mounted yet, show a skeleton
+  if (!mounted || isLoading) {
     return (
       <div className="w-22 h-9 rounded-full bg-secondary/80 animate-pulse border border-border/60"></div>
     );
   }
+
 
   // If not logged in, show login button
   if (!user) {
@@ -154,7 +165,7 @@ const UserDropdown = () => {
                 Dashboard
               </Link>
               <Link
-                href="/profile"
+                href="/dashboard/profile"
                 onClick={() => setIsOpen(false)}
                 className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary rounded-xl transition-colors"
               >
@@ -162,7 +173,7 @@ const UserDropdown = () => {
                 Profile
               </Link>
               <Link
-                href="/settings"
+                href="/dashboard/settings"
                 onClick={() => setIsOpen(false)}
                 className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary rounded-xl transition-colors"
               >

@@ -44,12 +44,8 @@ export default function OnboardingCompletionModal({
       onClose={onContinue}
       hideHeader
       maxWidth="max-w-lg"
-      className="p-6 sm:p-8"
+      className="p-6 sm:p-8 overflow-hidden"
     >
-      {/* Background design elements */}
-      <div className="absolute -top-24 -right-24 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-secondary/20 rounded-full blur-3xl pointer-events-none" />
-
       <div className="relative flex flex-col items-center text-center space-y-6">
         {/* Success Icon */}
         <motion.div
@@ -66,8 +62,8 @@ export default function OnboardingCompletionModal({
             Profile Complete!
           </h2>
           <p className="text-muted-foreground text-sm sm:text-base">
-            Here are your personalized body metrics. We will use these to
-            tailor your FitFlow Pro experience.
+            Here are your personalized body metrics. We will use these to tailor
+            your FitFlow Pro experience.
           </p>
         </div>
 
@@ -87,13 +83,9 @@ export default function OnboardingCompletionModal({
               </span>
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="text-4xl font-bold text-foreground">
-                {bmi}
-              </span>
+              <span className="text-4xl font-bold text-foreground">{bmi}</span>
             </div>
-            <span
-              className={`text-sm font-semibold mt-1 ${bmiInfo.color}`}
-            >
+            <span className={`text-sm font-semibold mt-1 ${bmiInfo.color}`}>
               {bmiInfo.label}
             </span>
           </motion.div>
@@ -112,9 +104,7 @@ export default function OnboardingCompletionModal({
               </span>
             </div>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-3xl font-bold text-foreground">
-                {bmr}
-              </span>
+              <span className="text-3xl font-bold text-foreground">{bmr}</span>
               <span className="text-sm text-muted-foreground font-medium">
                 kcal
               </span>
@@ -138,9 +128,7 @@ export default function OnboardingCompletionModal({
               </span>
             </div>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-3xl font-bold text-foreground">
-                {tdee}
-              </span>
+              <span className="text-3xl font-bold text-foreground">{tdee}</span>
               <span className="text-sm text-muted-foreground font-medium">
                 kcal
               </span>
@@ -160,7 +148,6 @@ export default function OnboardingCompletionModal({
         >
           <Button
             onClick={onContinue}
-            className="w-full py-6 text-lg"
             icon={<ArrowRight />}
             iconPlacement="right"
           >

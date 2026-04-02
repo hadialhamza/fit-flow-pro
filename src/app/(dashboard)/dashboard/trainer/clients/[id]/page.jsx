@@ -28,10 +28,10 @@ export default function ClientDetailsPage() {
     return <Loader fullScreen={false} />;
   }
 
-  const client = data?.data?.client;
-  const workouts = data?.data?.workouts || [];
-  const dailyData = data?.data?.dailyData || [];
-  const nutritionData = data?.data?.nutritionData || [];
+  const client = data?.client;
+  const workouts = data?.workouts || [];
+  const dailyData = data?.dailyData || [];
+  const nutritionData = data?.nutritionData || [];
 
   if (!client) {
     return (

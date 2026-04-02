@@ -1,5 +1,14 @@
 import { Activity, Dumbbell, Play } from 'lucide-react';
 import React from 'react'
+import Image from 'next/image';
+
+const getCloudinaryThumbnail = (url) => {
+    if (!url) return null;
+    if (url.includes('cloudinary') && url.toLowerCase().endsWith('.gif')) {
+        return url.replace(/\.gif$/i, '.jpg');
+    }
+    return url;
+};
 
 export default function ExerciseCard({ exercise, onClick }) {
 
@@ -11,14 +20,21 @@ export default function ExerciseCard({ exercise, onClick }) {
 
             {/* Image */}
             <div className="relative h-44 overflow-hidden bg-muted flex items-center justify-center">
-                <img
-                    src={exercise.media?.gifUrl || exercise.media?.videoUrl || exercise.images || "https://images.unsplash.com/photo-1517836357463-d25dfeac3438"}
+                <Image
+                    src={
+                        getCloudinaryThumbnail(exercise.media?.gifUrl) ||
+                        exercise.media?.videoUrl ||
+                        (Array.isArray(exercise.images) ? exercise.images[0] : exercise.images) ||
+                        "https://res.cloudinary.com/djmfhatti/image/upload/v1774424791/josh-duke-RNbKTcDdTp8-unsplash_let15f.jpg"
+                    }
                     alt={exercise.name || exercise.title || "Exercise"}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     onError={(e) => {
-                        e.currentTarget.style.display = "none";
-                        e.currentTarget.nextSibling?.classList?.remove("hidden");
+                        e.currentTarget.src = "https://res.cloudinary.com/djmfhatti/image/upload/v1774424791/josh-duke-RNbKTcDdTp8-unsplash_let15f.jpg";
+                        e.currentTarget.srcset = "";
                     }}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    className="object-cover group-hover:scale-110 transition-transform duration-500"
                 />
 
                 <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-60 transition-opacity group-hover:opacity-40" />

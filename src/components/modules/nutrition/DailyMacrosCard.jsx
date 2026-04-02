@@ -74,7 +74,7 @@ export default function DailyMacrosCard({ targets, consumed }) {
   const isCalOverTarget = (consumed?.calories || 0) > (targets?.calories || 0);
 
   return (
-    <Card className="border-border/50 bg-card/60 backdrop-blur-xl shadow-xl shadow-black/5 overflow-hidden">
+    <Card className="border-border/50 bg-card/60 backdrop-blur-xl shadow-sm overflow-hidden">
       <CardContent className="p-6">
         {/* Top: Calories Ring/Summary */}
         <div className="flex flex-col md:flex-row items-center gap-8 border-b border-border/50 pb-6 mb-6">

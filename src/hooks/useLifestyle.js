@@ -55,6 +55,7 @@ export const useLifestyle = () => {
           queryKey: ["lifestyle", variables.date],
         });
         queryClient.invalidateQueries({ queryKey: ["gamification"] });
+        queryClient.invalidateQueries({ queryKey: ["challenges-my"] });
       },
       onSuccess: () => {
         // Option to toast on success, but hydration is usually logged rapidly (+/-) so it might be annoying
@@ -102,6 +103,7 @@ export const useLifestyle = () => {
           queryKey: ["lifestyle", variables.date],
         });
         queryClient.invalidateQueries({ queryKey: ["gamification"] });
+        queryClient.invalidateQueries({ queryKey: ["challenges-my"] });
       },
       onSuccess: () => {
         customToast.success("Success", "Sleep logged successfully");

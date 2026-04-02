@@ -19,6 +19,7 @@ import {
   FileText,
   Award,
   Send,
+  Layout,
 } from "lucide-react";
 
 import Container from "@/components/ui/Container";
@@ -54,9 +55,9 @@ const Footer = () => {
 
         <Container className="relative z-10 pt-20 grow">
           {/* ===== Main Grid ===== */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-14">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-12 lg:gap-10 xl:gap-8">
             {/* 1️⃣ Brand */}
-            <div className="space-y-6 text-center md:text-left">
+            <div className="space-y-6 text-center md:text-left xl:col-span-1">
               <div className="flex justify-center md:justify-start">
                 <Logo />
               </div>
@@ -68,51 +69,63 @@ const Footer = () => {
               </p>
 
               <div className="flex justify-center md:justify-start items-center gap-3 pt-6">
-                <SocialLink icon={Facebook} />
-                <SocialLink icon={Twitter} />
-                <SocialLink icon={Instagram} />
-                <SocialLink icon={Linkedin} />
+                <SocialLink icon={Facebook} href="https://www.facebook.com/fitflowprobd/" />
+                <SocialLink icon={Instagram} href="https://www.instagram.com/fitflowprobd/" />
+                <SocialLink icon={Linkedin} href="https://www.linkedin.com/groups/18996041/" />
+                <SocialLink icon={Layout} href="https://team-codecrafters.netlify.app/" />
               </div>
             </div>
 
             {/* 2️⃣ Platform */}
             <FooterColumn title="Platform">
-              <FooterLink href="/features" icon={Dumbbell}>
+              <FooterLink href="/dashboard/workouts" icon={Dumbbell}>
                 Workout Tracker
               </FooterLink>
-              <FooterLink href="/nutrition" icon={Apple}>
+              <FooterLink href="/dashboard/nutrition" icon={Apple}>
                 Nutrition Planner
               </FooterLink>
-              <FooterLink href="/dashboard" icon={LineChart}>
+              <FooterLink href="/dashboard/performance" icon={LineChart}>
                 Progress Analytics
               </FooterLink>
-              <FooterLink href="/goals" icon={Target}>
+              <FooterLink href="/dashboard/goals" icon={Target}>
                 Goals & Streaks
               </FooterLink>
             </FooterColumn>
 
-            {/* 3️⃣ Management */}
-            <FooterColumn title="Management">
-              <FooterLink href="/trainer" icon={Users}>
-                Trainer Dashboard
+            {/* 3️⃣ Company */}
+            <FooterColumn title="Company">
+              <FooterLink href="/about-us" icon={Users}>
+                About Us
               </FooterLink>
-              <FooterLink href="/admin" icon={Shield}>
-                Admin Panel
+              <FooterLink href="/blog" icon={FileText}>
+                Our Blog
               </FooterLink>
-              <FooterLink href="/reports" icon={FileText}>
-                Weekly Reports
-              </FooterLink>
-              <FooterLink href="/badges" icon={Award}>
-                Badges & Rewards
+              <FooterLink href="/community" icon={Users}>
+                Community
               </FooterLink>
               <FooterLink href="/contact-us" icon={Mail}>
                 Contact Us
               </FooterLink>
             </FooterColumn>
 
-            {/* 4️⃣ Newsletter */}
+            {/* 4️⃣ Management */}
+            <FooterColumn title="Management">
+              <FooterLink href="/dashboard/trainer" icon={Users}>
+                Trainer Hub
+              </FooterLink>
+              <FooterLink href="/dashboard/admin" icon={Shield}>
+                Admin Panel
+              </FooterLink>
+              <FooterLink href="/reports" icon={FileText}>
+                Weekly Reports
+              </FooterLink>
+              <FooterLink href="/dashboard/achievements" icon={Award}>
+                Badges & Rewards
+              </FooterLink>
+            </FooterColumn>
 
-            <div>
+            {/* 5️⃣ Newsletter */}
+            <div className="xl:col-span-1">
               <h4 className="flex items-center justify-center md:justify-start font-heading font-bold text-foreground mb-5 tracking-wide uppercase text-sm">
                 Stay Connected
               </h4>
@@ -121,7 +134,6 @@ const Footer = () => {
                 your inbox.
               </p>
 
-              {/* Newsletter Form rendered only after client mount to prevent extension-driven hydration errors */}
               <div className="space-y-3 max-w-xs mx-auto md:mx-0">
                 <InputGroup
                   type="email"
@@ -200,9 +212,9 @@ const FooterLink = ({ href, children, icon: Icon }) => (
   </li>
 );
 
-const SocialLink = ({ icon: Icon }) => (
+const SocialLink = ({ icon: Icon, href = "#" }) => (
   <a
-    href="#"
+    href={href}
     target="_blank"
     rel="noreferrer"
     className="relative p-2.5 rounded-xl bg-secondary/50 border border-border/50 text-muted-foreground transition-all duration-300 hover:bg-primary/10 hover:text-primary hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/20 group overflow-hidden"
