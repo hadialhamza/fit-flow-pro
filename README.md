@@ -66,7 +66,6 @@ This repository contains the **frontend client** application.
 | Sajib Hossain           | Project Manager        |
 | S. M. Azim-Ul-Karim     | Frontend Developer     |
 | Sakib Morshed           | MERN Developer         |
-| Rakibul Islam           | MERN Developer         |
 
 ---
 
