@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./public/logo-full.png" alt="FitFlow Pro Logo" width="280" />
+  <img src="https://res.cloudinary.com/djmfhatti/image/upload/v1776263326/fitflow-home_uumgkm.png" alt="FitFlow Pro Logo" width="800" />
 
   <h1>FitFlow Pro — Client</h1>
 
